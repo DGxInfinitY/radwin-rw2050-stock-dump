@@ -1,0 +1,43 @@
+#!/bin/sh
+
+cond=running
+
+while IFS= read -r line; do 
+	if [ $cond = running ]; then
+		case "$line" in
+		*=*)
+
+			field_name=$(echo $line | cut -d "=" -f1)
+			field_val=$(echo $line | cut -d "=" -f2)
+
+			if [ "$field_name" = "vlan" ]; then
+				# take care of vlan field
+				if [ "$field_val" != "0" ]; then
+					echo Enable VLAN $field_val
+					# activate vlan
+					uci set network.mng_vlan.ifname=@lan.$field_val
+					uci set network.mng_vlan.auto=1
+					uci set network.mng_addr.ifname=@mng_vlan
+				else
+					echo Disable VLAN
+					# deactivate vlan
+					uci set network.mng_vlan.ifname=@lan.1000
+					uci set network.mng_vlan.auto=0
+					uci set network.mng_addr.ifname=@lan
+				fi
+			else
+				echo Applying network.mng_addr.$field_name=$field_val
+
+				# set network configuration field
+				uci set network.mng_addr.$field_name=$field_val
+			fi
+
+			;;
+		*)
+			cond=stop
+		esac
+	fi
+done < $1
+
+# save uci configuration to file
+uci commit network

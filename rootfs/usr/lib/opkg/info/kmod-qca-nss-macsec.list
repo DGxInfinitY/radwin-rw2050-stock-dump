@@ -1,0 +1,4 @@
+/etc/modules.d/52-qca-nss-macsec
+/lib/modules/3.14.43/qca-nss-macsec.ko
+/usr/lib/libfal.so
+/usr/sbin/macsec_shell

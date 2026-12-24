@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
+    <title></title>
+
+    <base href="/">
+
+<!--    <meta name="viewport" content="width=device-width, initial-scale=1.0 ,maximum-scale=2.0 ,user-scalable=yes">-->
+<!--    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5 ,user-scalable=yes">-->
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=yes"/>
+<!--    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1.0, user-scalable=no">-->
+    <script>
+        (function () {
+            if (window.location.pathname.includes("proxy")) {
+                var baseProxyPath = window.location.pathname.split('/');
+                var bases         = document.getElementsByTagName('base');
+                bases[0].href     = '/' + baseProxyPath[1] + '/' + baseProxyPath[2] + '/';
+            }
+
+            // var viewMode = getCookie("view-mode");
+            // console.log('**************************************************');
+            // console.log('viewMode : ', viewMode);
+            // console.log('**************************************************');
+            //
+            //
+            //
+            // if (viewMode == "desktop") {
+            //     viewport.setAttribute('content', 'width=1080');
+            // } else if (viewMode == "mobile") {
+            //     viewport.setAttribute('content', 'width=device-width, initial-scale=0.1');
+            // }
+        })();
+    </script>
+    <!-- <meta http-equiv="Content-Security-Policy" content="default-src 'self'; font-src 'self' data: fonts.gstatic.com;"> -->
+    <!-- <link rel="icon" type="image/x-icon" href="favicon.ico"> -->
+    <!-- ./assets/img/vendor/favicon.ico -->
+    <link rel="icon" type="image/x-icon" href="./assets/brand/favicon.png"/>
+    <link rel="stylesheet" href="./assets/styles/material-icons.css"/>
+    <link rel="stylesheet" href="./assets/styles/font-icons/fonts/myriadpro/stylesheet.css"/>
+<link rel="stylesheet" href="styles.cec00a5c91cab41daba0.css"></head>
+<body>
+<app-root></app-root>
+<script src="runtime.bd2b061e409760447982.js"></script><script src="polyfills.3dce951341ebce4a8ca2.js"></script><script src="scripts.4d10c1b333ada0ab6568.js"></script><script src="main.97a9a0fe1d7c0db0a37c.js"></script></body>
+</html>

@@ -1,0 +1,36 @@
+#!/bin/sh
+
+DIR="$(dirname $(readlink -f $0))"
+
+# find MTDBLOCK device holding ART
+mtdblock=$(cat /proc/mtd | grep 0:ART | cut -d ":" -f1 | sed s/mtd/mtdblock/)
+
+# copy content of the file
+cat $1 > /tmp/hw_rev.flash
+
+# remove empty lines
+sed -i '/^$/d' /tmp/hw_rev.flash
+
+# compute and add MD5 checksum
+md5sum /tmp/hw_rev.flash | cut -d ' ' -f1 >> /tmp/hw_rev.flash
+
+# compute size of the input file
+let file_sz=$(wc -c /tmp/hw_rev.flash | cut -d " " -f1)
+file_blk_sz=$(($file_sz / 32 + 1)) 
+
+# write updated file to flash
+dd if=/tmp/hw_rev.flash of=/dev/$mtdblock bs=32 count=$file_blk_sz seek=6400
+if [ $? -eq 0 ]; then
+	echo Write to flash is succeed
+
+	# remove temporary file
+	rm -f /tmp/hw_rev.flash
+
+	echo Update UCI file for application use
+	# aplly changes to the UCI configuration file 
+	. $DIR/HW_REV_UPDATE
+else
+	echo Write to flash is failed
+fi
+
+

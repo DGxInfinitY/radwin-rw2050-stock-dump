@@ -1,0 +1,49 @@
+#!/bin/sh
+status=0
+if [ $# -eq 1 ]; then
+	if [ "$1" = "-h" ]; then
+		echo "Usage:"
+		echo "   ./NET_CFG_FL_UPD - store current UCI configuration to FLASH"
+
+		exit
+	fi
+fi
+
+DIR=$(dirname "$0"); DIR=$(eval "cd \"$DIR\" && pwd")
+
+echo read Network configuration from UCI
+ipaddr=$(uci show network.mng_addr.ipaddr | cut -d "'" -f2)
+ipmask=$(uci show network.mng_addr.netmask | cut -d "'" -f2)
+ipgate=$(uci show network.mng_addr.gateway | cut -d "'" -f2)
+ip6asn=$(uci show network.mng_addr.ip6assign | cut -d "'" -f2)
+ipaddr6=$(uci show network.mng_addr.ip6addr | cut -d "'" -f2)
+ipgate6=$(uci show network.mng_addr.ip6gw | cut -d "'" -f2)
+
+echo read VLAN configuration from UCI
+vstate=$(uci show network.mng_vlan.auto | cut -d "'" -f2)
+vid=$(uci show network.mng_vlan.ifname | cut -d "'" -f2 | cut -d "." -f2)
+
+echo Generate Network configuration from UCI
+
+# store IP configuration
+echo ipaddr=$ipaddr > /tmp/net_cfg.uci
+echo netmask=$ipmask >> /tmp/net_cfg.uci
+echo ip6assign=$ip6asn >> /tmp/net_cfg.uci
+echo gateway=$ipgate >> /tmp/net_cfg.uci
+echo ip6addr=$ipaddr6 >> /tmp/net_cfg.uci
+echo ip6gw=$ipgate6 >> /tmp/net_cfg.uci
+
+# store VLAN configuration
+if [ "$vstate" -eq "0" ]; then 
+	echo vlan=0 >> /tmp/net_cfg.uci
+else
+	echo vlan=$vid >> /tmp/net_cfg.uci
+fi
+
+echo Store Network configuration to flash
+. $DIR/NET_CFG_WR /tmp/net_cfg.uci
+
+# remove temporary file
+rm -f /tmp/net_cfg.uci
+
+

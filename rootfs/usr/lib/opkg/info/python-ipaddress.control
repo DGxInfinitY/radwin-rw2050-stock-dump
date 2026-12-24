@@ -1,0 +1,8 @@
+Package: python-ipaddress
+Version: 1.0.16-1
+Depends: libc, python, python-setuptools
+Source: package/utils/python-ipaddress
+Section: language-python
+Architecture: ipq806x
+Installed-Size: 15975
+Description:  Various helpers to pass trusted data to untrusted environments and back.

@@ -1,0 +1,2 @@
+/etc/modules.d/50-ipt-ct-sctp
+/lib/modules/3.14.43/nf_conntrack_proto_sctp.ko

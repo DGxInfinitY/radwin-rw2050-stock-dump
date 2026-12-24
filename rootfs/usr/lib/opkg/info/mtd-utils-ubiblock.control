@@ -1,0 +1,8 @@
+Package: mtd-utils-ubiblock
+Version: 1.5.0-2
+Depends: libc, mtd-utils
+Source: qca/feeds/oldpackages/utils/mtd-utils
+Section: utils
+Architecture: ipq806x
+Installed-Size: 5408
+Description:  ubiblock package from mtd-utils

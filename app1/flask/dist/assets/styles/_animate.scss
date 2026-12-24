@@ -1,0 +1,226 @@
+//------- NG-FadeIN (Angular States fade in) ------//
+
+@-webkit-keyframes fadeIn {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@-moz-keyframes fadeIn {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@-o-keyframes fadeIn {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+
+//------- NG-FadeOut (Angular States fade in) ------//
+
+@-webkit-keyframes fadeOut {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@-moz-keyframes fadeOut {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@-o-keyframes fadeOut {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes fadeOut {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+
+.fade-in {
+  -webkit-animation: fadeIn .7s;
+  animation: fadeIn .7s;
+  //animation-fill-mode: forwards;
+}
+
+.fade-out {
+  -webkit-animation: fadeOut .7s;
+  animation: fadeOut .7s;
+}
+
+
+@keyframes fadeInFromBottom {
+  0% {
+    opacity: 0;
+    margin-top: 10%;
+  }
+  100% {
+    opacity: 1;
+    margin-top: 0;
+  }
+}
+
+@keyframes fadeOutFromBottom {
+  0% {
+    opacity: 1;
+    margin-top: 0;
+  }
+  100% {
+    opacity: 0;
+    margin-top: 10%;
+  }
+}
+
+@keyframes fadeInFromCenter {
+  0% {
+    opacity: 0;
+    transform: scale3d(.4, .4, .4);
+  }
+  100% {
+    opacity: 1;
+    transform: scale3d(1, 1, 1);
+
+  }
+}
+
+.fade-in-from-center {
+  -webkit-animation: fadeInFromCenter .2s;
+  animation: fadeInFromCenter .2s;
+  animation-fill-mode: forwards;
+}
+
+.fade-in-from-bottom {
+  -webkit-animation: fadeInFromBottom .2s;
+  animation: fadeInFromBottom .2s;
+  animation-fill-mode: forwards;
+}
+
+
+
+.fade-out-from-center {
+  -webkit-animation: fadeOutFromBottom .2s;
+  animation: fadeOutFromBottom .2s;
+  animation-fill-mode: forwards;
+}
+
+
+// Background gradient
+.loading-background {
+  background: linear-gradient(280deg, #009db9, #6bc7d7, #68bd0b) !important;
+  background-size: 600% 600% !important;
+  animation: AnimationName 1s ease infinite !important;
+
+  @-webkit-keyframes AnimationName {
+    0% {
+      background-position: 0% 50%
+    }
+    50% {
+      background-position: 100% 50%
+    }
+    100% {
+      background-position: 0% 50%
+    }
+  }
+  @-moz-keyframes AnimationName {
+    0% {
+      background-position: 0% 50%
+    }
+    50% {
+      background-position: 100% 50%
+    }
+    100% {
+      background-position: 0% 50%
+    }
+  }
+  @keyframes AnimationName {
+    0% {
+      background-position: 0% 50%
+    }
+    50% {
+      background-position: 100% 50%
+    }
+    100% {
+      background-position: 0% 50%
+    }
+  }
+}
+
+// 1:30 minute progress bar
+.animate-background-width {
+  width: 0;
+  animation: widthAnimate 90s linear infinite !important;
+
+  @keyframes widthAnimate {
+    0% {
+      width: 0
+    }
+    //50%{background-position:100% 50%}
+    100% {
+      width: 100%
+    }
+  }
+}
+
+// 30 seconds progress bar
+.animate-background-width-30 {
+  width: 0;
+  animation: widthAnimate 30s linear infinite !important;
+
+  @keyframes widthAnimate {
+    0% {
+      width: 0
+    }
+    //50%{background-position:100% 50%}
+    100% {
+      width: 100%
+    }
+  }
+}

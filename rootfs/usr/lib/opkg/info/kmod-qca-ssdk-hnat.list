@@ -1,0 +1,2 @@
+/etc/modules.d/30-qca-ssdk-hnat
+/lib/modules/3.14.43/qca-ssdk.ko

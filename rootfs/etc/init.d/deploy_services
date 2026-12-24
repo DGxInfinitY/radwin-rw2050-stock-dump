@@ -1,0 +1,30 @@
+#!/bin/sh /etc/rc.common
+
+
+START=12
+# ???STOP= 
+
+# ???USE_PROCD=1
+
+start() {
+	# This init script is performed when new sowftware is loaded
+	# It is performed before all other /etc/init.d scripts
+	# It is disabled by deploy_end script
+	
+
+	
+
+	#??? Run deploy script here or in separate shell???
+	[ -e "/app/scripts/DeployTarget.sh" ] || {
+		echo "Failed to deploy target - script doesn't exist"
+		return 1
+	}
+
+	/app/scripts/DeployTarget.sh
+
+	/etc/init.d/deploy_services disable
+}
+
+stop() {
+	echo Stop Deploy
+}

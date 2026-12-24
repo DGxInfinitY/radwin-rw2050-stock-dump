@@ -1,0 +1,8 @@
+Package: rng-tools
+Version: 5-2
+Depends: libc, argp-standalone, libgcrypt
+Source: qca/feeds/oldpackages/utils/rng-tools
+Section: utils
+Architecture: ipq806x
+Installed-Size: 34049
+Description:  Daemon for adding entropy to kernel entropy pool

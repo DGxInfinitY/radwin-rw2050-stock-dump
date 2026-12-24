@@ -1,0 +1,4 @@
+{
+  "productType":  { "object": 36608, "attr": 627, "index": 0, "deviceModes": ["HSU_LOCAL", "HBS_ALL"], "SwCapabilities": [], "name": "productType" },
+  "linkMode":     { "object": 2560,  "attr": 1528, "index": 0, "deviceModes": ["HSU_LOCAL", "HBS_ALL"], "SwCapabilities": [], "name": "linkMode" }
+}

@@ -1,0 +1,11 @@
+Package: qca-acfg-10.4
+Version: g223060ff6a46-dirty-1
+Depends: libc, kmod-qca-wifi-10.4
+Source: qca/feeds/qca_10_4/net/qca-acfg-10.4
+Section: QCA
+Maintainer: Qualcomm Atheros
+Architecture: ipq806x
+Installed-Size: 62837
+Description:  QCA configuration utility provides a set of library
+ API's through which user applications can configure
+ and register events for wifi driver and hostap

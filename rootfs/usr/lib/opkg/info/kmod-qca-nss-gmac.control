@@ -1,0 +1,8 @@
+Package: kmod-qca-nss-gmac
+Version: 3.14.43+gb4864b5-1
+Depends: kernel (=3.14.43-1-daafb31db719c2a6aebe1e757c7c737d)
+Source: package/kernel/qca-nss-gmac
+Section: kernel
+Architecture: ipq806x
+Installed-Size: 21082
+Description:  Kernel driver for NSS gmac

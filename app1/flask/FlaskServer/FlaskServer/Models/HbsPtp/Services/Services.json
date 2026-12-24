@@ -1,0 +1,35 @@
+{
+  "alarms-local-hsu": 
+  {
+    "alarmsData":
+    [
+      {
+        "rawDateTime":  { "object": 9728, "attr": 762, "index": 1, "deviceModes": ["HSU_LOCAL"], "SwCapabilities": [], "name": "rawDateTime"},
+        "message":      { "object": 9728, "attr": 763, "index": 1, "deviceModes": ["HSU_LOCAL"], "SwCapabilities": [], "name": "message"},
+        "severity":     { "object": 9728, "attr": 757, "index": 1, "deviceModes": ["HSU_LOCAL"], "SwCapabilities": [], "name": "severity"},
+        "interface":    { "object": 9728, "attr": 759, "index": 1, "deviceModes": ["HSU_LOCAL"], "SwCapabilities": [], "name": "interface"}
+      }  
+    ],
+    "upTime":      { "object": 8960, "attr": 535, "index": 0, "deviceModes": ["ALL"], "SwCapabilities": [], "name": "upTime" }
+  },
+  "events": 
+  {
+    "eventsData": 
+    [
+      {
+        "index":       { "object": 9728, "attr": 1008, "index": 0, "deviceModes": ["ALL"], "SwCapabilities": [], "name": "dateTime"},
+        "rawDateTime": { "object": 9728, "attr": 1009, "index": 0, "deviceModes": ["ALL"], "SwCapabilities": [], "name": "dateTime"},
+        "message":     { "object": 9728, "attr": 1010, "index": 0, "deviceModes": ["ALL"], "SwCapabilities": [], "name": "message"},
+        "severity":    { "object": 9728, "attr": 1011, "index": 0, "deviceModes": ["ALL"], "SwCapabilities": [], "name": "severity"},
+        "interface":   { "object": 9728, "attr": 1012, "index": 0, "deviceModes": ["ALL"], "SwCapabilities": [], "name": "interface"}
+      }
+    ],
+    "upTime": { "object": 8960, "attr": 535, "index": 0, "deviceModes": ["ALL"] , "SwCapabilities": [] }
+  },
+  "change-communities": 
+  {
+    "readCommunity":      { "object": 8960, "attr": 649, "index": 0, "deviceModes": ["ALL"] , "SwCapabilities": [], "name": "readCommunity"},
+    "readWriteCommunity": { "object": 8960, "attr": 650, "index": 0, "deviceModes": ["ALL"] , "SwCapabilities": [], "name": "readWriteCommunity"},
+    "trapCommunity":      { "object": 8960, "attr": 651, "index": 0, "deviceModes": ["ALL"] , "SwCapabilities": [], "name": "trapCommunity"}    
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "qos": 
+  {
+    "voIPState":           { "object": 41216, "attr": 2063, "index": 0, "attrType": "HSU",  "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "voIPState"},
+    "maxRtQueuesPercent":  { "object": 41216, "attr": 1347, "index": 0, "attrType": "NONE", "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "maxRtQueuesPercent"},
+    "mode":                { "object": 41216, "attr": 1319, "index": 0, "attrType": "HSU",  "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "mode"},
+    "uplinkQueueMir":      { "object": 41216, "attr": 1322, "index": 0, "attrType": "HSU",  "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "uplinkQueueMir"},
+    "uplinkQueueWeight":   { "object": 41216, "attr": 1324, "index": 0, "attrType": "HSU",  "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "uplinkQueueWeight"},
+    "uplinkQueueTtl":      { "object": 41216, "attr": 1595, "index": 0, "attrType": "HSU",  "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "uplinkQueueTtl"},
+    "uplinkQueueStrict":   { "object": 41216, "attr": 1606, "index": 0, "attrType": "HSU",  "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "uplinkQueueStrict"},
+    "downlinkQueueMir":    { "object": 41216, "attr": 1326, "index": 0, "attrType": "HSU",  "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "downlinkQueueMir"},
+    "downlinkQueueWeight": { "object": 41216, "attr": 1328, "index": 0, "attrType": "HSU",  "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "downlinkQueueWeight"},
+    "downlinkQueueTtl":    { "object": 41216, "attr": 1597, "index": 0, "attrType": "HSU",  "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "downlinkQueueTtl"},
+    "downlinkQueueStrict": { "object": 41216, "attr": 1605, "index": 0, "attrType": "HSU",  "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "downlinkQueueStrict"},
+    "qosMode":             { "object": 36352, "attr": 1344, "index": 0, "attrType": "NONE", "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "qosMode"},
+    "vlanQueueGroup":      { "object": 36352, "attr": 1345, "index": 0, "attrType": "NONE", "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "vlanQueueGroup"},
+    "diffservQueueGroup":  { "object": 36352, "attr": 1346, "index": 0, "attrType": "NONE", "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "diffservQueueGroup"},
+    "mirUl":               { "object": 41216, "attr": 1165, "index": 0, "attrType": "HSU",  "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "mirUl"},
+    "mirDl":               { "object": 41216, "attr": 1167, "index": 0, "attrType": "HSU",  "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "mirDl"}
+  },
+  "vlan": 
+  {
+    "LAN1": 
+    {
+      "mode":                { "object": 41216, "attr": 1274, "index": 0, "attrType": "HSU",  "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "mode"},
+      "vlanId":              { "object": 41216, "attr": 1277, "index": 0, "attrType": "HSU",  "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "vlanId"},
+      "priority":            { "object": 41216, "attr": 1278, "index": 0, "attrType": "HSU",  "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "priority"},
+      "egressMode":          { "object": 41216, "attr": 1275, "index": 0, "attrType": "HSU",  "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "egressMode"},
+      "ingressMode":         { "object": 41216, "attr": 1276, "index": 0, "attrType": "HSU",  "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "ingressMode"},
+      "untagFilteredBitmap": { "object": 41216, "attr": 1426, "index": 0, "attrType": "HSU",  "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "untagFilteredBitmap"},
+      "providerTpId":        { "object": 41216, "attr": 1481, "index": 0, "attrType": "HSU",  "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "providerTpId"},
+      "providerTpIdList":    { "object": 36352, "attr": 1480, "index": 0, "attrType": "NONE", "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "providerTpIdList"},
+      "egressFilter1":       { "object": 41216, "attr": 1279, "index": 0, "attrType": "HSU",  "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "egressFilter1"},
+      "egressFilter2":       { "object": 41216, "attr": 1280, "index": 0, "attrType": "HSU",  "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "egressFilter2"},
+      "egressFilter3":       { "object": 41216, "attr": 1281, "index": 0, "attrType": "HSU",  "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "egressFilter3"},
+      "egressFilter4":       { "object": 41216, "attr": 1282, "index": 0, "attrType": "HSU",  "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "egressFilter4"}
+    },
+    "LAN2": {
+      "mode":                { "object": 41216, "attr": 1719, "index": 0, "attrType": "HSU",  "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "mode"},
+      "vlanId":              { "object": 41216, "attr": 1717, "index": 0, "attrType": "HSU",  "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "vlanId"},
+      "priority":            { "object": 41216, "attr": 1718, "index": 0, "attrType": "HSU",  "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "priority"},
+      "egressMode":          { "object": 41216, "attr": 1720, "index": 0, "attrType": "HSU",  "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "egressMode"},
+      "ingressMode":         { "object": 41216, "attr": 1721, "index": 0, "attrType": "HSU",  "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "ingressMode"},
+      "untagFilteredBitmap": { "object": 41216, "attr": 1726, "index": 0, "attrType": "HSU",  "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "untagFilteredBitmap"},
+      "providerTpId":        { "object": 41216, "attr": 1739, "index": 0, "attrType": "HSU",  "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "providerTpId"},
+      "providerTpIdList":    { "object": 36352, "attr": 1480, "index": 0, "attrType": "NONE", "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "providerTpIdList"},
+      "egressFilter1":       { "object": 41216, "attr": 1722, "index": 0, "attrType": "HSU",  "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "egressFilter1"},
+      "egressFilter2":       { "object": 41216, "attr": 1723, "index": 0, "attrType": "HSU",  "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "egressFilter2"},
+      "egressFilter3":       { "object": 41216, "attr": 1724, "index": 0, "attrType": "HSU",  "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "egressFilter3"},
+      "egressFilter4":       { "object": 41216, "attr": 1725, "index": 0, "attrType": "HSU",  "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "egressFilter4"}
+    }
+  },
+  "protocol-filter":
+  {
+    "protocolFilterPppoe":    { "object": 41216, "attr": 2180, "index": 0 , "deviceModes": ["HBS_ALL"], "SwCapabilities": ["ProtocolFiltering"], "name": "protocolFilterPppoe"},
+    "protocolFilterDhcp":     { "object": 41216, "attr": 2181, "index": 0 , "deviceModes": ["HBS_ALL"], "SwCapabilities": ["ProtocolFiltering"], "name": "protocolFilterDhcp"}
+  },
+  "lqd":
+  {
+    "supported":      { "object": 36608, "attr": 1940, "index": 0, "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "supported"},
+    "mode":           { "object": 41216, "attr": 1957, "index": 0 , "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "mode"},
+    "currentUlLqd":   { "object": 41216, "attr": 1947, "index": 0 , "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "currentUlLqd"},
+    "baselineUlLqd":  { "object": 41216, "attr": 1958, "index": 0 , "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "baselineUlLqd"},
+    "currentDlLqd":   { "object": 41216, "attr": 1946, "index": 0 , "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "currentDlLqd"},
+    "baselineDlLqd":  { "object": 41216, "attr": 1959, "index": 0 , "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "baselineDlLqd"}
+  }
+}

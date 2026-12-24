@@ -1,0 +1,10 @@
+Package: qca-hostapd-cli-10.4
+Version: g223060ff6a46-dirty-1
+Depends: libc, qca-hostap-10.4, librt
+Source: qca/feeds/wlan_10_4/net/qca-hostap-10.4
+Section: QCA
+Maintainer: Qualcomm Atheros
+Architecture: ipq806x
+Installed-Size: 17993
+Description:  This package contains a command line utility to control the
+ IEEE 802.1x/WPA/EAP/RADIUS Authenticator.

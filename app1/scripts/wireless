@@ -1,0 +1,16 @@
+config wifi-device  wifi0
+	option type	qcawifi
+	option channel	auto
+	option hwmode	11ng
+	# REMOVE THIS LINE TO ENABLE WIFI:
+	option disabled 1
+
+config wifi-iface
+	option device 'wifi0'
+	option network 'wan'
+	option mode 'ap'
+	option ssid 'R-DEFAULT_SERIAL'
+	option encryption 'psk2+ccmp'
+	option key 'wireless'
+	option isolate '1'
+

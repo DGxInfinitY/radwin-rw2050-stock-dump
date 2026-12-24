@@ -1,0 +1,21 @@
+
+config hw-rev 'hw_rev'
+	option Product_SN 'P21160IC00Y00121'
+	option Eth_Mac '00:15:67:91:c7:0b'
+	option Ant_PN 'MR0204670'
+	option Product_PN 'RW-2050-6HC5'
+	option HW_Rev '710H'
+	option HW_SW '710H5143'
+	option HW_Cap '394495'
+	option MD5 '28ebe19a7bc7f053df62112d6ce0a197'
+
+config wifi 'wifi'
+	option mac '00:15:67:80:14:71'
+	option sub_vendor 'd211'
+	option compensation '0000'
+
+config rdw_modem 'rdw_modem'
+	option mac '00:15:67:91:c7:0c'
+	option sub_vendor 'd531'
+	option compensation '0000'
+

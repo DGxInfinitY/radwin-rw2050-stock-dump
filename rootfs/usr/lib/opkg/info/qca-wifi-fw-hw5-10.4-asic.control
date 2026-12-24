@@ -1,0 +1,9 @@
+Package: qca-wifi-fw-hw5-10.4-asic
+Version: WLAN.BL.3.1-00084-S-1-1
+Depends: libc
+Source: qca/feeds/qca_10_4/net/qca-wifi-fw-10.4
+Section: QCA
+Maintainer: Qualcomm Atheros
+Architecture: all
+Installed-Size: 757040
+Description:  This package contains the qca-wifi firmware used in 10.x drivers

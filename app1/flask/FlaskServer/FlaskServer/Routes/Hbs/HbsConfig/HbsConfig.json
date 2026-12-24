@@ -1,0 +1,500 @@
+{
+  "radio": 
+  {
+    "frequency":               	{ "object": 36864, "attr": 679,  "index": 0, "attrType": "CARRIER", "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "frequency"},
+    "highResolutionFrequency": 	{ "object": 36864, "attr": 588,  "index": 0, "attrType": "CARRIER", "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "highResolutionFrequency"},
+    "channelBw1":               { "object": 36864, "attr": 803,  "index": 1, "attrType": "NONE", "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "channelBw1"},
+    "channelBw2":               { "object": 36864, "attr": 803,  "index": 2, "attrType": "NONE", "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "channelBw2"},
+    "allowableChannels":       	{ "object": 36864, "attr": 664,  "index": 0, "attrType": "CARRIER", "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "allowableChannels"}, 
+    "channelAdminState5":      	{ "object": 39936, "attr": 1434, "index": 0, "attrType": "COMBO",   "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "channelAdminState5"},
+    "channelAdminState10":     	{ "object": 39936, "attr": 1435, "index": 0, "attrType": "COMBO",   "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "channelAdminState10"},
+    "channelAdminState20":     	{ "object": 39936, "attr": 1436, "index": 0, "attrType": "COMBO",   "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "channelAdminState20"},
+    "channelAdminState40":     	{ "object": 39936, "attr": 1437, "index": 0, "attrType": "COMBO",   "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "channelAdminState40"},
+    "channelAdminState80":     	{ "object": 39936, "attr": 1677, "index": 0, "attrType": "COMBO",   "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "channelAdminState80"},
+    "channelAdminState7":      	{ "object": 39936, "attr": 1872, "index": 0, "attrType": "COMBO",   "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "channelAdminState7"},
+    "channelAdminState14":     	{ "object": 39936, "attr": 1873, "index": 0, "attrType": "COMBO",   "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "channelAdminState14"},
+    "sectorChannelBW":         	{ "object": 36608, "attr": 1298, "index": 0, "attrType": "CARRIER", "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "sectorChannelBW"},
+    "minFreq":                 	{ "object": 39936, "attr": 1440, "index": 0, "attrType": "COMBO",   "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "minFreq"},
+    "maxFreq":                 	{ "object": 39936, "attr": 1441, "index": 0, "attrType": "COMBO",   "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "maxFreq"},
+    "resolution":              	{ "object": 39936, "attr": 1446, "index": 0, "attrType": "COMBO",   "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "resolution"},
+    "sectorId":                	{ "object": 36608, "attr": 1253, "index": 0, "attrType": "CARRIER", "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "dfsState"},
+    "dfsState":                	{ "object": 39936, "attr": 1448, "index": 0, "attrType": "COMBO",   "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "currentRatio"},
+    "currentRatio":            	{ "object": 43264, "attr": 1285, "index": 0, "attrType": "NONE",    "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "currentRatio"},	
+    "carrierSeperationPerCbw":	{ "object": 36864, "attr": 2405, "index": 0, "attrType": "NONE",    "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "CarrierSeperationPerCbw"},
+    "acsMode":	                { "object": 36864, "attr": 2406, "index": 0, "attrType": "NONE",    "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "acsMode"},
+    "switchCarrier":  { "object": 36352, "attr": 2429, "index": 0, "attrType": "CARRIER", "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "switchCarrier"},
+    "cbwTable":
+    [
+        {
+          "minRatioForAllCbw": { "object": 43264, "attr": 1314, "index": 0,"deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "minRatioForAllCbw"},
+          "maxRatioForAllCbw": { "object": 43264, "attr": 1315, "index": 0,"deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "maxRatioForAllCbw"}
+        }
+      ]  
+  },
+  "atpc": 
+  {
+    "mode":           { "object": 47872, "attr": 1780, "index": 0, "attrType": "CARRIER", "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "mode"},
+    "rateIndex":      { "object": 47872, "attr": 1804, "index": 0, "attrType": "CARRIER", "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "rateIndex"},
+    "maxRateIndex":   { "object": 47872, "attr": 1857, "index": 0, "attrType": "CARRIER", "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "maxRateIndex"},
+    "rssPerRateList": { "object": 39936, "attr": 2264, "index": 0, "attrType": "COMBO",   "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "rssPerRateList"}
+  },
+  "air-advanced": 
+  {
+    "channelBw1": { "object": 36864, "attr": 803,  "index": 1, "attrType": "NONE", "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "channelBw1"},
+    "channelBw2": { "object": 36864, "attr": 803,  "index": 2, "attrType": "NONE", "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "channelBw2"},
+    "tputMode":  { "object": 36864, "attr": 1538, "index": 0, "attrType": "CARRIER", "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "tputMode"},
+    "ucbpData":  {
+      "sharingPercentage": { "object": 36864, "attr": 1564, "index": 0, "attrType": "CARRIER", "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "sharingPercentage"},
+      "minCSLength":       { "object": 36864, "attr": 1563, "index": 0, "attrType": "CARRIER", "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "minCSLength"}
+    },
+    "switchCarrier":                 { "object": 36352, "attr": 2429, "index": 0, "attrType": "CARRIER", "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "switchCarrier"},
+    "supportedSwitchCarrierCauses":  { "object": 36352, "attr": 2457, "index": 0, "attrType": "CARRIER", "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "supportedSwitchCarrierCauses"},
+    "TvwsReceiverMode":              { "object": 36864, "attr": 2467, "index": 0, "attrType": "NONE", "deviceModes": ["HBS_TVWS"], "SwCapabilities": [], "name": "TvwsReceiverMode"}
+  },
+  "be-ratio": 
+  {
+    "bEPercentage": { "object": 48384, "attr": 1858, "index": 0, "attrType": "CARRIER", "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "bEPercentage"}
+  },
+  "tx-ratio": 
+  {
+    "currentRatio": { "object": 43264, "attr": 1285, "index": 0, "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "currentRatio"},
+    "desiredRatio": { "object": 43264, "attr": 1288, "index": 0, "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "desiredRatio"},
+    "minRatio":     { "object": 43264, "attr": 1286, "index": 0, "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "minRatio"},
+    "maxRatio":     { "object": 43264, "attr": 1287, "index": 0, "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "maxRatio"},
+    "cbwTable": 
+    [
+      {
+        "minRatioForAllCbw": { "object": 43264, "attr": 1314, "index": 0, "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "minRatioForAllCbw"},
+        "maxRatioForAllCbw": { "object": 43264, "attr": 1315, "index": 0, "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "maxRatioForAllCbw"}
+      }
+    ],
+    "hssState":          { "object": 39680, "attr": 846,  "index": 0, "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "hssState"},
+    "currentState":      { "object": 39680, "attr": 846,  "index": 0, "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "currentState"},
+    "syncProtocol":      { "object": 39680, "attr": 1469, "index": 0, "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "syncProtocol"},
+    "transmissionPhase": { "object": 39680, "attr": 1148, "index": 0, "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "transmissionPhase"},
+    "carrier1ChannelBw": { "object": 36864, "attr": 803,  "index": 1, "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "channelBw1"},
+    "carrier2ChannelBw": { "object": 36864, "attr": 803,  "index": 2, "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "channelBw2"}
+  },
+  "tx-ratio-validate": 
+  {
+    "carrier1ChannelBw": { "object": 36864, "attr": 803, "index": 1, "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "channelBw1"},
+    "carrier2ChannelBw": { "object": 36864, "attr": 803, "index": 2, "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "channelBw2"},
+    "cbwTable": [
+      {
+        "minRatioForAllCbw": { "object": 43264, "attr": 1314, "index": 0, "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "minRatioForAllCbw"},
+        "maxRatioForAllCbw": { "object": 43264, "attr": 1315, "index": 0, "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "maxRatioForAllCbw"}
+      }
+    ]
+  },
+  "hss": 
+  {
+    "currentState":      { "object": 39680, "attr": 846,  "index": 0, "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "currentState"},
+    "operationState":    { "object": 39680, "attr": 844,  "index": 0, "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "operationState"},
+    "externalPulseType": { "object": 39680, "attr": 880,  "index": 0, "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "externalPulseType"},
+    "transmissionPhase": { "object": 39680, "attr": 1148, "index": 0, "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "transmissionPhase"},
+    "tcModeEnabled":     { "object": 47616, "attr": 1749, "index": 0, "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "tcModeEnabled"},
+    "syncProtocol":      { "object": 39680, "attr": 1469, "index": 0, "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "syncProtocol"},
+    "syncProtocolsList": { "object": 39680, "attr": 1470, "index": 0, "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "syncProtocolsList"},
+    "domainId":          { "object": 39680, "attr": 1468, "index": 0, "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "domainId"},
+    "vlan":              { "object": 39680, "attr": 1497, "index": 0, "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "vlan"}
+  },
+  "hss-discovery":
+  {
+    "discoveryData": 
+    [
+      {
+        "hssDiscoverOduDescription": { "object": 39680, "attr": 1489, "index": 0,"deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "hssDiscoverOduDescription"}
+      } 
+    ]
+  },
+  "hss-associatedHscs":
+  {
+    "associatedData": 
+    [
+      {
+        "hssAssociatedOduDescription": { "object": 39680, "attr": 1495, "index": 0,"deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "hssAssociatedOduDescription"}
+      }      
+    ]
+  },
+  "radio-tvws": 
+  {
+    "carrierSeperationPerCbw":	{ "object": 36864, "attr": 2405, "index": 0, "attrType": "NONE",    "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "CarrierSeperationPerCbw"},
+    "frequency":               	{ "object": 36864, "attr": 679,  "index": 0, "attrType": "CARRIER", "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "frequency"},
+    "sectorId":                 { "object": 36608, "attr": 1253, "index": 0, "attrType": "NONE", "deviceModes": ["HBS_TVWS"], "SwCapabilities": [], "name": "dfsState"},
+    "minEirp":                  { "object": 36608, "attr": 2370, "index": 0, "attrType": "NONE","deviceModes": ["HBS_TVWS"], "SwCapabilities": [], "name": "minEirp"},
+    "rangeEirp":                { "object": 36608, "attr": 2382, "index": 0, "attrType": "NONE", "deviceModes": ["HBS_TVWS"], "SwCapabilities": [], "name": "minimumEirp"},
+    "channelAdminState5":      	{ "object": 39936, "attr": 1434, "index": 0, "attrType": "COMBO",   "deviceModes": ["HBS_TVWS"], "SwCapabilities": [], "name": "channelAdminState5"},
+    "channelAdminState10":     	{ "object": 39936, "attr": 1435, "index": 0, "attrType": "COMBO",   "deviceModes": ["HBS_TVWS"], "SwCapabilities": [], "name": "channelAdminState10"},
+    "channelAdminState20":     	{ "object": 39936, "attr": 1436, "index": 0, "attrType": "COMBO",   "deviceModes": ["HBS_TVWS"], "SwCapabilities": [], "name": "channelAdminState20"},
+    "radioDataCarrier1":
+    {
+      "operatingChannel1":       { "object": 36864, "attr": 679,  "index": 1, "attrType": "NONE", "deviceModes": ["HBS_TVWS"], "SwCapabilities": [], "name": "operatingChannel1"},
+      "occupiedChannels1":       { "object": 36608, "attr": 2379, "index": 1, "attrType": "NONE", "deviceModes": ["HBS_TVWS"], "SwCapabilities": [], "name": "occupiedChannels1"},
+      "maxTvChannelsOptions1":   { "object": 36608, "attr": 1298, "index": 1, "attrType": "NONE", "deviceModes": ["HBS_TVWS"], "SwCapabilities": [], "name": "maxTvChannelsOptions1"},
+      "selectedMaxTvChannels1":  { "object": 36864, "attr": 2362, "index": 1, "attrType": "NONE", "deviceModes": ["HBS_TVWS"], "SwCapabilities": [], "name": "selectedMaxTvChannels1"},
+      "allowableChannels1":      { "object": 36864, "attr": 664,  "index": 1, "attrType": "NONE", "deviceModes": ["HBS_TVWS"], "SwCapabilities": [], "name": "allowableChannels1"},
+      "channelBw1":              { "object": 36864, "attr": 803,  "index": 1, "attrType": "NONE", "deviceModes": ["HBS_ALL"],  "SwCapabilities": [], "name": "channelBw1"}
+    },
+    "radioDataCarrier2":
+    {
+      "operatingChannel2":       { "object": 36864, "attr": 679,  "index": 2, "attrType": "NONE", "deviceModes": ["HBS_TVWS"], "SwCapabilities": [], "name": "operatingChannel2"},
+      "occupiedChannels2":       { "object": 36608, "attr": 2379, "index": 2, "attrType": "NONE", "deviceModes": ["HBS_TVWS"], "SwCapabilities": [], "name": "occupiedChannels2"},
+      "maxTvChannelsOptions2":   { "object": 36608, "attr": 1298, "index": 2, "attrType": "NONE", "deviceModes": ["HBS_TVWS"], "SwCapabilities": [], "name": "maxTvChannelsOptions2"},
+      "selectedMaxTvChannels2":  { "object": 36864, "attr": 2362, "index": 2, "attrType": "NONE", "deviceModes": ["HBS_TVWS"], "SwCapabilities": [], "name": "selectedMaxTvChannels2"},
+      "allowableChannels2":      { "object": 36864, "attr": 664,  "index": 2, "attrType": "NONE", "deviceModes": ["HBS_TVWS"], "SwCapabilities": [], "name": "allowableChannels2"},
+      "channelBw2":              { "object": 36864, "attr": 803,  "index": 2, "attrType": "NONE", "deviceModes": ["HBS_ALL"],  "SwCapabilities": [], "name": "channelBw2"}
+    },
+    "maxCbw":                   { "object": 36864, "attr": 2381, "index": 0, "attrType": "NONE", "deviceModes": ["HBS_TVWS"], "SwCapabilities": [], "name": "maxCBw"},
+    "minChannelFreq":           { "object": 39936, "attr": 1440, "index": 0, "attrType": "NONE", "deviceModes": ["HBS_TVWS"], "SwCapabilities": [], "name": "minChannelFreq"},
+    "minTvChannelIndex":        { "object": 36864, "attr": 2375, "index": 0, "attrType": "NONE", "deviceModes": ["HBS_TVWS"], "SwCapabilities": [], "name": "minTvChannelIndex"},
+    "maxAllowedEirpPerChannel": { "object": 36864, "attr": 2371, "index": 0, "attrType": "NONE", "deviceModes": ["HBS_TVWS"], "SwCapabilities": [], "name": "maxAllowedEirpPerChannel"},
+    "registeredHsuData": 
+    [
+      {
+        "hsuMaxAllowedEirpPerChannel": { "object": 41216, "attr": 2386, "index": 0, "attrType": "HSU", "deviceModes": ["HBS_TVWS"], "SwCapabilities": [], "name": "hsuMaxAllowedEirpPerChannel"}
+      }
+    ]
+  },
+  "operator": 
+  {
+    "uri":                  { "object": 36608, "attr": 2339, "index": 0, "deviceModes": ["HBS_TVWS"], "SwCapabilities": [], "name": "uri"},
+    "authenticationToken":  { "object": 36608, "attr": 2367, "index": 0, "deviceModes": ["HBS_TVWS"], "SwCapabilities": [], "name": "authenticationToken"}
+  },
+  "systemContact": 
+  {
+    "owner":                { "object": 36608, "attr": 2342, "index": 0, "deviceModes": ["HBS_TVWS"], "SwCapabilities": [], "name": "owner"},
+    "contact":              { "object": 8960,  "attr": 536,  "index": 0, "deviceModes": ["HBS_TVWS"], "SwCapabilities": [], "name": "contact"},
+    "sysContactDetails":    { "object": 36608, "attr": 2343, "index": 0, "deviceModes": ["HBS_TVWS"], "SwCapabilities": [], "name": "sysContactDetails"}
+  },
+  "ip-forwarding":
+  {
+    "ipForwarding":                { "object": 36352, "attr": 2535, "index": 0, "deviceModes": ["HBS_ALL"],                "SwCapabilities": [],                           "name": "ipForwarding"}
+
+  },
+  "ethernet-advanced":
+  {
+    "multicastOverloadProtection":      { "object": 36352, "attr": 1974, "index": 0, "deviceModes": ["HBS_SECTOR", "HBS_TVWS"], "SwCapabilities": [],                           "name": "multicastOverloadProtection"},
+    "broadcastOverloadProtection":      { "object": 36352, "attr": 1316, "index": 0, "deviceModes": ["HBS_SECTOR", "HBS_TVWS"], "SwCapabilities": [],                           "name": "broadcastOverloadProtection"},
+    "broadcastFloodingProtectionLimit": { "object": 36352, "attr": 1973, "index": 0, "deviceModes": ["HBS_SECTOR", "HBS_TVWS"], "SwCapabilities": [],                           "name": "broadcastFloodingProtectionLimit"},
+    "multicastFloodingProtectionLimit": { "object": 36352, "attr": 1972, "index": 0, "deviceModes": ["HBS_SECTOR", "HBS_TVWS"], "SwCapabilities": [],                           "name": "multicastFloodingProtectionLimit"},
+    "dhcpRelayMode":                    { "object": 36352, "attr": 1904, "index": 0, "deviceModes": ["HBS_SECTOR", "HBS_TVWS"], "SwCapabilities": [],                           "name": "dhcpRelayMode"},
+    "circuitIdSource":                  { "object": 36352, "attr": 2164, "index": 0, "deviceModes": ["HBS_SECTOR", "HBS_TVWS"], "SwCapabilities": [],                           "name": "circuitIdSource"},
+    "remoteIdSource":                   { "object": 36352, "attr": 2165, "index": 0, "deviceModes": ["HBS_SECTOR", "HBS_TVWS"], "SwCapabilities": [],                           "name": "remoteIdSource"},
+    "concatenate":                      { "object": 36352, "attr": 2249, "index": 0, "deviceModes": ["HBS_SECTOR", "HBS_TVWS"], "SwCapabilities": [],                           "name": "concatenate"},
+    "radiusDotXMode":                   { "object": 50944, "attr": 2105, "index": 0, "deviceModes": ["HBS_SECTOR", "HBS_TVWS"], "SwCapabilities": ["RadiusAuthenticationDotX"], "name": "isEnabled"},
+    "suInterconnection":                { "object": 36352, "attr": 2534, "index": 0, "deviceModes": ["HBS_ALL"],                "SwCapabilities": [],                           "name": "suInterconnection"},
+      "suList": { "object": 36352, "attr": 2430, "index": 0, "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "suList"},
+      "currentState": { "object": 36352, "attr": 2118, "index": 0, "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "currentState"},
+
+      "hsuProtocolFiltering":
+    [
+      {
+          "protocolFilterPppoe":    { "object": 41216, "attr": 2180, "index": 0 , "deviceModes": ["HBS_ALL"], "SwCapabilities": ["ProtocolFiltering"], "name": "protocolFilterPppoe"},
+          "protocolFilterDhcp":     { "object": 41216, "attr": 2181, "index": 0 , "deviceModes": ["HBS_ALL"], "SwCapabilities": ["ProtocolFiltering"], "name": "protocolFilterDhcp"}
+      }     
+    ],
+    "entries":
+    [
+     {
+      "dhcpFilter":        { "object": 36352, "attr": 2185, "index": 0, "deviceModes": ["HBS_SECTOR", "HBS_TVWS"], "SwCapabilities": [], "name": "dhcpFilter"}
+     }
+    ]
+  },
+  "radius-dotX-authenticationServer":
+  {
+    "ipAddress":        { "object": 50944, "attr": 2110, "index": 1, "deviceModes": ["HBS_SECTOR", "HBS_TVWS"], "SwCapabilities": ["RadiusAuthenticationDotX"], "name": "serverIpAddress"},
+    "port":             { "object": 50944, "attr": 2111, "index": 1, "deviceModes": ["HBS_SECTOR", "HBS_TVWS"], "SwCapabilities": ["RadiusAuthenticationDotX"], "name": "serverPort"},
+    "secret":           { "object": 50944, "attr": 2112, "index": 1, "deviceModes": ["HBS_SECTOR", "HBS_TVWS"], "SwCapabilities": ["RadiusAuthenticationDotX"], "name": "serverSecret"}
+  },
+  "radius-dotX-accountingServer":
+  {
+    "ipAddress":    { "object": 50944, "attr": 2334, "index": 1, "deviceModes": ["HBS_SECTOR", "HBS_TVWS"], "SwCapabilities": ["RadiusAuthenticationDotXAccounting"], "name": "accountingIpAddress"},
+    "port":         { "object": 50944, "attr": 2193, "index": 1, "deviceModes": ["HBS_SECTOR", "HBS_TVWS"], "SwCapabilities": ["RadiusAuthenticationDotXAccounting"], "name": "accountingPort"},
+    "secret":       { "object": 50944, "attr": 2335, "index": 1, "deviceModes": ["HBS_SECTOR", "HBS_TVWS"], "SwCapabilities": ["RadiusAuthenticationDotXAccounting"], "name": "accountingSecret"}
+  },
+  "radius-dotX":
+  {
+    "mode":                     { "object": 50944, "attr": 2105, "index": 0, "deviceModes": ["HBS_SECTOR", "HBS_TVWS"], "SwCapabilities": ["RadiusAuthenticationDotX"],           "name": "isEnabled"},
+    "reAuthenticatePeriod":     { "object": 50944, "attr": 2117, "index": 0, "deviceModes": ["HBS_SECTOR", "HBS_TVWS"], "SwCapabilities": ["RadiusAuthenticationDotX"],           "name": "reAuthenticatePeriod"},
+    "accountingMode":           { "object": 50944, "attr": 2168, "index": 0, "deviceModes": ["HBS_SECTOR", "HBS_TVWS"], "SwCapabilities": ["RadiusAuthenticationDotXAccounting"], "name": "enableAccountingMode"},
+    "nasIdentifierConvention":  { "object": 48128, "attr": 2166, "index": 0, "deviceModes": ["HBS_SECTOR", "HBS_TVWS"], "SwCapabilities": ["RadiusAuthenticationDotX"],           "name": "nasIdentifierConvention"},
+    "authenticationServers":
+    [
+      {
+        "serverIpAddress":        { "object": 50944, "attr": 2110, "index": 1, "deviceModes": ["HBS_SECTOR", "HBS_TVWS"], "SwCapabilities": ["RadiusAuthenticationDotX"], "name": "serverIpAddress"},
+        "serverPort":             { "object": 50944, "attr": 2111, "index": 1, "deviceModes": ["HBS_SECTOR", "HBS_TVWS"], "SwCapabilities": ["RadiusAuthenticationDotX"], "name": "serverPort"},
+        "serverSecret":           { "object": 50944, "attr": 2112, "index": 1, "deviceModes": ["HBS_SECTOR", "HBS_TVWS"], "SwCapabilities": ["RadiusAuthenticationDotX"], "name": "serverSecret"}
+      },
+      {
+        "serverIpAddress":        { "object": 50944, "attr": 2110, "index": 2, "deviceModes": ["HBS_SECTOR", "HBS_TVWS"], "SwCapabilities": ["RadiusAuthenticationDotX"], "name": "serverIpAddress"},
+        "serverPort":         { "object": 50944, "attr": 2111, "index": 2, "deviceModes": ["HBS_SECTOR", "HBS_TVWS"], "SwCapabilities": ["RadiusAuthenticationDotX"], "name": "serverPort"},
+        "serverSecret":           { "object": 50944, "attr": 2112, "index": 2, "deviceModes": ["HBS_SECTOR", "HBS_TVWS"], "SwCapabilities": ["RadiusAuthenticationDotX"], "name": "serverSecret"}
+      }
+    ],
+    "accountingServers":
+    [
+      {
+        "accountingIpAddress":    { "object": 50944, "attr": 2334, "index": 1, "deviceModes": ["HBS_SECTOR", "HBS_TVWS"], "SwCapabilities": ["RadiusAuthenticationDotXAccounting"], "name": "accountingIpAddress"},
+        "accountingPort":         { "object": 50944, "attr": 2193, "index": 1, "deviceModes": ["HBS_SECTOR", "HBS_TVWS"], "SwCapabilities": ["RadiusAuthenticationDotXAccounting"], "name": "accountingPort"},
+        "accountingSecret":       { "object": 50944, "attr": 2335, "index": 1, "deviceModes": ["HBS_SECTOR", "HBS_TVWS"], "SwCapabilities": ["RadiusAuthenticationDotXAccounting"], "name": "accountingSecret"}
+      },
+      {
+        "accountingIpAddress":    { "object": 50944, "attr": 2334, "index": 2, "deviceModes": ["HBS_SECTOR", "HBS_TVWS"], "SwCapabilities": ["RadiusAuthenticationDotXAccounting"], "name": "accountingIpAddress"},
+        "accountingPort":         { "object": 50944, "attr": 2193, "index": 2, "deviceModes": ["HBS_SECTOR", "HBS_TVWS"], "SwCapabilities": ["RadiusAuthenticationDotXAccounting"], "name": "accountingPort"},
+        "accountingSecret":       { "object": 50944, "attr": 2335, "index": 2, "deviceModes": ["HBS_SECTOR", "HBS_TVWS"], "SwCapabilities": ["RadiusAuthenticationDotXAccounting"], "name": "accountingSecret"}
+      }
+    ],
+    "hsuProtocolFiltering":
+    [
+      {
+          "protocolFilterPppoe":    { "object": 41216, "attr": 2180, "index": 0 , "deviceModes": ["HBS_ALL"], "SwCapabilities": ["ProtocolFiltering"], "name": "protocolFilterPppoe"},
+          "protocolFilterDhcp":     { "object": 41216, "attr": 2181, "index": 0 , "deviceModes": ["HBS_ALL"], "SwCapabilities": ["ProtocolFiltering"], "name": "protocolFilterDhcp"}
+      }
+    ],
+    "serviceCategoriesEntries":
+    [
+     {
+      "ppoeFilter":        { "object": 36352, "attr": 2183, "index": 0, "deviceModes": ["HBS_SECTOR", "HBS_TVWS"], "SwCapabilities": [], "name": "ppoeFilter"},
+      "dhcpFilter":        { "object": 36352, "attr": 2185, "index": 0, "deviceModes": ["HBS_SECTOR", "HBS_TVWS"], "SwCapabilities": [], "name": "dhcpFilter"}
+     }
+    ]
+  },
+  "radius-authentication":
+  {
+    "mode":                         { "object": 50176, "attr": 2006, "index": 0, "deviceModes": ["HBS_SECTOR", "HBS_TVWS"], "SwCapabilities": ["RadiusAuthentication"], "name": "isEnabled"},
+    "webMode":                      { "object": 8960,  "attr": 1292, "index": 0, "deviceModes": ["ALL"],                    "SwCapabilities": [],                       "name": "webMode"},
+    "nasIdentifierConvention":      { "object": 48128, "attr": 2166, "index": 0, "deviceModes": ["HBS_SECTOR", "HBS_TVWS"], "SwCapabilities": ["RadiusAuthentication"], "name": "nasIdentifierConvention"},
+    "snmpMode":                     { "object": 8960,  "attr": 1543, "index": 0, "deviceModes": ["HBS_SECTOR", "HBS_TVWS"], "SwCapabilities": ["SnmpV3"],               "name": "snmpMode"},
+    "accessControlListMode":        { "object": 50176, "attr": 2005, "index": 0, "deviceModes": ["HBS_SECTOR", "HBS_TVWS"], "SwCapabilities": ["RadiusAuthentication"], "name": "accessControlListMode"},
+    "radiusDotXMode":               { "object": 50944, "attr": 2105, "index": 0, "deviceModes": ["HBS_SECTOR", "HBS_TVWS"], "SwCapabilities": ["RadiusAuthenticationDotX"],      "name": "radiusDotXMode"},
+    "authenticationServers":
+    [
+      {
+        "serverIpAddress":        { "object": 50176, "attr": 2010, "index": 1, "deviceModes": ["HBS_SECTOR", "HBS_TVWS"], "SwCapabilities": ["RadiusAuthentication"], "name": "ipAddress"},
+        "serverPort":             { "object": 50176, "attr": 2011, "index": 1, "deviceModes": ["HBS_SECTOR", "HBS_TVWS"], "SwCapabilities": ["RadiusAuthentication"], "name": "port"},
+        "serverNumberOfRetries":  { "object": 50176, "attr": 2014, "index": 1, "deviceModes": ["HBS_SECTOR", "HBS_TVWS"], "SwCapabilities": ["RadiusAuthentication"], "name": "numberOfRetries"},
+        "serverTimeout":          { "object": 50176, "attr": 2015, "index": 1, "deviceModes": ["HBS_SECTOR", "HBS_TVWS"], "SwCapabilities": ["RadiusAuthentication"], "name": "timeout"},
+        "serverSecret":           { "object": 50176, "attr": 2012, "index": 1, "deviceModes": ["HBS_SECTOR", "HBS_TVWS"], "SwCapabilities": ["RadiusAuthentication"], "name": "secret"}
+      },
+      {
+        "serverIpAddress":        { "object": 50176, "attr": 2010, "index": 2, "deviceModes": ["HBS_SECTOR", "HBS_TVWS"], "SwCapabilities": ["RadiusAuthentication"], "name": "ipAddress"},
+        "serverPort":             { "object": 50176, "attr": 2011, "index": 2, "deviceModes": ["HBS_SECTOR", "HBS_TVWS"], "SwCapabilities": ["RadiusAuthentication"], "name": "port"},
+        "serverNumberOfRetries":  { "object": 50176, "attr": 2014, "index": 2, "deviceModes": ["HBS_SECTOR", "HBS_TVWS"], "SwCapabilities": ["RadiusAuthentication"], "name": "numberOfRetries"},
+        "serverTimeout":          { "object": 50176, "attr": 2015, "index": 2, "deviceModes": ["HBS_SECTOR", "HBS_TVWS"], "SwCapabilities": ["RadiusAuthentication"], "name": "timeout"},
+        "serverSecret":           { "object": 50176, "attr": 2012, "index": 2, "deviceModes": ["HBS_SECTOR", "HBS_TVWS"], "SwCapabilities": ["RadiusAuthentication"], "name": "secret"}
+      }
+    ],
+    "accessControlList":
+    [
+      {
+        "aclIpAddress":        { "object": 50176, "attr": 1996, "index": 0, "deviceModes": ["HBS_SECTOR", "HBS_TVWS"], "SwCapabilities": ["RadiusAuthentication"], "name": "ipAddress"},
+        "aclSubnetMask":       { "object": 50176, "attr": 1997, "index": 0, "deviceModes": ["HBS_SECTOR", "HBS_TVWS"], "SwCapabilities": ["RadiusAuthentication"], "name": "subnetMask"}
+      }
+    ],
+    "whiteAccessList":
+    [
+      {
+        "walIpAddress":        { "object": 50176, "attr": 1993, "index": 1 , "deviceModes": ["HBS_SECTOR", "HBS_TVWS"], "SwCapabilities": ["RadiusAuthentication"], "name": "ipAddress"},
+        "waiSubnetMask":       { "object": 50176, "attr": 1994, "index": 1 , "deviceModes": ["HBS_SECTOR", "HBS_TVWS"], "SwCapabilities": ["RadiusAuthentication"], "name": "subnetMask"}
+      }
+    ],
+    "radiusDotXAccountingServers":
+    [
+      {
+        "dotXIpAddress":    { "object": 50944, "attr": 2334, "index": 1, "deviceModes": ["HBS_SECTOR", "HBS_TVWS"], "SwCapabilities": ["RadiusAuthenticationDotXAccounting"], "name": "dotXIpAddress"},
+        "dotXPort":         { "object": 50944, "attr": 2193, "index": 1, "deviceModes": ["HBS_SECTOR", "HBS_TVWS"], "SwCapabilities": ["RadiusAuthenticationDotXAccounting"], "name": "dotXPort"}
+      },
+      {
+        "dotXIpAddress":    { "object": 50944, "attr": 2334, "index": 2, "deviceModes": ["HBS_SECTOR", "HBS_TVWS"], "SwCapabilities": ["RadiusAuthenticationDotXAccounting"], "name": "dotXIpAddress"},
+        "dotXPort":         { "object": 50944, "attr": 2193, "index": 2, "deviceModes": ["HBS_SECTOR", "HBS_TVWS"], "SwCapabilities": ["RadiusAuthenticationDotXAccounting"], "name": "dotXPort"}
+      }
+    ],
+    "authorizationAccountingServers":
+    [
+      {
+        "authorizationIpAddress":        { "object": 48128, "attr": 2276, "index": 1, "deviceModes": ["HBS_SECTOR", "HBS_TVWS"], "SwCapabilities": ["RadiusAuthorizationAccounting"], "name": "authorizationIpAddress"},
+        "authorizationPort":             { "object": 48128, "attr": 2277, "index": 1, "deviceModes": ["HBS_SECTOR", "HBS_TVWS"], "SwCapabilities": ["RadiusAuthorizationAccounting"], "name": "authorizationPort"}
+      },
+      {
+        "authorizationIpAddress":        { "object": 48128, "attr": 2276, "index": 2, "deviceModes": ["HBS_SECTOR", "HBS_TVWS"], "SwCapabilities": ["RadiusAuthorizationAccounting"], "name": "authorizationIpAddress"},
+        "authorizationPort":             { "object": 48128, "attr": 2277, "index": 2, "deviceModes": ["HBS_SECTOR", "HBS_TVWS"], "SwCapabilities": ["RadiusAuthorizationAccounting"], "name": "authorizationPort"}
+      }
+      
+    ]
+  },
+  "authenticationServer":
+  {
+    "ipAddress":        { "object": 50176, "attr": 2010, "index": 1, "deviceModes": ["HBS_SECTOR", "HBS_TVWS"], "SwCapabilities": [], "name": "ipAddress"},
+    "port":             { "object": 50176, "attr": 2011, "index": 1, "deviceModes": ["HBS_SECTOR", "HBS_TVWS"], "SwCapabilities": [], "name": "port"},
+    "numOfRetries":     { "object": 50176, "attr": 2014, "index": 1, "deviceModes": ["HBS_SECTOR", "HBS_TVWS"], "SwCapabilities": [], "name": "secret"},
+    "timeout":          { "object": 50176, "attr": 2015, "index": 1, "deviceModes": ["HBS_SECTOR", "HBS_TVWS"], "SwCapabilities": [], "name": "timeout"},
+    "secret":           { "object": 50176, "attr": 2012, "index": 1, "deviceModes": ["HBS_SECTOR", "HBS_TVWS"], "SwCapabilities": [], "name": "numOfRetries"}
+    
+  },
+  "authorizationServer":
+  {
+    "ipAddress":        { "object": 48128, "attr": 1826, "index": 1, "deviceModes": ["HBS_SECTOR", "HBS_TVWS"], "SwCapabilities": [], "name": "ipAddress"},
+    "port":             { "object": 48128, "attr": 1822, "index": 1, "deviceModes": ["HBS_SECTOR", "HBS_TVWS"], "SwCapabilities": [], "name": "port"},
+    "numOfRetries":     { "object": 48128, "attr": 1828, "index": 1, "deviceModes": ["HBS_SECTOR", "HBS_TVWS"], "SwCapabilities": [], "name": "secret"},
+    "timeout":          { "object": 48128, "attr": 1831, "index": 1, "deviceModes": ["HBS_SECTOR", "HBS_TVWS"], "SwCapabilities": [], "name": "timeout"},
+    "secret":           { "object": 48128, "attr": 1827, "index": 1, "deviceModes": ["HBS_SECTOR", "HBS_TVWS"], "SwCapabilities": [], "name": "numOfRetries"}
+    
+  },
+  "accountingServer":
+  {
+    "ipAddress":        { "object": 48128, "attr": 2276, "index": 1, "deviceModes": ["HBS_SECTOR", "HBS_TVWS"], "SwCapabilities": ["RadiusAuthorizationAccounting"], "name": "ipAddress"},
+    "port":             { "object": 48128, "attr": 2277, "index": 1, "deviceModes": ["HBS_SECTOR", "HBS_TVWS"], "SwCapabilities": ["RadiusAuthorizationAccounting"], "name": "port"},
+    "numOfRetries":     { "object": 48128, "attr": 2279, "index": 1, "deviceModes": ["HBS_SECTOR", "HBS_TVWS"], "SwCapabilities": ["RadiusAuthorizationAccounting"], "name": "numOfRetries"},
+    "timeout":          { "object": 48128, "attr": 2281, "index": 1, "deviceModes": ["HBS_SECTOR", "HBS_TVWS"], "SwCapabilities": ["RadiusAuthorizationAccounting"], "name": "timeout"},
+    "secret":           { "object": 48128, "attr": 2278, "index": 1, "deviceModes": ["HBS_SECTOR", "HBS_TVWS"], "SwCapabilities": ["RadiusAuthorizationAccounting"], "name": "secret"}  
+  },
+  "radius-authorization":
+  {
+    "mode":                         { "object": 48128, "attr": 1781, "index": 0, "deviceModes": ["HBS_SECTOR", "HBS_TVWS"], "SwCapabilities": [],                                "name": "isEnabled"},
+    "accountingMode":               { "object": 48128, "attr": 2167, "index": 0, "deviceModes": ["HBS_SECTOR", "HBS_TVWS"], "SwCapabilities": ["RadiusAuthorizationAccounting"], "name": "enableAccountingMode"},
+    "nasIdentifierConvention":      { "object": 48128, "attr": 2166, "index": 0, "deviceModes": ["HBS_SECTOR", "HBS_TVWS"], "SwCapabilities": [],                                "name": "nasIdentifierConvention"},
+    "userName":                     { "object": 48128, "attr": 1782, "index": 0, "deviceModes": ["HBS_SECTOR", "HBS_TVWS"], "SwCapabilities": [],                                "name": "userName"},
+    "password":                     { "object": 48128, "attr": 1783, "index": 0, "deviceModes": ["HBS_SECTOR", "HBS_TVWS"], "SwCapabilities": [],                                "name": "password"},
+    "installConfirmationRequired":  { "object": 36608, "attr": 1824, "index": 0, "deviceModes": ["HBS_SECTOR", "HBS_TVWS"], "SwCapabilities": [],                                "name": "installConfirmationRequired"},
+    "radiusDotXMode":               { "object": 50944, "attr": 2105, "index": 0, "deviceModes": ["HBS_SECTOR", "HBS_TVWS"], "SwCapabilities": ["RadiusAuthenticationDotX"],      "name": "radiusDotXMode"},
+    "userIdentificationKeyType":    { "object": 48128, "attr": 2517, "index": 0, "deviceModes": ["HBS_SECTOR", "HBS_TVWS"], "SwCapabilities": [""],                              "name": "userIdentificationKeyType"},
+    "pollingUnitMode":              { "object": 48128, "attr": 2519, "index": 0, "deviceModes": ["HBS_SECTOR", "HBS_TVWS"], "SwCapabilities": [""],                              "name": "pollingUnitMode"},
+    "pollingRate":                  { "object": 48128, "attr": 1830, "index": 0, "deviceModes": ["HBS_SECTOR", "HBS_TVWS"], "SwCapabilities": [""],                              "name": "pollingRate"},
+    "serviceCustomerActivation":    { "object": 48128, "attr": 2516, "index": 0, "deviceModes": ["HBS_SECTOR", "HBS_TVWS"], "SwCapabilities": [""],                              "name": "serviceCustomerActivation"},
+    "SuInitiatedRegistration":      { "object": 36352, "attr": 2536, "index": 0, "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "SuInitiatedRegistration"},
+
+    "authorizationServers":
+    [
+      {
+        "serverIpAddress":        { "object": 48128, "attr": 1826, "index": 1, "deviceModes": ["HBS_SECTOR", "HBS_TVWS"], "SwCapabilities": [], "name": "serverIpAddress"},
+        "serverPort":             { "object": 48128, "attr": 1822, "index": 1, "deviceModes": ["HBS_SECTOR", "HBS_TVWS"], "SwCapabilities": [], "name": "serverPort"},
+        "serverNumberOfRetries":  { "object": 48128, "attr": 1828, "index": 1, "deviceModes": ["HBS_SECTOR", "HBS_TVWS"], "SwCapabilities": [], "name": "serverNumberOfRetries"},
+        "serverTimeout":          { "object": 48128, "attr": 1831, "index": 1, "deviceModes": ["HBS_SECTOR", "HBS_TVWS"], "SwCapabilities": [], "name": "serverTimeout"},
+        "serverSecret":           { "object": 48128, "attr": 1827, "index": 1, "deviceModes": ["HBS_SECTOR", "HBS_TVWS"], "SwCapabilities": [], "name": "serverSecret"}
+      },
+      {
+        "serverIpAddress":        { "object": 48128, "attr": 1826, "index": 2, "deviceModes": ["HBS_SECTOR", "HBS_TVWS"], "SwCapabilities": [], "name": "serverIpAddress"},
+        "serverPort":             { "object": 48128, "attr": 1822, "index": 2, "deviceModes": ["HBS_SECTOR", "HBS_TVWS"], "SwCapabilities": [], "name": "serverPort"},
+        "serverNumberOfRetries":  { "object": 48128, "attr": 1828, "index": 2, "deviceModes": ["HBS_SECTOR", "HBS_TVWS"], "SwCapabilities": [], "name": "serverNumberOfRetries"},
+        "serverTimeout":          { "object": 48128, "attr": 1831, "index": 2, "deviceModes": ["HBS_SECTOR", "HBS_TVWS"], "SwCapabilities": [], "name": "serverTimeout"},
+        "serverSecret":           { "object": 48128, "attr": 1827, "index": 2, "deviceModes": ["HBS_SECTOR", "HBS_TVWS"], "SwCapabilities": [], "name": "serverSecret"}
+      }
+    ],
+    "accountingServers":
+    [
+      {
+        "accountingIpAddress":        { "object": 48128, "attr": 2276, "index": 1, "deviceModes": ["HBS_SECTOR", "HBS_TVWS"], "SwCapabilities": ["RadiusAuthorizationAccounting"], "name": "accountingIpAddress"},
+        "accountingPort":             { "object": 48128, "attr": 2277, "index": 1, "deviceModes": ["HBS_SECTOR", "HBS_TVWS"], "SwCapabilities": ["RadiusAuthorizationAccounting"], "name": "accountingPort"},
+        "accountingNumberOfRetries":  { "object": 48128, "attr": 2279, "index": 1, "deviceModes": ["HBS_SECTOR", "HBS_TVWS"], "SwCapabilities": ["RadiusAuthorizationAccounting"], "name": "accountingNumberOfRetries"},
+        "accountingTimeout":          { "object": 48128, "attr": 2281, "index": 1, "deviceModes": ["HBS_SECTOR", "HBS_TVWS"], "SwCapabilities": ["RadiusAuthorizationAccounting"], "name": "accountingTimeout"},
+        "accountingSecret":           { "object": 48128, "attr": 2278, "index": 1, "deviceModes": ["HBS_SECTOR", "HBS_TVWS"], "SwCapabilities": ["RadiusAuthorizationAccounting"], "name": "accountingSecret"}
+      },
+      {
+        "accountingIpAddress":        { "object": 48128, "attr": 2276, "index": 2, "deviceModes": ["HBS_SECTOR", "HBS_TVWS"], "SwCapabilities": ["RadiusAuthorizationAccounting"], "name": "accountingIpAddress"},
+        "accountingPort":             { "object": 48128, "attr": 2277, "index": 2, "deviceModes": ["HBS_SECTOR", "HBS_TVWS"], "SwCapabilities": ["RadiusAuthorizationAccounting"], "name": "accountingPort"},
+        "accountingNumberOfRetries":  { "object": 48128, "attr": 2279, "index": 2, "deviceModes": ["HBS_SECTOR", "HBS_TVWS"], "SwCapabilities": ["RadiusAuthorizationAccounting"], "name": "accountingNumberOfRetries"},
+        "accountingTimeout":          { "object": 48128, "attr": 2281, "index": 2, "deviceModes": ["HBS_SECTOR", "HBS_TVWS"], "SwCapabilities": ["RadiusAuthorizationAccounting"], "name": "accountingTimeout"},
+        "accountingSecret":           { "object": 48128, "attr": 2278, "index": 2, "deviceModes": ["HBS_SECTOR", "HBS_TVWS"], "SwCapabilities": ["RadiusAuthorizationAccounting"], "name": "accountingSecret"}
+      }
+    ]
+  },
+  "radius-service-categories":
+  {
+    "radiusDotXMode":    { "object": 50944, "attr": 2105, "index": 0, "deviceModes": ["HBS_SECTOR", "HBS_TVWS"], "SwCapabilities": [], "name": "radiusDotXMode"},
+    "dhcpRelayMode":     { "object": 36352, "attr": 1904, "index": 0, "deviceModes": ["HBS_SECTOR", "HBS_TVWS"], "SwCapabilities": [], "name": "dhcpRelayMode"},
+
+    "entries":
+    [
+     {
+      "categoryIndex":     { "object": 36352, "attr": 1808, "index": 0, "deviceModes": ["HBS_SECTOR", "HBS_TVWS"], "SwCapabilities": [], "name": "categoryIndex"},
+      "categoryName":      { "object": 36352, "attr": 1809, "index": 0, "deviceModes": ["HBS_SECTOR", "HBS_TVWS"], "SwCapabilities": [], "name": "categoryName"},
+      "resourceType":      { "object": 36352, "attr": 1895, "index": 0, "deviceModes": ["HBS_SECTOR", "HBS_TVWS"], "SwCapabilities": [], "name": "resourceType"},
+      "upLinkResources":   { "object": 36352, "attr": 1810, "index": 0, "deviceModes": ["HBS_SECTOR", "HBS_TVWS"], "SwCapabilities": [], "name": "upLinkResources"},
+      "downLinkResources": { "object": 36352, "attr": 1811, "index": 0, "deviceModes": ["HBS_SECTOR", "HBS_TVWS"], "SwCapabilities": [], "name": "downLinkResources"},
+      "upLinkMir":         { "object": 36352, "attr": 1812, "index": 0, "deviceModes": ["HBS_SECTOR", "HBS_TVWS"], "SwCapabilities": [], "name": "upLinkMir"},
+      "downLinkMir":       { "object": 36352, "attr": 1813, "index": 0, "deviceModes": ["HBS_SECTOR", "HBS_TVWS"], "SwCapabilities": [], "name": "downLinkMir"},
+      "ppoeFilter":        { "object": 36352, "attr": 2183, "index": 0, "deviceModes": ["HBS_SECTOR", "HBS_TVWS"], "SwCapabilities": [], "name": "ppoeFilter"},
+      "dhcpFilter":        { "object": 36352, "attr": 2185, "index": 0, "deviceModes": ["HBS_SECTOR", "HBS_TVWS"], "SwCapabilities": [], "name": "dhcpFilter"}
+     } 
+    ]
+  },
+  "service-category-qos": 
+  {
+    "maxRtQueuesPercent":  { "object": 41216, "attr": 1347, "index": 0, "attrType": "NONE", "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "maxRtQueuesPercent"},
+    "vlanQueueGroup":      { "object": 36352, "attr": 1345, "index": 0, "attrType": "NONE", "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "vlanQueueGroup"},
+    "diffservQueueGroup":  { "object": 36352, "attr": 1346, "index": 0, "attrType": "NONE", "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "diffservQueueGroup"},
+    "qosMode":             { "object": 36352, "attr": 1344, "index": 0, "attrType": "NONE", "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "qosMode"},
+    "voIPState":           { "object": 36352, "attr": 2061, "index": 0, "attrType": "NONE", "deviceModes": ["HBS_SECTOR", "HBS_TVWS"], "SwCapabilities": [], "name": "voIPState"},
+    "uplinkWeight":        { "object": 36352, "attr": 1815, "index": 0, "attrType": "NONE", "deviceModes": ["HBS_SECTOR", "HBS_TVWS"], "SwCapabilities": [], "name": "uplinkWeight"},
+    "downlinkWeight":      { "object": 36352, "attr": 1817, "index": 0, "attrType": "NONE", "deviceModes": ["HBS_SECTOR", "HBS_TVWS"], "SwCapabilities": [], "name": "downlinkWeight"},
+    "uplinkMir":           { "object": 36352, "attr": 1814, "index": 0, "attrType": "NONE", "deviceModes": ["HBS_SECTOR", "HBS_TVWS"], "SwCapabilities": [], "name": "uplinkMir"},
+    "downlinkMir":         { "object": 36352, "attr": 1816, "index": 0, "attrType": "NONE", "deviceModes": ["HBS_SECTOR", "HBS_TVWS"], "SwCapabilities": [], "name": "downlinkMir"},
+    "uplinkStrict":        { "object": 36352, "attr": 1820, "index": 0, "attrType": "NONE", "deviceModes": ["HBS_SECTOR", "HBS_TVWS"], "SwCapabilities": [], "name": "uplinkStrict"},
+    "downlinkStrict":      { "object": 36352, "attr": 1821, "index": 0, "attrType": "NONE", "deviceModes": ["HBS_SECTOR", "HBS_TVWS"], "SwCapabilities": [], "name": "downlinkStrict"}
+  },
+  "secured-sync":
+  {
+    "SecuredSync": { "object": 36864, "attr": 2299, "index": 0, "deviceModes": ["ALL"], "SwCapabilities": [], "name": "SecuredSync"}
+  },
+  "brigde-table-size":
+  {
+    "tableSize": { "object": 36352, "attr": 2311, "index": 0, "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "tableSize"}
+  },
+  "brigde-table":
+  {    
+    "entries":
+    [
+     {
+      "macAddress":     { "object": 36352, "attr": 2308, "index": 0, "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "macAddress"},
+      "interfaceId":    { "object": 36352, "attr": 2310, "index": 0, "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "interfaceId"}
+      } 
+    ]
+  },
+  "sector-self-backhaul":
+  {
+    "suInterconnection": { "object": 36352, "attr": 2534, "index": 0, "deviceModes": ["HBS_ALL"], "SwCapabilities": [],"name": "suInterconnection"},
+    "suList": { "object": 36352, "attr": 2430, "index": 0, "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "suList"},
+    "igmpSnoopingState": { "object": 36352, "attr": 2118, "index": 0, "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "igmpSnoopingState"}
+  },
+  "igmp":
+  {
+    "currentState": { "object": 36352, "attr": 2118, "index": 0, "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "currentState"},
+    "robustness": { "object": 36352, "attr": 2119, "index": 0, "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "robustness"},
+    "vlanId": { "object": 36352, "attr": 2449, "index": 0, "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "vlanId"},
+    "backhaulSuList": { "object": 36352, "attr": 2430, "index": 0, "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "suList"},
+    "suInterconnection": { "object": 36352, "attr": 2534, "index": 0, "deviceModes": ["HBS_ALL"], "SwCapabilities": [],"name": "suInterconnection"}
+
+    },
+  "self-registered-mode":
+  {
+        "SuInitiatedRegistration":   { "object": 36352, "attr": 2536, "index": 0, "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "SuInitiatedRegistration"}
+  },   
+  "self-registered":
+  {
+      "SuInitiatedRegistration":   { "object": 36352, "attr": 2536, "index": 0, "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "SuInitiatedRegistration"},
+      "SelfRegSuQoSAdminState":   { "object": 36352, "attr": 2537, "index": 0, "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "SelfRegSuQoSAdminState"},
+      "SelfRegSuQoSUpQueWeight":   { "object": 36352, "attr": 2538, "index": 0, "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "SelfRegSuQoSUpQueWeight"},
+      "SelfRegSuQoSDownQueWeight":   { "object": 36352, "attr": 2539, "index": 0, "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "SelfRegSuQoSDownQueWeight"},
+      "SelfRegSuQoSUpQueMir":   { "object": 36352, "attr": 2540, "index": 0, "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "SelfRegSuQoSUpQueMir"},
+      "SelfRegSuQoSDownQueMir":   { "object": 36352, "attr": 2541, "index": 0, "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "SelfRegSuQoSDownQueMir"},
+      "SelfRegSuQoSUpStrict":   { "object": 36352, "attr": 2542, "index": 0, "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "SelfRegSuQoSUpStrict"},
+      "SelfRegSuQoSDownStrict":   { "object": 36352, "attr": 2543, "index": 0, "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "SelfRegSuQoSDownStrict"},
+      "SelfRegSuVlanMajorMode":   { "object": 36352, "attr": 2544, "index": 0, "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "SelfRegSuVlanMajorMode"},
+      "SelfRegSuVlanTrEgressMode":   { "object": 36352, "attr": 2545, "index": 0, "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "SelfRegSuVlanTrEgressMode"},
+      "SelfRegSuVlanTrIngressMode":   { "object": 36352, "attr": 2546, "index": 0, "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "SelfRegSuVlanTrIngressMode"},
+      "SelfRegSuVlanTag":   { "object": 36352, "attr": 2547, "index": 0, "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "SelfRegSuVlanTag"},
+      "SelfRegSuVlanPri":   { "object": 36352, "attr": 2548, "index": 0, "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "SelfRegSuVlanPri"},
+      "SelfRegSuVlanEgressFilters":   { "object": 36352, "attr": 2549, "index": 0, "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "SelfRegSuVlanEgressFilters"},
+      "aggregateCapacity":        { "object": 36352, "attr": 1500, "index": 0, "deviceModes": ["HSU_LOCAL"], "SwCapabilities": [], "name": "aggregateCapacity"},
+      "radiusAuthMode":      { "object": 48128, "attr": 1781, "index": 0, "deviceModes": ["HBS_ALL"], "SwCapabilities": [],  "name": "radiusAuthMode"},
+      "maxRtQueuesPercent":  { "object": 41216, "attr": 1347, "index": 0, "attrType": "NONE", "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "maxRtQueuesPercent"},
+      "vlanQueueGroup":      { "object": 36352, "attr": 1345, "index": 0, "attrType": "NONE", "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "vlanQueueGroup"},
+      "diffservQueueGroup":  { "object": 36352, "attr": 1346, "index": 0, "attrType": "NONE", "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "diffservQueueGroup"},
+      "qosMode":             { "object": 36352, "attr": 1344, "index": 0, "attrType": "NONE", "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "qosMode"},
+      "SelfRegSuVlanTPID":   { "object": 36352, "attr": 2552, "index": 0, "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "SelfRegSuVlanTPID"},
+      "SelfRegSuVlanUntagBitmap":   { "object": 36352, "attr": 2553, "index": 0, "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "SelfRegSuVlanUntagBitmap"},
+      "providerTpIdList":    { "object": 36352, "attr": 1480, "index": 0, "attrType": "NONE", "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "providerTpIdList"}
+
+    }
+
+}

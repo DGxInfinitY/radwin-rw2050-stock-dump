@@ -1,0 +1,8 @@
+Package: kmod-qca-nss-drv-l2tpv2
+Version: 3.14.43+g5aae540-1
+Depends: kernel (=3.14.43-1-daafb31db719c2a6aebe1e757c7c737d), kmod-qca-nss-drv, kmod-l2tp
+Source: package/kernel/qca-nss-clients
+Section: kernel
+Architecture: ipq806x
+Installed-Size: 4135
+Description:  Kernel driver for NSS (connection manager) - l2tp

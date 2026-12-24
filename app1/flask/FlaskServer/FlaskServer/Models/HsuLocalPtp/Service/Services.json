@@ -1,0 +1,29 @@
+{
+  "alarms-local-hsu": 
+  {
+    "alarmsData":
+    [
+      {
+        "rawDateTime":  { "object": 9728, "attr": 762, "index": 0, "deviceModes": ["HSU_LOCAL"], "SwCapabilities": [], "name": "rawDateTime"},
+        "message":      { "object": 9728, "attr": 763, "index": 0, "deviceModes": ["HSU_LOCAL"], "SwCapabilities": [], "name": "message"},
+        "severity":     { "object": 9728, "attr": 757, "index": 0, "deviceModes": ["HSU_LOCAL"], "SwCapabilities": [], "name": "severity"},
+        "interface":    { "object": 9728, "attr": 759, "index": 0, "deviceModes": ["HSU_LOCAL"], "SwCapabilities": [], "name": "interface"}
+      }  
+    ],
+    "upTime":      { "object": 8960, "attr": 535, "index": 0, "deviceModes": ["ALL"], "SwCapabilities": [], "name": "upTime" }
+  },
+  "events": 
+  {
+    "eventsData": 
+    [
+      {
+        "index":       { "object": 9728, "attr": 1008, "index": 0, "deviceModes": ["ALL"], "SwCapabilities": [], "name": "dateTime"},
+        "rawDateTime": { "object": 9728, "attr": 1009, "index": 0, "deviceModes": ["ALL"], "SwCapabilities": [], "name": "dateTime"},
+        "message":     { "object": 9728, "attr": 1010, "index": 0, "deviceModes": ["ALL"], "SwCapabilities": [], "name": "message"},
+        "severity":    { "object": 9728, "attr": 1011, "index": 0, "deviceModes": ["ALL"], "SwCapabilities": [], "name": "severity"},
+        "interface":   { "object": 9728, "attr": 1012, "index": 0, "deviceModes": ["ALL"], "SwCapabilities": [], "name": "interface"}
+      }
+    ],
+    "upTime": { "object": 8960, "attr": 535, "index": 0, "deviceModes": ["ALL"] , "SwCapabilities": [] }
+  } 
+}

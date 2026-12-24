@@ -1,0 +1,35 @@
+#!/bin/ash
+
+# Configure wifi interface parameters combining currently configured params
+
+cur_ssid=$(uci show wireless.@wifi-iface[0].ssid | cut -d "=" -f2)
+
+cur_key=$(uci show wireless.@wifi-iface[0].key | cut -d "=" -f2)
+
+echo "config wifi-device  wifi0"
+echo -e "\toption type	qcawifi"
+echo -e "\toption channel	auto"
+echo -e "\toption hwmode	11ng"
+echo -e "\t# REMOVE THIS LINE TO ENABLE WIFI:"
+echo -e "\toption disabled 1"
+echo ""
+
+echo "config wifi-iface"
+echo -e "\toption device 'wifi0'"
+echo -e "\toption network 'wan'"
+echo -e "\toption mode 'ap'"
+
+if [ ! -z "$cur_ssid" ]; then
+	echo -e "\toption ssid $cur_ssid"
+else
+	echo -e "\toption ssid 'R-DEFAULT_SERIAL'"
+fi
+echo -e "\toption encryption 'psk2+ccmp'"
+
+if [ ! -z "$cur_key" ]; then
+	echo -e "\toption key $cur_key"
+else
+	echo -e "\toption key 'wireless'"
+fi
+echo -e "\toption isolate '1'"
+echo ""

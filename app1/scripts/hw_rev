@@ -1,0 +1,34 @@
+#!/bin/sh /etc/rc.common
+
+START=13
+STOP=69
+
+
+boot(){
+		# Read HW Revision and Update it
+        cd /app/HWRev; /app/HWRev/HW_REV_UCI
+        # Read WLAN Vendor information
+		. /app/scripts/wlan_vendor_prep
+		# Show it in boot
+		/app/HWRev/HW_REV
+		config_load vendor
+		local Eth_Mac=`uci show vendor.hw_rev.Eth_Mac | awk -F"=" '{print $2}' | sed "s/'//g"` 
+		echo "Mac is $Eth_Mac"
+		#ifconfig eth0 hw ether $Eth_Mac
+		uci set network.lan.macaddr="$Eth_Mac"
+		uci commit network 
+		# Retrieve boot version and put in vendor
+		local mtd=`cat /proc/mtd | grep -e "0:APPSBL" | grep -v "ENV" | cut -d ":" -f1 | sed s/mtd/mtdblock/`
+		local boot_ver=`strings /dev/$mtd | grep ULC | sed -e 's/.*\[//g' | sed -e 's/,/_/g' -e 's/\] /_/g' -e 's/(//g' -e 's/ - /_/g' -e 's/)//g'`
+		echo Uboot MTD is at /dev/$mtd
+		echo Uboot Version is $boot_ver
+ 		uci set vendor.boot='boot'
+		uci set vendor.boot.release="$boot_ver"
+		# Get Rootfs And Kernel version to UCI
+		local rootfs_ver=`cat /etc/radwin_rootfs_version | grep Version | sed -e 's/Version: //g'`
+		local kernel_ver=`uname -v | awk '/^#/{print$1;}' | sed -e 's/#//g'`
+		uci set vendor.rootfs='rootfs'
+		uci set vendor.rootfs.release="$rootfs_ver"
+		uci set vendor.kernel='kernel'
+		uci set vendor.kernel.release="$kernel_ver"
+}

@@ -1,0 +1,10 @@
+Package: ubox
+Version: 2014-03-27-fd4bb41ee7ab136d25609c2a917beea5d52b723b
+Depends: libc, libubox, ubusd, ubus, libuci
+Source: package/system/ubox
+License: GPLv2
+Section: base
+Maintainer: John Crispin <blogic@openwrt.org>
+Architecture: ipq806x
+Installed-Size: 21609
+Description:  OpenWrt system helper toolbox

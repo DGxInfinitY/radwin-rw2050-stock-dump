@@ -1,0 +1,64 @@
+#!/bin/sh
+
+status=0
+
+if [ $# -eq 1 ]; then
+	if [ "$1" = "-h" ]; then
+		echo "Usage:"
+		echo "   ./NET_CFG_START - synchronize UCI from flash"
+		echo
+		echo "Return Values:"
+		echo "   0 - can read flash and update UCI from either block"
+		echo "   1 - Problem with both blocks"
+		exit
+	fi
+fi
+
+clear
+
+# find folder is containing scripts
+DIR=$(dirname "$0"); DIR=$(eval "cd \"$DIR\" && pwd")
+
+. $DIR/NET_CFG 0 /tmp/net_tmp1 2> /dev/null
+res_block1=$?
+. $DIR/NET_CFG 1 /tmp/net_tmp2 2> /dev/null
+res_block2=$?
+
+# We print results for application indication if implemented
+echo result_block1=$res_block1
+echo result_block2=$res_block2
+
+# Now we want to put defaults into network
+rm -rf /etc/config/network
+cp /rom/etc/uci-defaults/network /tmp/set_network_def
+chmod a+x /tmp/set_network_def
+/tmp/set_network_def
+rm -rf /tmp/set_network_def
+/app/scripts/network_config
+/etc/init.d/hw_rev boot
+
+
+# Now we want to update UCI from a good copy
+if [ $res_block1 -eq 0 ]; then
+	# 1st copy is OK - lets update the uci from it
+	. $DIR/netcfg_uci /tmp/net_tmp1
+
+	# if 2nd block is bad let's try and burn with the good info
+	if [ $res_block2 -ne 0 ]; then
+		. $DIR/NET_CFG_WR /tmp/net_tmp1
+	fi
+else
+	# 1st copy is BAD, 2nd is ok
+	if [ $res_block2 -eq 0 ]; then
+		. $DIR/netcfg_uci /tmp/net_tmp2
+		. $DIR/NET_CFG_WR /tmp/net_tmp2
+	else
+		# Both copies are bad
+		status=1
+	fi
+fi
+
+rm -rf /tmp/net_tmp*
+echo result=$status
+return $status
+

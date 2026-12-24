@@ -1,0 +1,290 @@
+{
+  "data": {
+    "linkData": [
+        {
+            "macAddress": "001567680D7F",
+            "serviceCategory": "0",
+            "rssChain1": {
+            "rssDl": -73,
+            "rssUl": -70
+            },
+            "rssChain2": {
+            "rssDl": -78,
+            "rssUl": -61
+            },
+            "carrierId": 1,
+            "trafficLan2": {
+            "txRateFpsLan": "0",
+            "rxRateMbpsLan": "0.0",
+            "txRateMbpsLan": "0.0",
+            "rxRateFpsLan": "0"
+            },
+            "trafficLan1": {
+            "txRateFpsLan": "1",
+            "rxRateMbpsLan": "0.0",
+            "txRateMbpsLan": "0.0",
+            "rxRateFpsLan": "5"
+            },
+            "bsaAzimuth": "12849",
+            "trafficAggregate": {
+            "txRateFpsLan": "1",
+            "rxRateMbpsLan": "0.0",
+            "txRateMbpsLan": "0.0",
+            "rxRateFpsLan": "5"
+            },
+            "atpcStatus": "Off",
+            "state": 4,
+            "location": "tel aviv",
+            "resourcesDl": "0",
+            "iPv6Address": null,
+            "swVersion": null,
+            "aggregateCapacity": "51",
+            "rss": {
+            "rssDl": -73,
+            "rssUl": -70
+        },
+        "name": "181",
+        "serialNumber": "12345678901234561234567890123456",
+        "rateUl": "86.7Mbps (2x16-QAM 3/4) 20MHz",
+        "range": 0,
+        "throughput": {
+          "maxThroughputUl": 51700000,
+          "peakThroughputDl": 17696848,
+          "throughputUl": 146105,
+          "peakThroughputUl": 22951325,
+          "maxThroughputDl": 51700000,
+          "throughputDl": 113352
+        },
+        "igmpMg": "0",
+        "resourcesUl": "0",
+        "rateDl": "43.3Mbps (2xQPSK 3/4) 20MHz",
+        "ipAddress": "10.10.0.181"
+      },
+        {
+            "macAddress": "001567680D7G",
+            "serviceCategory": "0",
+            "rssChain1": {
+            "rssDl": -73,
+            "rssUl": -70
+            },
+            "rssChain2": {
+            "rssDl": -78,
+            "rssUl": -61
+            },
+            "carrierId": 1,
+            "trafficLan2": {
+            "txRateFpsLan": "0",
+            "rxRateMbpsLan": "0.0",
+            "txRateMbpsLan": "0.0",
+            "rxRateFpsLan": "0"
+            },
+            "trafficLan1": {
+            "txRateFpsLan": "1",
+            "rxRateMbpsLan": "0.0",
+            "txRateMbpsLan": "0.0",
+            "rxRateFpsLan": "5"
+            },
+            "bsaAzimuth": "12849",
+            "trafficAggregate": {
+            "txRateFpsLan": "1",
+            "rxRateMbpsLan": "0.0",
+            "txRateMbpsLan": "0.0",
+            "rxRateFpsLan": "5"
+            },
+            "atpcStatus": "Off",
+            "state": 4,
+            "location": "tel aviv",
+            "resourcesDl": "0",
+            "iPv6Address": null,
+            "swVersion": null,
+            "aggregateCapacity": "51",
+            "rss": {
+            "rssDl": -73,
+            "rssUl": -70
+        },
+        "name": "182",
+        "serialNumber": "12345678901234561234567890123456",
+        "rateUl": "86.7Mbps (2x16-QAM 3/4) 20MHz",
+        "range": 0,
+        "throughput": {
+          "maxThroughputUl": 51700000,
+          "peakThroughputDl": 17696848,
+          "throughputUl": 146105,
+          "peakThroughputUl": 22951325,
+          "maxThroughputDl": 51700000,
+          "throughputDl": 113352
+        },
+        "igmpMg": "0",
+        "resourcesUl": "0",
+        "rateDl": "43.3Mbps (2xQPSK 3/4) 20MHz",
+        "ipAddress": "10.10.0.182"
+      },
+      {
+            "macAddress": "001567680D7W",
+            "serviceCategory": "0",
+            "rssChain1": {
+            "rssDl": -73,
+            "rssUl": -70
+            },
+            "rssChain2": {
+            "rssDl": -78,
+            "rssUl": -61
+            },
+            "carrierId": 1,
+            "trafficLan2": {
+            "txRateFpsLan": "0",
+            "rxRateMbpsLan": "0.0",
+            "txRateMbpsLan": "0.0",
+            "rxRateFpsLan": "0"
+            },
+            "trafficLan1": {
+            "txRateFpsLan": "1",
+            "rxRateMbpsLan": "0.0",
+            "txRateMbpsLan": "0.0",
+            "rxRateFpsLan": "5"
+            },
+            "bsaAzimuth": "12849",
+            "trafficAggregate": {
+            "txRateFpsLan": "1",
+            "rxRateMbpsLan": "0.0",
+            "txRateMbpsLan": "0.0",
+            "rxRateFpsLan": "5"
+            },
+            "atpcStatus": "Off",
+            "state": 4,
+            "location": "tel aviv",
+            "resourcesDl": "0",
+            "iPv6Address": null,
+            "swVersion": null,
+            "aggregateCapacity": "51",
+            "rss": {
+            "rssDl": -73,
+            "rssUl": -70
+        },
+        "name": "183",
+        "serialNumber": "12345678901234561234567890123456",
+        "rateUl": "86.7Mbps (2x16-QAM 3/4) 20MHz",
+        "range": 0,
+        "throughput": {
+          "maxThroughputUl": 51700000,
+          "peakThroughputDl": 17696848,
+          "throughputUl": 146105,
+          "peakThroughputUl": 22951325,
+          "maxThroughputDl": 51700000,
+          "throughputDl": 113352
+        },
+        "igmpMg": "0",
+        "resourcesUl": "0",
+        "rateDl": "43.3Mbps (2xQPSK 3/4) 20MHz",
+        "ipAddress": "10.10.0.183"
+      },
+      {
+            "macAddress": "001567680D7T",
+            "serviceCategory": "0",
+            "rssChain1": {
+            "rssDl": -73,
+            "rssUl": -70
+            },
+            "rssChain2": {
+            "rssDl": -78,
+            "rssUl": -61
+            },
+            "carrierId": 1,
+            "trafficLan2": {
+            "txRateFpsLan": "0",
+            "rxRateMbpsLan": "0.0",
+            "txRateMbpsLan": "0.0",
+            "rxRateFpsLan": "0"
+            },
+            "trafficLan1": {
+            "txRateFpsLan": "1",
+            "rxRateMbpsLan": "0.0",
+            "txRateMbpsLan": "0.0",
+            "rxRateFpsLan": "5"
+            },
+            "bsaAzimuth": "12849",
+            "trafficAggregate": {
+            "txRateFpsLan": "1",
+            "rxRateMbpsLan": "0.0",
+            "txRateMbpsLan": "0.0",
+            "rxRateFpsLan": "5"
+            },
+            "atpcStatus": "Off",
+            "state": 4,
+            "location": "tel aviv",
+            "resourcesDl": "0",
+            "iPv6Address": null,
+            "swVersion": null,
+            "aggregateCapacity": "51",
+            "rss": {
+            "rssDl": -73,
+            "rssUl": -70
+        },
+        "name": "184",
+        "serialNumber": "12345678901234561234567890123456",
+        "rateUl": "86.7Mbps (2x16-QAM 3/4) 20MHz",
+        "range": 0,
+        "throughput": {
+          "maxThroughputUl": 51700000,
+          "peakThroughputDl": 17696848,
+          "throughputUl": 146105,
+          "peakThroughputUl": 22951325,
+          "maxThroughputDl": 51700000,
+          "throughputDl": 113352
+        },
+        "igmpMg": "0",
+        "resourcesUl": "0",
+        "rateDl": "43.3Mbps (2xQPSK 3/4) 20MHz",
+        "ipAddress": "10.10.0.184"
+      }
+    ],
+    "upTime": "551200",
+    "trafficLan1": {
+      "txRateFpsLan": "0",
+      "rxRateMbpsLan": "0.0",
+      "txRateMbpsLan": "0.0",
+      "rxRateFpsLan": "0"
+    },
+    "carrier1Data": {
+      "hbsState": "inactive",
+      "cirBeResourcesDl": 0,
+      "channelBw": 20,
+      "txPower": 0,
+      "band": "5.730-5.845 GHz FCC/IC",
+      "frequency": "5830",
+      "cirBeResourcesUl": 0,
+      "SectorFreqBandId": "0"
+    },
+    "ipAddres": "10.0.0.180",
+    "readOnlyState": "enabled",
+    "productName": "RW5000/HBS/5200/F58/FCC/EXT - RW-5200-0250",
+    "registerHsus": [{
+      "macAddress": ""
+    }],
+    "carrier2Data": {
+      "hbsState": "transceiving",
+      "cirBeResourcesDl": 0,
+      "channelBw": 20,
+      "txPower": 0,
+      "band": "5.730-5.845 GHz FCC/IC",
+      "frequency": "5830",
+      "cirBeResourcesUl": 0,
+      "SectorFreqBandId": "0"
+    },
+    "gpsData": {
+      "latitude": "",
+      "status": "undefined",
+      "altitude": "",
+      "longitude": ""
+    },
+    "subnetMask": "255.255.255.0",
+    "txRatio": 500,
+    "sectorId": "carolineSetup1",
+    "trafficLan2": {
+      "txRateFpsLan": "0",
+      "rxRateMbpsLan": "0.0",
+      "txRateMbpsLan": "0.0",
+      "rxRateFpsLan": "0"
+    }
+  }
+}

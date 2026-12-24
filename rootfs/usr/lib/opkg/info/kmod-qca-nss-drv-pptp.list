@@ -1,0 +1,2 @@
+/etc/modules.d/51-qca-nss-drv-pptp
+/lib/modules/3.14.43/qca-nss-pptp.ko

@@ -1,0 +1,14 @@
+Package: kmod-ipt-ipsec
+Version: 3.14.43-1
+Depends: kernel (=3.14.43-1-daafb31db719c2a6aebe1e757c7c737d), kmod-ipt-core
+Source: package/kernel/linux
+License: GPLv2
+Section: kernel
+Status: unknown hold not-installed
+Architecture: ipq806x
+Installed-Size: 2940
+Description:  Netfilter (IPv4) modules for matching IPSec packets
+ Includes:
+ - ah
+ - esp
+ - policy

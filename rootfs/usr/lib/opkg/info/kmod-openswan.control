@@ -1,0 +1,9 @@
+Package: kmod-openswan
+Version: 3.14.43+2.6.41-1
+Depends: kernel (=3.14.43-1-daafb31db719c2a6aebe1e757c7c737d), kmod-ipv6, kmod-crypto-ocf
+Source: qca/feeds/networking/openswan
+Section: kernel
+Architecture: ipq806x
+Installed-Size: 160194
+Description:  Openswan is an IPsec implementation for Linux.
+ This package contains the Openswan kernel module.

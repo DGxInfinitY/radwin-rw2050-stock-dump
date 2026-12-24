@@ -1,0 +1,22 @@
+{
+  "oduVersion":             { "object": 2560,  "attr": 194,  "index": 0, "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "oduVersion" },
+  "actualConnectMode":      { "object": 36608, "attr": 1551, "index": 0, "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "actualConnectMode" },
+  "linkMode":               { "object": 2560,  "attr": 1528, "index": 0, "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "linkMode" },
+  "hbsServiceMaxNumOfHSUs": { "object": 36608, "attr": 1382, "index": 0, "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "hbsServiceMaxNumOfHSUs" },
+  "serialNumber":           { "object": 2560,  "attr": 964,  "index": 0, "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "serialNumber" },
+  "swCapabilities" :        { "object": 2560,  "attr": 1898, "index": 0, "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "SwCapabilities" },
+  "numOfLanPorts" :         { "object": 36352, "attr": 718,  "index": 0, "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "numOfLanPorts" },
+  "ipParamsConfig":         { "object": 2560,  "attr": 874,  "index": 0, "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "ipParamsConfig" },
+  "macAddress":             { "object": 2560 , "attr": 196,  "index": 0, "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "macAddress"},
+  "carriersData":           { "object": 36864, "attr": 1984, "index": 0, "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "carriersData"},
+  "carrier1Data": 
+  {
+    "hbsState1":   { "object": 36608, "attr": 1168, "index": 1,     "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "hbsState1" },
+    "numOfLinks1": { "object": 36608, "attr": 1170, "index": [1,0], "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "numOfLinks1" }
+  },
+  "carrier2Data": 
+  {
+    "hbsState2":   { "object": 36608, "attr": 1168, "index": 2,     "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "hbsState2" },
+    "numOfLinks2": { "object": 36608, "attr": 1170, "index": [2,0], "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "numOfLinks2" }
+  }
+}

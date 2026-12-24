@@ -1,0 +1,10 @@
+Package: kmod-pppol2tp
+Version: 3.14.43-1
+Depends: kernel (=3.14.43-1-daafb31db719c2a6aebe1e757c7c737d), kmod-ppp, kmod-pppox, kmod-l2tp
+Source: package/kernel/linux
+License: GPLv2
+Section: kernel
+Status: unknown hold not-installed
+Architecture: ipq806x
+Installed-Size: 9725
+Description:  Kernel modules for PPPoL2TP (PPP over L2TP) support

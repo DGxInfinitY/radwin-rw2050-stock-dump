@@ -1,0 +1,23 @@
+{
+    "productName":          { "object": 36608, "attr": 870 , "index": 0, "deviceModes": ["HBS_PTP"], "SwCapabilities": [], "name": "productName" },
+    "name":                 { "object": 8960,  "attr": 537,  "index": 0, "deviceModes": ["HBS_PTP"], "SwCapabilities": [], "name": "name"},
+    "location":             { "object": 8960,  "attr": 538,  "index": 0, "deviceModes": ["HBS_PTP"], "SwCapabilities": [], "name": "location"},
+    "sectorId":             { "object": 36608, "attr": 1253, "index": 0, "deviceModes": ["HBS_PTP"], "SwCapabilities": [], "name": "sectorId" },
+    "ipParamsConfig":       { "object": 2560,  "attr": 874,  "index": 0, "deviceModes": ["HBS_PTP"], "SwCapabilities": [], "name": "ipParamsConfig"},
+    "ipV6ParamsConfig":     { "object": 2560,  "attr": 1613, "index": 0, "deviceModes": ["HBS_PTP"], "SwCapabilities": [], "name": "ipV6ParamsConfig"},
+    "subnetV6Prefix":       { "object": 2560,  "attr": 1609, "index": 0, "deviceModes": ["HBS_PTP"], "SwCapabilities": [], "name": "subnetV6Prefix"},
+    "ipStack":              { "object": 2560,  "attr": 1611, "index": 0, "deviceModes": ["HBS_PTP"], "SwCapabilities": [], "name": "ipStack"},
+    "serialNumber":         { "object": 2560,  "attr": 964,  "index": 0, "deviceModes": ["HBS_PTP"], "SwCapabilities": [], "name": "serialNumber" },
+    "macAddress":           { "object": 2560 , "attr": 196,  "index": 0, "deviceModes": ["HBS_PTP"], "SwCapabilities": [], "name": "macAddress"},
+    "agentMajorVersion":    { "object": 9728,  "attr": 691,  "index": 0, "deviceModes": ["HBS_PTP"], "SwCapabilities": [], "name": "agentMajorVersion"},
+    "agentMinorVersion":    { "object": 9728,  "attr": 692,  "index": 0, "deviceModes": ["HBS_PTP"], "SwCapabilities": [], "name": "agentMinorVersion"},
+    "swCapabilities":       { "object": 2560,  "attr": 1898, "index": 0, "deviceModes": ["HBS_PTP"], "SwCapabilities": [], "name": "SwCapabilities" },
+    "gpsStatus":            { "object": 40960, "attr": 1581, "index": 0, "deviceModes": ["HBS_PTP"], "SwCapabilities": [], "name": "gpsStatus"},
+    "bandId":               { "object": 39936, "attr": 993,  "index": 0, "deviceModes": ["HBS_PTP"], "SwCapabilities": [], "name": "bandId"},
+    "hsuMacAddress":        { "object": 36608, "attr": 1217, "index": 1, "deviceModes": ["HBS_PTP"], "SwCapabilities": [], "name": "hsuMacAddress"},
+    "upTime":               { "object": 8960,  "attr": 535,  "index": 0, "deviceModes": ["HBS_PTP"], "SwCapabilities": [], "name": "upTime" },
+    "carrier1Data": 
+    {
+        "comboSubBandTableIndex1":  { "object": 39936, "attr": 2266, "index": 1, "attrType": "NONE",  "deviceModes": ["HBS_ALL"], "SwCapabilities": [] }
+    }
+} 

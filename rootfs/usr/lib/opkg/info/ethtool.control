@@ -1,0 +1,9 @@
+Package: ethtool
+Version: 3.7-1
+Depends: libc
+Source: qca/feeds/oldpackages/net/ethtool
+Section: net
+Architecture: ipq806x
+Installed-Size: 80277
+Description:  ethtool is a small utility for examining and tuning your ethernet-based
+ network interface

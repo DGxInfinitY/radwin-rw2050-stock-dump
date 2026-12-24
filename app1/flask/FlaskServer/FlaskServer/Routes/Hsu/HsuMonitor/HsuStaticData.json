@@ -1,0 +1,16 @@
+{
+    "productName":      { "object": 36608, "attr": 870 , "index": 0, "deviceModes": ["HSU_LOCAL"], "SwCapabilities": [], "name": "productName" },
+    "name":             { "object": 8960,  "attr": 537,  "index": 0, "deviceModes": ["HSU_LOCAL"], "SwCapabilities": [], "name": "name"},
+    "location":         { "object": 8960,  "attr": 538,  "index": 0, "deviceModes": ["HSU_LOCAL"], "SwCapabilities": [], "name": "location"},
+    "sectorId":         { "object": 36608, "attr": 1253, "index": 0, "deviceModes": ["HSU_LOCAL"], "SwCapabilities": [], "name": "sectorId" },
+    "workingMode":      { "object": 36608, "attr": 857,  "index": 0, "deviceModes": ["HSU_LOCAL"], "SwCapabilities": [], "name": "workingMode" },
+    "channelBW":        { "object": 36864, "attr": 803,  "index": 0, "deviceModes": ["HSU_LOCAL"], "SwCapabilities": [], "name": "channelBW" },
+    "ipParamsConfig":   { "object": 2560,  "attr": 874,  "index": 0, "deviceModes": ["HSU_LOCAL"], "SwCapabilities": [], "name": "ipParamsConfig"},
+    "ipV6ParamsConfig": { "object": 2560,  "attr": 1613, "index": 0, "deviceModes": ["HSU_LOCAL"], "SwCapabilities": [], "name": "ipV6ParamsConfig"},
+    "subnetV6Prefix":   { "object": 2560,  "attr": 1609, "index": 0, "deviceModes": ["HSU_LOCAL"], "SwCapabilities": [], "name": "subnetV6Prefix"},
+    "ipStack":          { "object": 2560,  "attr": 1611, "index": 0, "deviceModes": ["HSU_LOCAL"], "SwCapabilities": [], "name": "ipStack"},
+    "antennaType":      { "object": 36864, "attr": 903,  "index": 0, "deviceModes": ["HSU_LOCAL"], "SwCapabilities": [], "name": "antennaType"},
+    "wifiMode":         { "object": 2560,  "attr": 1578, "index": 0, "deviceModes": ["HSU_LOCAL"], "SwCapabilities": [], "name": "wifiMode"},
+    "macAddress":       { "object": 2560 , "attr": 196,  "index": 0, "deviceModes": ["HSU_LOCAL"], "SwCapabilities": [], "name": "macAddress"},
+    "resolution":       { "object": 39936, "attr": 1446, "index": 0, "deviceModes": ["HSU_LOCAL"], "SwCapabilities": [], "name": "resolution"}
+}

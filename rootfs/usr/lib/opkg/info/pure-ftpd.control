@@ -1,0 +1,12 @@
+Package: pure-ftpd
+Version: 1.0.36-1
+Depends: libc, libelf1
+Source: qca/feeds/oldpackages/net/pure-ftpd
+Section: net
+Architecture: ipq806x
+Installed-Size: 101164
+Description:  Pure-FTPd is a free (BSD), secure, production-quality and standard-conformant
+ FTP server. It doesn't provide useless bells and whistles, but focuses on
+ efficiency and ease of use.
+ It provides simple answers to common needs, plus unique  useful features for
+ personal users as well as hosting providers.

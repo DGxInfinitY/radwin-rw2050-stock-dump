@@ -1,0 +1,61 @@
+#!/bin/sh
+boardbin_to_uci() {
+	$(dd if=$2 bs=2 count=3 skip=3 > /tmp/bbin.mac 2> /dev/null)
+
+	mac_addr=$(hexdump -e '5/1 "%02.2x:" 1/1 "%02.2x"' /tmp/bbin.mac)
+
+#		echo Final MAC is $mac_addr
+
+	$(dd if=$2 bs=2 count=1 skip=22 > /tmp/bbin.sub-vendor 2> /dev/null)
+
+	sub_vendor=$(hexdump -e '2/1 "%02.2x"' /tmp/bbin.sub-vendor)
+
+	$(dd if=$2 bs=2 count=1 skip=23 > /tmp/bbin.compensation 2> /dev/null)
+
+	compensation=$(hexdump -e '2/1 "%02.2x"' /tmp/bbin.compensation)
+
+#		echo Final Sub-Vendor is $sub_vendor
+
+#		echo Setting up UCI
+	if [ ! -e /etc/config/vendor ]; then
+		touch /etc/config/vendor
+	fi
+
+	uci set vendor.$1=$1
+
+	uci set vendor.$1.mac=$mac_addr
+	uci set vendor.$1.sub_vendor=$sub_vendor
+	uci set vendor.$1.compensation=$compensation
+	
+	uci commit vendor
+
+	rm -rf /tmp/bbin.mac
+	rm -rf /tmp/bbin.compensation
+	rm -rf /tmp/bbin.sub-vendor
+}
+
+defaults_to_uci() {
+	if [ -e /etc/config/vendor ]; then
+		touch /etc/config/vendor
+	fi
+
+	uci set vendor.$1=$1
+
+	uci set vendor.$1.mac=0
+	uci set vendor.$1.sub_vendor=0
+
+	uci commit vendor
+}
+
+if [ -e /tmp/wifi0.caldata ]; then 
+	boardbin_to_uci wifi /tmp/wifi0.caldata
+else
+	defaults_to_uci wifi
+fi
+	
+if [ -e /tmp/wifi1.caldata ]; then 
+	boardbin_to_uci rdw_modem /tmp/wifi1.caldata
+else
+	defaults_to_uci rdw_modem
+fi
+

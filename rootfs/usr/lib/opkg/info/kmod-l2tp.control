@@ -1,0 +1,10 @@
+Package: kmod-l2tp
+Version: 3.14.43-1
+Depends: kernel (=3.14.43-1-daafb31db719c2a6aebe1e757c7c737d), kmod-ipv6
+Source: package/kernel/linux
+License: GPLv2
+Section: kernel
+Status: unknown hold not-installed
+Architecture: ipq806x
+Installed-Size: 14590
+Description:  Kernel modules for L2TP V3 Support

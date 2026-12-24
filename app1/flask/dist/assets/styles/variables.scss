@@ -1,0 +1,101 @@
+$default-font: "Myriad Pro", serif;
+$white-color: #fff;
+// Red
+$red-color: #F44336;
+$login-background-color: #f23d12;
+$pink-color: #F06192;
+$purple-color:#AB45BC;
+$error-color: #d0021b;
+// Blue
+$light-blue: #B3E5FC;
+$card-content-light-blue-backround: #c0eafc;
+$blue-color: #5bc0de;
+$blue-color-sec: #46b8da;
+$project-circle-blue: #5BC7F8;
+$blue-box-color: #2196F3;
+$bluish: #03a9f4;
+$modal-btn-color :#009db9;
+$modal-btn-color-hover :#0094b9;
+$action-btn-color :#009db9;
+$table-header-color: rgba(3, 169, 244, 0.4);
+$selected-project-color: #5bc0de;
+// Icons
+$hbs-color: #8db5d3;
+$wo-result-color: #72cd9a;
+$wo-request-color: #f47f6b;
+// Shadow
+$shadow-color: #d3d3d3;
+$input-placeholder-color:#E0DEDE;
+$shadowColor: rgba(0,0,0,0.35);
+// Dark
+$wt-project-gray-color: #dddddd;
+$grey-background-color: #eeeeee;
+$login-devices-background-color: #f6f8f8;
+$border-color: #dfdfdf;
+$right-nav-border: #ebebeb;
+$analytics-count-label-color: #91989b;
+$silver-color: silver;
+$unit-label-color: #91989b;
+$silver-color-param: #92999c;
+$grayText: #949b9e;
+$darkGrayText: #6a6a76;
+$soft-grey: #d9d9d9;
+$param-color:#737373;
+$blackText: #39474d;
+$inputColor: silver;
+$black-color: black;
+$search-color :#898989;
+
+$active-slider-color: #7ed321;
+$hbs-good-signal: #4CAF50;
+$hbs-low-signal: #E57373;
+$hbs-site-survey: #FFCA28;
+$hbs-no-coverage: #808080;
+
+// Analytics
+$analytics-background-color: #F9F9F9;
+$analytics-border: #d4d4d4;
+
+$text-hover-background-color: #eef0f1;
+$text-hover-background-color-no-opacity: #dedede;
+
+// Sized
+$menu-max-width: 90vw;
+$menu-width: 27.5rem;
+$minor-menu-width: 27.5rem;
+$minor-menu-width-table: 40vw;
+$menu-height: 5.5rem;
+$header-height: 5.5rem;
+$menu-active-height: $menu-height - .1rem;
+
+$sidebar-width: 27.5rem;
+$large-sidebar-width:35.3rem;
+$sidebar-minor-width: 45.7rem;
+$minor-actions-panel-height: 11.6rem;
+
+// Tool-Bar config
+
+$unfocused-gray: #807e80;
+$active-card-background: #f8f8f8;
+
+//Card content constants
+$card-content-list-title: #6a6a76;
+$card-content-list-item-background: #f2f9f9;
+
+// Scroll
+$scroll-hover-color-track: #e2e7e7;
+$scroll-hover-color-thumb: #bfbfbf;
+$scroll-color-track: #e2e7e7;
+$scroll-color-thumb: #f6f6f6;
+
+//filter
+
+$default-na-color :#B0BEC5;
+$card-content-light-blue-background: #c0eafc;
+$selected-background-light-blue-color: #d9f5f5;
+
+// Header-list
+$header-list-background-color: #fefefe;
+$header-list-border-color: #e4e4e4;
+$header-list-font-size: 1.3rem;
+$header-list-mobile-font-size: 1.5rem;

@@ -1,0 +1,5 @@
+{
+    "ipStack":          { "object": 2560, "attr": 1611, "index": 0, "deviceModes": ["ALL"], "SwCapabilities": ["IpV6"], "name": "ipStack"},
+    "ipParamsConfig":   { "object": 2560, "attr": 874,  "index": 0, "deviceModes": ["ALL"], "SwCapabilities": [],       "name": "ipParamsConfig"},
+    "ipV6ParamsConfig": { "object": 2560, "attr": 1613, "index": 0, "deviceModes": ["ALL"], "SwCapabilities": ["IpV6"], "name": "ipV6ParamsConfig"}    
+}

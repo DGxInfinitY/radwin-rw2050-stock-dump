@@ -1,0 +1,7 @@
+DISTRIB_ID="OpenWrt"
+DISTRIB_RELEASE="Bleeding Edge"
+DISTRIB_REVISION="r43761"
+DISTRIB_CODENAME="barrier_breaker"
+DISTRIB_TARGET="ipq806x/generic"
+DISTRIB_DESCRIPTION="OpenWrt Barrier Breaker r43761"
+DISTRIB_TAINTS="no-all busybox override"

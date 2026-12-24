@@ -1,0 +1,8 @@
+/etc/sysctl.d/qca-nss-ecm.conf
+/etc/uci-defaults/99-qca-nss-ecm
+/usr/bin/ecm_dump.sh
+/etc/init.d/qca-nss-ecm
+/etc/firewall.d/qca-nss-ecm
+/lib/modules/3.14.43/ecm.ko
+/etc/modules.d/52-qca-nss-ecm-premium
+/etc/rc.d/S70qca-nss-ecm

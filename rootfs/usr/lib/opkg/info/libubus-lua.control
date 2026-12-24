@@ -1,0 +1,10 @@
+Package: libubus-lua
+Version: 2015-05-25_2-34c6e818e431cc53478a0f7c7c1eca07d194d692
+Depends: libc, libubus, liblua
+Source: package/system/ubus
+License: LGPL-2.1
+Section: libs
+Maintainer: Felix Fietkau <nbd@openwrt.org>
+Architecture: ipq806x
+Installed-Size: 6284
+Description:  Lua binding for the OpenWrt RPC client

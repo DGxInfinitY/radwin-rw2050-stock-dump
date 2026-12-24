@@ -1,0 +1,2184 @@
+/dts-v1/;
+
+/ {
+	#address-cells = <0x01>;
+	boot_version = <0x43524d2d 0x424f4f54 0x2e42462e 0x332e312e 0x312d3030 0x3038350a>;
+	compatible = "qcom,ipq40xx-apdk04.1", "qcom,ipq40xx";
+	tz_version = <0x43524d2d 0x545a2e42 0x462e322e 0x372d3030 0x3036330a>;
+	#size-cells = <0x01>;
+	interrupt-parent = <0x01>;
+	model = "Qualcomm Technologies, Inc. IPQ40xx/AP-DK04.1-C1";
+
+	cpus {
+		#address-cells = <0x01>;
+		#size-cells = <0x00>;
+
+		cpu@3 {
+			enable-method = "qcom,arm-cortex-acc";
+			compatible = "arm,cortex-a7";
+			clock-frequency = <0x00>;
+			device_type = "cpu";
+			reg = <0x03>;
+			clocks = <0x02 0x09>;
+		};
+
+		cpu@1 {
+			enable-method = "qcom,arm-cortex-acc";
+			compatible = "arm,cortex-a7";
+			clock-frequency = <0x00>;
+			device_type = "cpu";
+			reg = <0x01>;
+			clocks = <0x02 0x09>;
+		};
+
+		cpu@0 {
+			enable-method = "qcom,arm-cortex-acc";
+			compatible = "arm,cortex-a7";
+			clock-frequency = <0x00>;
+			device_type = "cpu";
+			reg = <0x00>;
+			clocks = <0x02 0x09>;
+		};
+
+		cpu@2 {
+			enable-method = "qcom,arm-cortex-acc";
+			compatible = "arm,cortex-a7";
+			clock-frequency = <0x00>;
+			device_type = "cpu";
+			reg = <0x02>;
+			clocks = <0x02 0x09>;
+		};
+	};
+
+	soc {
+		#address-cells = <0x01>;
+		ranges;
+		compatible = "simple-bus";
+		#size-cells = <0x01>;
+
+		wifi@a800000 {
+			qca,msi_base = <0x50>;
+			reset-names = "wifi_cpu_init", "wifi_radio_srif", "wifi_radio_warm", "wifi_radio_cold", "wifi_core_warm", "wifi_core_cold";
+			status = "ok";
+			compatible = "qca,rdwm-ipq40xx", "qca,wifi-ipq40xx";
+			interrupts = <0x00 0x30 0x01 0x00 0x31 0x01 0x00 0x32 0x01 0x00 0x33 0x01 0x00 0x34 0x01 0x00 0x35 0x01 0x00 0x36 0x01 0x00 0x37 0x01 0x00 0x38 0x01 0x00 0x39 0x01 0x00 0x3a 0x01 0x00 0x3b 0x01 0x00 0x3c 0x01 0x00 0x3d 0x01 0x00 0x3e 0x01 0x00 0x3f 0x01 0x00 0xa9 0x00>;
+			core-id = <0x01>;
+			qca,msi_addr = <0xb006040>;
+			interrupt-names = "msi0", "msi1", "msi2", "msi3", "msi4", "msi5", "msi6", "msi7", "msi8", "msi9", "msi10", "msi11", "msi12", "msi13", "msi14", "msi15", "legacy";
+			reg = <0xa800000 0x200000>;
+			clocks = <0x02 0x3d 0x02 0x3e 0x02 0x3f>;
+			resets = <0x02 0x06 0x02 0x07 0x02 0x08 0x02 0x09 0x02 0x0a 0x02 0x0b>;
+			clock-names = "wifi_wcss_cmd", "wifi_wcss_ref", "wifi_wcss_rtc";
+		};
+
+		clock-controller@1800000 {
+			linux,phandle = <0x02>;
+			compatible = "qcom,gcc-ipq40xx";
+			phandle = <0x02>;
+			#reset-cells = <0x01>;
+			reg = <0x1800000 0x60000>;
+			#clock-cells = <0x01>;
+		};
+
+		wifi@a000000 {
+			qca,msi_base = <0x40>;
+			reset-names = "wifi_cpu_init", "wifi_radio_srif", "wifi_radio_warm", "wifi_radio_cold", "wifi_core_warm", "wifi_core_cold";
+			status = "ok";
+			compatible = "qca,wifi-ipq40xx";
+			interrupts = <0x00 0x20 0x01 0x00 0x21 0x01 0x00 0x22 0x01 0x00 0x23 0x01 0x00 0x24 0x01 0x00 0x25 0x01 0x00 0x26 0x01 0x00 0x27 0x01 0x00 0x28 0x01 0x00 0x29 0x01 0x00 0x2a 0x01 0x00 0x2b 0x01 0x00 0x2c 0x01 0x00 0x2d 0x01 0x00 0x2e 0x01 0x00 0x2f 0x01 0x00 0xa8 0x00>;
+			core-id = <0x00>;
+			qca,msi_addr = <0xb006040>;
+			interrupt-names = "msi0", "msi1", "msi2", "msi3", "msi4", "msi5", "msi6", "msi7", "msi8", "msi9", "msi10", "msi11", "msi12", "msi13", "msi14", "msi15", "legacy";
+			reg = <0xa000000 0x200000>;
+			clocks = <0x02 0x3a 0x02 0x3b 0x02 0x3c>;
+			resets = <0x02 0x00 0x02 0x01 0x02 0x02 0x02 0x03 0x02 0x04 0x02 0x05>;
+			clock-names = "wifi_wcss_cmd", "wifi_wcss_ref", "wifi_wcss_rtc";
+		};
+
+		tcsr@1949000 {
+			compatible = "qcom,tcsr";
+			qcom,wifi_glb_cfg = <0x41000000>;
+			reg = <0x1949000 0x100>;
+		};
+
+		spi@78b5000 {
+			#address-cells = <0x01>;
+			qcom,infinite-mode = <0x00>;
+			qcom,use-bam;
+			status = "ok";
+			pinctrl-names = "default";
+			compatible = "qcom,spi-qup-v2";
+			qcom,bam-producer-pipe-index = <0x05>;
+			spi-max-frequency = <0x16e3600>;
+			interrupts = <0x00 0x5f 0x00 0x00 0xee 0x00>;
+			qcom,bam-consumer-pipe-index = <0x04>;
+			interrupt-names = "spi_irq", "spi_bam_irq";
+			reg = <0x78b5000 0x600 0x7884000 0x23000>;
+			clocks = <0x02 0x17 0x02 0x15>;
+			reg-names = "spi_physical", "spi_bam_physical";
+			#size-cells = <0x00>;
+			qcom,master-id = <0x00>;
+			clock-names = "core_clk", "iface_clk";
+			pinctrl-0 = <0x4a>;
+
+			st-gyro-spi@0 {
+				compatible = "st,l3gd20";
+				spi-max-frequency = <0x7a1200>;
+				reg = <0x00>;
+			};
+		};
+
+		uart@78b0000 {
+			interrupt-map = <0x00 0x01 0x00 0x6c 0x00 0x01 0x01 0x00 0xee 0x00>;
+			#address-cells = <0x00>;
+			qcom,bam-rx-ep-pipe-index = <0x03>;
+			#interrupt-cells = <0x01>;
+			interrupt-map-mask = <0xffffffff>;
+			pinctrl-1 = <0x57>;
+			linux,phandle = <0x56>;
+			status = "disabled";
+			pinctrl-names = "default", "sleep";
+			compatible = "qcom,msm-hsuart-v14";
+			phandle = <0x56>;
+			interrupts = <0x00 0x01 0x02>;
+			interrupt-names = "core_irq", "bam_irq";
+			reg = <0x78b0000 0x200 0x7884000 0x23000>;
+			clocks = <0x02 0x15 0x02 0x1b>;
+			reg-names = "core_mem", "bam_mem";
+			qcom,bam-tx-ep-pipe-index = <0x02>;
+			qcom,master-id = <0x56>;
+			clock-names = "iface_clk", "core_clk";
+			interrupt-parent = <0x56>;
+			pinctrl-0 = <0x57>;
+		};
+
+		qcom,pcie@80000 {
+			interrupt-map = <0x00 0x01 0x00 0x8d 0x00 0x01 0x01 0x00 0x8e 0x00 0x02 0x01 0x00 0x8f 0x00 0x03 0x01 0x00 0x90 0x00 0x04 0x01 0x00 0x91 0x00 0x05 0x01 0x00 0x92 0x00 0x06 0x01 0x00 0x93 0x00 0x07 0x01 0x00 0x94 0x00 0x08 0x01 0x00 0x95 0x00 0x09 0x01 0x00 0x96 0x00 0x0a 0x01 0x00 0x97 0x00 0x0b 0x01 0x00 0x98 0x00>;
+			#address-cells = <0x00>;
+			#interrupt-cells = <0x01>;
+			qcom,ep-latency = <0x0a>;
+			reset-names = "pcie_rst_axi_m_ares", "pcie_rst_axi_s_ares", "pcie_rst_pipe_ares", "pcie_rst_axi_m_vmidmt_ares", "pcie_rst_axi_s_xpu_ares", "pcie_rst_parf_xpu_ares", "pcie_rst_phy_ares", "pcie_rst_axi_m_sticky_ares", "pcie_rst_pipe_sticky_ares", "pcie_rst_pwr_ares", "pcie_rst_ahb_res", "pcie_rst_phy_ahb_ares";
+			interrupt-map-mask = <0xffffffff>;
+			linux,phandle = <0x51>;
+			perst-gpio = <0x52 0x26 0x00>;
+			status = "ok";
+			compatible = "qcom,msm_pcie";
+			wake-gpio = <0x52 0x28 0x00>;
+			phandle = <0x51>;
+			interrupts = <0x00 0x01 0x02 0x03 0x04 0x05 0x06 0x07 0x08 0x09 0x0a 0x0b 0x0c>;
+			qcom,ctrl-amt = <0x01>;
+			interrupt-names = "int_msi", "int_a", "int_b", "int_c", "int_d", "int_pls_pme", "int_pme_legacy", "int_pls_err", "int_aer_legacy", "int_pls_link_up", "int_pls_link_down", "int_bridge_flush_n", "int_wake";
+			cell-index = <0x00>;
+			reg = <0x80000 0x2000 0x99000 0x800 0x40000000 0xf1d 0x40000f20 0xa8 0x40100000 0x1000 0x40200000 0x100000 0x40300000 0xd00000>;
+			clocks = <0x02 0x26 0x02 0x27 0x02 0x28>;
+			reg-names = "parf", "phy", "dm_core", "elbi", "conf", "io", "bars";
+			resets = <0x02 0x1c 0x02 0x1b 0x02 0x1a 0x02 0x19 0x02 0x18 0x02 0x17 0x02 0x16 0x02 0x15 0x02 0x14 0x02 0x13 0x02 0x12 0x02 0x11>;
+			clkreq-gpio = <0x52 0x27 0x00>;
+			clock-names = "pcie_0_cfg_ahb_clk", "pcie_0_mstr_axi_clk", "pcie_0_slv_axi_clk";
+			interrupt-parent = <0x51>;
+			max-clock-frequency-hz = <0x00 0x00 0x00>;
+		};
+
+		restart@4ab000 {
+			compatible = "qcom,pshold";
+			reg = <0x4ab000 0x04>;
+		};
+
+		qcom,sps {
+			compatible = "qcom,msm_sps_4k";
+			qcom,device-type = <0x03>;
+			qcom,pipe-attr-ee;
+		};
+
+		ssphy@0 {
+			reset-names = "por_rst";
+			linux,phandle = <0x4c>;
+			status = "ok";
+			qca,emulation = <0x00>;
+			compatible = "qca,uni-ssphy";
+			phandle = <0x4c>;
+			reg = <0x9a000 0x800>;
+			reg-names = "phy_base";
+			resets = <0x02 0x0c>;
+			qca,host = <0x01>;
+		};
+
+		qcom,nand@7980000 {
+			qcom,msm-bus,name = "qpic_nand";
+			qcom,msm-bus,vectors-KBps = <0x5b 0x200 0x00 0x00 0x5b 0x200 0x61a80 0xc3500>;
+			status = "ok";
+			compatible = "qcom,msm-nand";
+			qcom,msm-bus,num-paths = <0x01>;
+			interrupts = <0x00 0x65 0x00>;
+			interrupt-names = "bam_irq";
+			reg = <0x7980000 0x40000 0x7984000 0x1a000>;
+			clocks = <0x02 0x2b 0x02 0x2c>;
+			reg-names = "nand_phys", "bam_phys";
+			qcom,msm-bus,num-cases = <0x02>;
+			clock-names = "iface_clk", "core_clk";
+
+			partition@340000 {
+				label = "0:APPSBL";
+				reg = <0x340000 0x100000>;
+			};
+
+			partition@120000 {
+				label = "0:QSEE";
+				reg = <0x120000 0xa0000>;
+			};
+
+			partition@1c0000 {
+				label = "0:CDT";
+				reg = <0x1c0000 0x80000>;
+			};
+
+			partition@440000 {
+				label = "0:ART";
+				reg = <0x440000 0x80000>;
+			};
+
+			partition@80000 {
+				label = "0:MIBIB";
+				reg = <0x80000 0x60000>;
+			};
+
+			partition@e0000 {
+				label = "0:BOOTCONFIG";
+				reg = <0xe0000 0x40000>;
+			};
+
+			partition@2c0000 {
+				label = "0:APPSBLENV";
+				reg = <0x2c0000 0x80000>;
+			};
+
+			partition@240000 {
+				label = "0:DDRPARAMS";
+				reg = <0x240000 0x80000>;
+			};
+
+			partition@0 {
+				label = "0:SBL1";
+				reg = <0x00 0x80000>;
+			};
+
+			partition@4c0000 {
+				label = "rootfs";
+				reg = <0x4c0000 0x7b00000>;
+			};
+		};
+
+		hsphy@a8000 {
+			reset-names = "por_rst", "srif_rst";
+			linux,phandle = <0x4d>;
+			status = "ok";
+			qca,emulation = <0x00>;
+			compatible = "qca,baldur-usb2-hsphy";
+			phandle = <0x4d>;
+			reg = <0xa8000 0x40>;
+			reg-names = "phy_base";
+			resets = <0x02 0x0f 0x02 0x10>;
+			qca,host = <0x01>;
+		};
+
+		i2c@78b7000 {
+			#address-cells = <0x01>;
+			pinctrl-1 = <0x4f>;
+			qcom,bam-pipe-idx-prod = <0x09>;
+			status = "ok";
+			pinctrl-names = "i2c_active", "i2c_sleep";
+			compatible = "qcom,i2c-msm-v2";
+			qcom,clk-freq-out = <0x186a0>;
+			qcom,clk-freq-in = <0x122ae10>;
+			qcom,noise-rjct-scl = <0x00>;
+			interrupts = <0x00 0x61 0x00 0x00 0xee 0x00>;
+			qcom,noise-rjct-sda = <0x00>;
+			interrupt-names = "qup_irq", "bam_irq";
+			reg = <0x78b7000 0x600 0x7884000 0x23000>;
+			clocks = <0x02 0x15 0x02 0x16>;
+			reg-names = "qup_phys_addr", "bam_phys_addr";
+			#size-cells = <0x00>;
+			qcom,master-id = <0x00>;
+			qcom,bam-pipe-idx-cons = <0x08>;
+			clock-names = "iface_clk", "core_clk";
+			pinctrl-0 = <0x4f>;
+
+			qca_codec@12 {
+				status = "disabled";
+				compatible = "qca,ipq40xx-codec";
+				reg = <0x12>;
+			};
+
+			lcd_ts@40 {
+				status = "disabled";
+				compatible = "qca,gsl1680_ts";
+				reg = <0x40>;
+			};
+		};
+
+		ess_tcsr@1953000 {
+			compatible = "qcom,tcsr";
+			reg = <0x1953000 0x1000>;
+			qcom,ess-interface-select = <0x00>;
+		};
+
+		interrupt-controller@b000000 {
+			#interrupt-cells = <0x03>;
+			linux,phandle = <0x01>;
+			compatible = "qcom,msm-qgic2";
+			interrupt-controller;
+			phandle = <0x01>;
+			reg = <0xb000000 0x1000 0xb002000 0x1000>;
+		};
+
+		edma@c080000 {
+			qcom,mdio_supported;
+			qcom,poll_required = <0x01>;
+			qcom,phy_mdio_addr = <0x04>;
+			qcom,page-mode = <0x00>;
+			compatible = "qcom,ess-edma";
+			qcom,rx_head_buf_size = <0x830>;
+			interrupts = <0x00 0x41 0x01 0x00 0x42 0x01 0x00 0x43 0x01 0x00 0x44 0x01 0x00 0x45 0x01 0x00 0x46 0x01 0x00 0x47 0x01 0x00 0x48 0x01 0x00 0x49 0x01 0x00 0x4a 0x01 0x00 0x4b 0x01 0x00 0x4c 0x01 0x00 0x4d 0x01 0x00 0x4e 0x01 0x00 0x4f 0x01 0x00 0x50 0x01 0x00 0xf0 0x01 0x00 0xf1 0x01 0x00 0xf2 0x01 0x00 0xf3 0x01 0x00 0xf4 0x01 0x00 0xf5 0x01 0x00 0xf6 0x01 0x00 0xf7 0x01 0x00 0xf8 0x01 0x00 0xf9 0x01 0x00 0xfa 0x01 0x00 0xfb 0x01 0x00 0xfc 0x01 0x00 0xfd 0x01 0x00 0xfe 0x01 0x00 0xff 0x01>;
+			reg = <0xc080000 0x8000>;
+			qcom,forced_duplex = <0x01>;
+			qcom,forced_speed = <0x3e8>;
+			qcom,port_id_wan = <0x05>;
+
+			gmac1 {
+				local-mac-address = [00 00 00 00 00 00];
+			};
+
+			gmac0 {
+				local-mac-address = [00 00 00 00 00 00];
+			};
+		};
+
+		tcsr@1957000 {
+			compatible = "qcom,tcsr";
+			qcom,wifi_noc_memtype_m0_m2 = <0x2222222>;
+			reg = <0x1957000 0x100>;
+		};
+
+		rdw-spi {
+			#address-cells = <0x01>;
+			compatible = "rdw,rdw-spi";
+			reg = <0xf4240 0x00>;
+			#size-cells = <0x00>;
+
+			ad9361-phy@0 {
+				adi,fagc-final-overrange-count = <0x03>;
+				adi,rssi-duration = <0x3e8>;
+				adi,rssi-restart-mode = <0x03>;
+				adi,aux-dac1-tx-delay-us = <0x00>;
+				#address-cells = <0x01>;
+				spi-cpha;
+				adi,agc-outer-thresh-high = <0x05>;
+				adi,tx-rf-port-input-select = <0x00>;
+				adi,agc-adc-large-overload-exceed-counter = <0x0a>;
+				adi,gc-dec-pow-measurement-duration = <0x2000>;
+				adi,fagc-rst-gla-if-en-agc-pulled-high-mode = <0x00>;
+				adi,fagc-power-measurement-duration-in-state5 = <0x40>;
+				adi,rx-data-clock-delay = <0x00>;
+				adi,temp-sense-measurement-interval-ms = <0x3e8>;
+				adi,fagc-lpf-final-settling-steps = <0x01>;
+				adi,agc-attack-delay-extra-margin-us = <0x01>;
+				adi,gc-rx1-mode = <0x02>;
+				adi,fagc-lock-level-lmt-gain-increase-enable;
+				adi,agc-inner-thresh-high = <0x0a>;
+				adi,ctrl-outs-index = <0x00>;
+				adi,fagc-lock-level-gain-increase-upper-limit = <0x05>;
+				adi,agc-gain-update-interval-us = <0x3e8>;
+				adi,fagc-dec-pow-measurement-duration = <0x40>;
+				adi,gc-rx2-mode = <0x02>;
+				adi,gc-low-power-thresh = <0x18>;
+				adi,fagc-lmt-final-settling-steps = <0x01>;
+				adi,tx-fb-clock-delay = <0x0f>;
+				adi,agc-inner-thresh-high-dec-steps = <0x01>;
+				adi,aux-dac1-default-value-mV = <0x00>;
+				adi,digital-interface-tune-skip-mode = <0x00>;
+				adi,rssi-wait = <0x01>;
+				adi,mgc-dec-gain-step = <0x02>;
+				adi,gc-lmt-overload-low-thresh = <0x2c0>;
+				adi,rx-frame-pulse-mode-enable;
+				adi,gc-lmt-overload-high-thresh = <0x320>;
+				adi,fagc-lock-level = <0x0a>;
+				adi,rx-rf-port-input-select = <0x00>;
+				adi,fagc-rst-gla-stronger-sig-thresh-exceeded-enable;
+				adi,fagc-lp-thresh-increment-steps = <0x01>;
+				compatible = "adi,ad9361";
+				adi,fagc-rst-gla-stronger-sig-thresh-above-ll = <0x0a>;
+				adi,fagc-optimized-gain-offset = <0x05>;
+				adi,fagc-rst-gla-engergy-lost-goto-optim-gain-enable;
+				adi,tx-path-clock-frequencies = <0x3a980000 0x7530000 0x7530000 0x3a98000 0x1d4c000 0x1d4c000>;
+				adi,pp-rx-swap-enable;
+				adi,agc-lmt-overload-small-exceed-counter = <0x0a>;
+				adi,agc-outer-thresh-low-inc-steps = <0x02>;
+				adi,lvds-bias-mV = <0xe1>;
+				adi,xo-disable-use-ext-refclk-enable;
+				adi,agc-inner-thresh-low = <0x0c>;
+				adi,gc-adc-ovr-sample-size = <0x04>;
+				spi-max-frequency = <0x989680>;
+				adi,tx-data-delay = <0x06>;
+				adi,fagc-rst-gla-large-adc-overload-enable;
+				adi,rssi-delay = <0x01>;
+				adi,dcxo-coarse-and-fine-tune = <0x08 0x1720>;
+				adi,rx-path-clock-frequencies = <0x3a980000 0xea60000 0x7530000 0x3a98000 0x1d4c000 0x1d4c000>;
+				adi,fagc-use-last-lock-level-for-set-gain-enable;
+				adi,fagc-energy-lost-stronger-sig-gain-lock-exit-cnt = <0x08>;
+				adi,agc-lmt-overload-large-inc-steps = <0x02>;
+				adi,rf-tx-bandwidth-hz = <0x112a880>;
+				adi,fagc-rst-gla-large-lmt-overload-enable;
+				adi,fagc-rst-gla-engergy-lost-sig-thresh-exceeded-enable;
+				adi,tx-synthesizer-frequency-hz = <0x00 0x92080880>;
+				adi,mgc-split-table-ctrl-inp-gain-mode = <0x00>;
+				adi,aux-dac-manual-mode-enable;
+				adi,fagc-rst-gla-engergy-lost-sig-thresh-below-ll = <0x0a>;
+				adi,fagc-gain-index-type-after-exit-rx-mode = <0x00>;
+				adi,tx-attenuation-mdB = <0x2710>;
+				adi,agc-adc-large-overload-inc-steps = <0x02>;
+				adi,lvds-mode-enable;
+				adi,rx-synthesizer-frequency-hz = <0x00 0x8f0d1800>;
+				adi,frequency-division-duplex-mode-enable;
+				reg = <0x00 0x00>;
+				adi,rf-rx-bandwidth-hz = <0x112a880>;
+				adi,temp-sense-offset-signed = <0xce>;
+				clocks = <0x58 0x00>;
+				adi,agc-lmt-overload-large-exceed-counter = <0x0a>;
+				adi,aux-dac2-tx-delay-us = <0x00>;
+				adi,agc-outer-thresh-low = <0x12>;
+				adi,2rx-2tx-mode-enable;
+				adi,aux-dac1-rx-delay-us = <0x00>;
+				adi,agc-adc-small-overload-exceed-counter = <0x0a>;
+				adi,aux-dac2-default-value-mV = <0x00>;
+				adi,fagc-state-wait-time-ns = <0x104>;
+				adi,fagc-lp-thresh-increment-time = <0x05>;
+				#size-cells = <0x00>;
+				#clock-cells = <0x01>;
+				adi,gc-adc-large-overload-thresh = <0x3a>;
+				clock-output-names = "rx_sampl_clk", "tx_sampl_clk";
+				adi,aux-dac2-rx-delay-us = <0x00>;
+				adi,gc-adc-small-overload-thresh = <0x2f>;
+				clock-names = "ad9361_ext_refclk";
+				adi,rx-data-delay = <0x01>;
+				adi,temp-sense-periodic-measurement-enable;
+				adi,agc-inner-thresh-low-inc-steps = <0x01>;
+				adi,ctrl-outs-enable-mask = <0xff>;
+				adi,mgc-inc-gain-step = <0x02>;
+				adi,pp-tx-swap-enable;
+				adi,lvds-rx-onchip-termination-enable;
+				adi,agc-outer-thresh-high-dec-steps = <0x02>;
+			};
+		};
+
+		hsphy@a6000 {
+			reset-names = "por_rst", "srif_rst";
+			linux,phandle = <0x4b>;
+			status = "ok";
+			qca,emulation = <0x00>;
+			compatible = "qca,baldur-usb3-hsphy";
+			phandle = <0x4b>;
+			reg = <0xa6000 0x40>;
+			reg-names = "phy_base";
+			resets = <0x02 0x0d 0x02 0x0e>;
+			qca,host = <0x01>;
+		};
+
+		qcom,mdss_lcd_qpic_panel {
+			qcom,mdss-pan-res = <0x320 0x1e0>;
+			status = "ok";
+			compatible = "qcom,mdss-qpic-panel";
+			qcom,mdss-pan-bpp = <0x12>;
+			label = "qpic lcd panel";
+			qcom,refresh_rate = <0x3c>;
+		};
+
+		a7ss_base@b088000 {
+			compatible = "qcom,arm-cortex-acc";
+			reg = <0xb088000 0x1000>;
+		};
+
+		ess-psgmii@98000 {
+			reset-names = "psgmii_rst";
+			compatible = "qcom,ess-psgmii";
+			psgmii_access_mode = "local bus";
+			reg = <0x98000 0x800>;
+			resets = <0x02 0x4d>;
+		};
+
+		clock-controller@7700038 {
+			status = "disabled";
+			compatible = "qcom,adcc-ipq40xx";
+			#reset-cells = <0x01>;
+			reg = <0x7700038 0x1dc>;
+			#clock-cells = <0x01>;
+		};
+
+		rdw-fpga {
+			compatible = "rdw,rdw-fpga";
+		};
+
+		ess-switch@c000000 {
+			switch_cpu_bmp = <0x01>;
+			switch_initvlas = <0x7c 0x54>;
+			switch_access_mode = "local bus";
+			reset-names = "ess_rst";
+			compatible = "qcom,ess-switch";
+			switch_wan_bmp = <0x20>;
+			reg = <0xc000000 0x80000>;
+			switch_mac_mode = <0x00>;
+			clocks = <0x02 0x23>;
+			resets = <0x02 0x1d>;
+			switch_lan_bmp = <0x1e>;
+			clock-names = "ess_clk";
+
+			led_source@3 {
+				speed = "all";
+				mode = "normal";
+				source = <0x0a>;
+				freq = "auto";
+			};
+
+			led_source@1 {
+				speed = "all";
+				mode = "normal";
+				source = <0x04>;
+				freq = "auto";
+			};
+
+			led_source@4 {
+				speed = "all";
+				mode = "normal";
+				source = <0x0d>;
+				freq = "auto";
+			};
+
+			led_source@0 {
+				speed = "all";
+				mode = "normal";
+				source = <0x01>;
+				freq = "auto";
+			};
+
+			led_source@2 {
+				speed = "all";
+				mode = "normal";
+				source = <0x07>;
+				freq = "auto";
+			};
+		};
+
+		cpu_freq_ipq40xx {
+			compatible = "qca,ipq40xx_freq";
+			qcom,cpufreq-table = <0xbb80 0x30d40 0x7a120 0xad570>;
+			clock-latency = <0x186a0>;
+		};
+
+		pmu {
+			compatible = "arm,cortex-a7-pmu";
+			interrupts = <0x01 0x07 0xf04>;
+		};
+
+		serial@78b0000 {
+			status = "ok";
+			pinctrl-names = "default";
+			compatible = "qcom,msm-uartdm-v1.4", "qcom,msm-uartdm";
+			interrupts = <0x00 0x6c 0x00>;
+			reg = <0x78b0000 0x200>;
+			clocks = <0x02 0x1b 0x02 0x15>;
+			clock-names = "core", "iface";
+			pinctrl-0 = <0x49>;
+		};
+
+		tcsr@194b000 {
+			qcom,usb-hsphy-mode-select = <0xe700e7>;
+			status = "ok";
+			compatible = "qcom,tcsr";
+			reg = <0x194b000 0x100>;
+		};
+
+		qcrypto@8e20000 {
+			qcom,ce-device = <0x00>;
+			qcom,ce-opp-freq = <0x7735940>;
+			status = "ok";
+			compatible = "qcom,qcrypto";
+			interrupts = <0x00 0xcf 0x00>;
+			qcom,bam-pipe-pair = <0x01>;
+			reg = <0x8e20000 0x20000 0x8e04000 0x20000>;
+			clocks = <0x02 0x22 0x02 0x21 0x02 0x20>;
+			reg-names = "crypto-base", "crypto-bam-base";
+			qcom,ce-hw-shared = <0x01>;
+			clock-names = "core_clk", "bus_clk", "iface_clk";
+			qcom,ce-hw-instance = <0x00>;
+		};
+
+		timer {
+			compatible = "arm,armv7-timer";
+			interrupts = <0x01 0x02 0xf08 0x01 0x03 0xf08 0x01 0x04 0xf08 0x01 0x01 0xf08>;
+			clock-frequency = <0x2dc6c00>;
+		};
+
+		qcom,msm_qpic@7980000 {
+			qcom,msm-bus,name = "mdss_qpic";
+			qcom,msm-bus,vectors-KBps = <0x5b 0x200 0x00 0x00 0x5b 0x200 0x61a80 0xc3500>;
+			status = "ok";
+			compatible = "qcom,mdss_qpic";
+			qcom,msm-bus,num-paths = <0x01>;
+			interrupts = <0x00 0x6a 0x00 0x00 0x65 0x00>;
+			interrupt-names = "lcdc_irq", "bam_irq";
+			reg = <0x7980000 0x24000>;
+			reg-names = "qpic_base";
+			qcom,msm-bus,num-cases = <0x02>;
+		};
+
+		ssphy@1 {
+			linux,phandle = <0x4e>;
+			status = "ok";
+			compatible = "qca,dummy-ssphy";
+			phandle = <0x4e>;
+		};
+
+		usb3@8a00000 {
+			#address-cells = <0x01>;
+			ranges;
+			status = "ok";
+			compatible = "qca,dwc3";
+			reg = <0x8af8800 0x100>;
+			clocks = <0x02 0x37 0x02 0x38 0x02 0x39>;
+			reg-names = "qscratch_base";
+			#size-cells = <0x01>;
+			qca,host = <0x01>;
+			clock-names = "master", "sleep", "mock_utmi";
+
+			dwc3@8a00000 {
+				usb-phy = <0x4b 0x4c>;
+				usb2-host-discon-phy-misc-reg = <0x24>;
+				tx-fifo-resize;
+				dr_mode = "host";
+				compatible = "snps,dwc3";
+				phy-names = "usb2-phy", "usb3-phy";
+				interrupts = <0x00 0x84 0x00>;
+				reg = <0x8a00000 0xf8000>;
+				usb2-susphy-quirk;
+				usb2-host-discon-mask = <0x100>;
+				usb2-host-discon-quirk;
+			};
+		};
+
+		regulator@0 {
+			linux,phandle = <0x55>;
+			regulator-max-microvolt = <0x2dc6c0>;
+			compatible = "qcom,regulator-ipq40xx";
+			states = <0x2dc6c0 0x03 0x1b7740 0x01>;
+			phandle = <0x55>;
+			regulator-name = "SD0 VccQ";
+			reg = <0x1948000 0x04>;
+			mask = <0x03>;
+			regulator-min-microvolt = <0x1b7740>;
+		};
+
+		pinctrl@0x01000000 {
+			#interrupt-cells = <0x02>;
+			linux,phandle = <0x52>;
+			#gpio-cells = <0x02>;
+			compatible = "qcom,ipq40xx-pinctrl";
+			interrupt-controller;
+			phandle = <0x52>;
+			interrupts = <0x00 0xd0 0x00>;
+			gpio-controller;
+			reg = <0x1000000 0x300000>;
+
+			sd_0_pinmux {
+				linux,phandle = <0x54>;
+				phandle = <0x54>;
+
+				sdcmd {
+					drive-strength = <0x0a>;
+					pins = "gpio28";
+					function = "sdio_cmd";
+				};
+
+				sdclk {
+					drive-strength = <0x10>;
+					pins = "gpio27";
+					function = "sdio_clk";
+				};
+
+				sd6 {
+					drive-strength = <0x0a>;
+					pins = "gpio31";
+					function = "sdio6";
+				};
+
+				sd4 {
+					drive-strength = <0x0a>;
+					pins = "gpio29";
+					function = "sdio4";
+				};
+
+				sd1 {
+					drive-strength = <0x0a>;
+					pins = "gpio24";
+					function = "sdio1";
+				};
+
+				sd3 {
+					drive-strength = <0x0a>;
+					pins = "gpio26";
+					function = "sdio3";
+				};
+
+				sd7 {
+					drive-strength = <0x0a>;
+					pins = "gpio32";
+					function = "sdio7";
+					bias-disable;
+				};
+
+				sd2 {
+					drive-strength = <0x0a>;
+					pins = "gpio25";
+					function = "sdio2";
+				};
+
+				sd5 {
+					drive-strength = <0x0a>;
+					pins = "gpio30";
+					function = "sdio5";
+				};
+
+				sd0 {
+					drive-strength = <0x0a>;
+					pins = "gpio23";
+					function = "sdio0";
+				};
+			};
+
+			i2c_0_pinmux {
+				linux,phandle = <0x4f>;
+				phandle = <0x4f>;
+
+				mux {
+					pins = "gpio20", "gpio21";
+					function = "blsp_i2c0";
+					bias-disable;
+				};
+			};
+
+			spi_0_pinmux {
+				linux,phandle = <0x4a>;
+				phandle = <0x4a>;
+
+				mux {
+					pins = "gpio12", "gpio13", "gpio14", "gpio15";
+					function = "blsp_spi0";
+					bias-disable;
+				};
+			};
+
+			i2c_1_pinmux {
+				linux,phandle = <0x50>;
+				phandle = <0x50>;
+
+				mux {
+					pins = "gpio34", "gpio35";
+					function = "blsp_i2c1";
+					bias-disable;
+				};
+			};
+
+			serial1_pinmux {
+				linux,phandle = <0x49>;
+				phandle = <0x49>;
+
+				mux {
+					pins = "gpio8", "gpio9";
+					function = "blsp_uart1";
+					bias-disable;
+				};
+			};
+
+			led0_pinmux {
+				linux,phandle = <0x53>;
+				phandle = <0x53>;
+
+				mux_1 {
+					pins = "gpio36";
+					function = "led0";
+					bias-pull-down;
+				};
+
+				mux_2 {
+					pins = "gpio40";
+					function = "led4";
+					bias-pull-down;
+				};
+			};
+
+			uart1_pinmux {
+				linux,phandle = <0x57>;
+				phandle = <0x57>;
+
+				mux {
+					pins = "gpio8", "gpio9", "gpio10", "gpio11";
+					function = "blsp_uart1";
+					bias-disable;
+				};
+			};
+
+			ts_0_pinmux {
+
+				mux_1 {
+					output-high;
+					pins = "gpio34";
+				};
+
+				mux_2 {
+					input-enable;
+					bias-pull-up;
+					pins = "gpio35";
+				};
+			};
+
+			serial0_pinmux {
+				linux,phandle = <0x48>;
+				phandle = <0x48>;
+
+				mux {
+					pins = "gpio16", "gpio17";
+					function = "blsp_uart0";
+					bias-disable;
+				};
+			};
+		};
+
+		qcedev@8e20000 {
+			qcom,ce-device = <0x00>;
+			qcom,ce-opp-freq = <0x7735940>;
+			status = "ok";
+			compatible = "qcom,qcedev";
+			interrupts = <0x00 0xcf 0x00>;
+			qcom,bam-pipe-pair = <0x01>;
+			reg = <0x8e20000 0x20000 0x8e04000 0x20000>;
+			clocks = <0x02 0x22 0x02 0x21 0x02 0x20>;
+			reg-names = "crypto-base", "crypto-bam-base";
+			qcom,ce-hw-shared = <0x01>;
+			clock-names = "core_clk", "bus_clk", "iface_clk";
+			qcom,ce-hw-instance = <0x00>;
+		};
+
+		qca,scm_restart_reason {
+			compatible = "qca,scm_restart_reason";
+		};
+
+		counter {
+			compatible = "qcom,qca-gcnt";
+			reg = <0x4a1000 0x04>;
+		};
+
+		rng@0x00022000 {
+			compatible = "qcom,prng";
+			reg = <0x22000 0x140>;
+			clocks = <0x02 0x2a>;
+			clock-names = "core";
+		};
+
+		ad-hoc-bus {
+			compatible = "qcom,msm-bus-device";
+			reg = <0x580000 0x14000 0x500000 0x11000>;
+			reg-names = "snoc-base", "pcnoc-base";
+
+			fab-snoc {
+				linux,phandle = <0x31>;
+				qcom,bypass-qos-prg;
+				phandle = <0x31>;
+				qcom,base-name = "snoc-base";
+				qcom,bus-type = <0x01>;
+				label = "fab-snoc";
+				cell-id = <0x400>;
+				clocks;
+				qcom,qos-off = <0x80>;
+				qcom,fab-dev;
+				qcom,base-offset = <0x00>;
+			};
+
+			slv-wss0-apu-cfg {
+				linux,phandle = <0x14>;
+				phandle = <0x14>;
+				qcom,buswidth = <0x04>;
+				qcom,slv-rpm-id = <0xda>;
+				qcom,bus-dev = <0x04>;
+				label = "slv-wss0-apu-cfg";
+				cell-id = <0x2e6>;
+				qcom,ap-owned;
+			};
+
+			mas-wss-1 {
+				qcom,mas-rpm-id = <0x8c>;
+				qcom,qport = <0x1b>;
+				qcom,buswidth = <0x04>;
+				qcom,bus-dev = <0x31>;
+				label = "mas-wss-1";
+				qcom,prio1 = <0x00>;
+				cell-id = <0x77>;
+				qcom,ap-owned;
+				qcom,prio0 = <0x00>;
+				qcom,qos-mode = "fixed";
+				qcom,connections = <0x2e 0x32>;
+				qcom,blacklist = <0x34 0x35 0x30 0x36 0x37 0x38 0x33>;
+			};
+
+			slv-ddrc-mpu1-cfg {
+				linux,phandle = <0x0a>;
+				phandle = <0x0a>;
+				qcom,buswidth = <0x04>;
+				qcom,slv-rpm-id = <0xcb>;
+				qcom,bus-dev = <0x04>;
+				label = "slv-ddrc-mpu1-cfg";
+				cell-id = <0x2de>;
+				qcom,ap-owned;
+			};
+
+			slv-boot-rom {
+				linux,phandle = <0x1a>;
+				phandle = <0x1a>;
+				qcom,buswidth = <0x04>;
+				qcom,slv-rpm-id = <0x39>;
+				qcom,bus-dev = <0x04>;
+				label = "slv-boot-rom";
+				cell-id = <0x276>;
+				qcom,ap-owned;
+			};
+
+			slv-ddrc-mpu2-cfg {
+				linux,phandle = <0x1e>;
+				phandle = <0x1e>;
+				qcom,buswidth = <0x04>;
+				qcom,slv-rpm-id = <0xd2>;
+				qcom,bus-dev = <0x04>;
+				label = "slv-ddrc-mpu2-cfg";
+				cell-id = <0x2de>;
+				qcom,ap-owned;
+			};
+
+			slv-wss0-vmidmt-cfg {
+				linux,phandle = <0x18>;
+				phandle = <0x18>;
+				qcom,buswidth = <0x04>;
+				qcom,slv-rpm-id = <0xd9>;
+				qcom,bus-dev = <0x04>;
+				label = "slv-wss0-vmidmt-cfg";
+				cell-id = <0x2e5>;
+				qcom,ap-owned;
+			};
+
+			mas-tic {
+				qcom,mas-rpm-id = <0x33>;
+				qcom,buswidth = <0x04>;
+				qcom,bus-dev = <0x04>;
+				label = "mas-tic";
+				cell-id = <0x4d>;
+				qcom,ap-owned;
+				qcom,connections = <0x2d 0x2b>;
+			};
+
+			slv-gcnt {
+				linux,phandle = <0x16>;
+				phandle = <0x16>;
+				qcom,buswidth = <0x04>;
+				qcom,slv-rpm-id = <0xc0>;
+				qcom,bus-dev = <0x04>;
+				label = "slv-gcnt";
+				cell-id = <0x2ce>;
+				qcom,ap-owned;
+			};
+
+			mas-crypto {
+				qcom,mas-rpm-id = <0x17>;
+				qcom,qport = <0x05>;
+				qcom,buswidth = <0x08>;
+				qcom,bus-dev = <0x31>;
+				label = "mas-crypto";
+				qcom,prio1 = <0x00>;
+				cell-id = <0x2f>;
+				qcom,ap-owned;
+				qcom,prio0 = <0x00>;
+				qcom,qos-mode = "fixed";
+				qcom,connections = <0x2e 0x2f 0x32>;
+				qcom,blacklist = <0x34 0x35 0x39 0x30 0x3a 0x38 0x33>;
+			};
+
+			slv-tlmm {
+				linux,phandle = <0x17>;
+				phandle = <0x17>;
+				qcom,buswidth = <0x04>;
+				qcom,slv-rpm-id = <0x33>;
+				qcom,bus-dev = <0x04>;
+				label = "slv-tlmm";
+				cell-id = <0x270>;
+				qcom,ap-owned;
+			};
+
+			slv-pcnoc-snoc {
+				linux,phandle = <0x2b>;
+				phandle = <0x2b>;
+				qcom,buswidth = <0x04>;
+				qcom,slv-rpm-id = <0x2d>;
+				qcom,bus-dev = <0x04>;
+				label = "slv-pcnoc-snoc";
+				cell-id = <0x271b>;
+				qcom,ap-owned;
+			};
+
+			mas-qpic-bam {
+				qcom,mas-rpm-id = <0x88>;
+				qcom,buswidth = <0x04>;
+				qcom,bus-dev = <0x04>;
+				label = "mas-qpic-bam";
+				cell-id = <0x73>;
+				qcom,ap-owned;
+				qcom,connections = <0x03>;
+				qcom,blacklist = <0x05 0x06 0x07 0x08 0x09 0x0a 0x0b 0x0c 0x0d 0x0e 0x0f 0x10 0x11 0x12 0x13 0x14 0x15 0x16 0x17 0x18 0x19 0x1a 0x1b 0x1c 0x1d 0x1e 0x1f 0x20 0x21 0x22 0x23 0x24 0x25 0x26 0x27 0x28 0x29 0x2a>;
+			};
+
+			slv-adss-cfg {
+				linux,phandle = <0x07>;
+				phandle = <0x07>;
+				qcom,buswidth = <0x04>;
+				qcom,slv-rpm-id = <0xc1>;
+				qcom,bus-dev = <0x04>;
+				label = "slv-adss-cfg";
+				cell-id = <0x2cf>;
+				qcom,ap-owned;
+			};
+
+			mas-sdcc-bam {
+				qcom,mas-rpm-id = <0x89>;
+				qcom,qport = <0x0e>;
+				qcom,buswidth = <0x08>;
+				qcom,bus-dev = <0x04>;
+				label = "mas-sdcc-bam";
+				qcom,prio1 = <0x00>;
+				cell-id = <0x74>;
+				qcom,ap-owned;
+				qcom,prio0 = <0x00>;
+				qcom,qos-mode = "fixed";
+				qcom,connections = <0x2b>;
+				qcom,blacklist = <0x05 0x06 0x07 0x08 0x09 0x0a 0x0b 0x0c 0x0d 0x0e 0x0f 0x10 0x11 0x12 0x13 0x14 0x15 0x16 0x17 0x18 0x19 0x1a 0x1b 0x1c 0x1d 0x1e 0x1f 0x20 0x21 0x22 0x23 0x24 0x25 0x26 0x27 0x28 0x29 0x2a>;
+			};
+
+			slv-qhss-apu-cfg {
+				linux,phandle = <0x20>;
+				phandle = <0x20>;
+				qcom,buswidth = <0x04>;
+				qcom,slv-rpm-id = <0xc4>;
+				qcom,bus-dev = <0x04>;
+				label = "slv-qhss-apu-cfg";
+				cell-id = <0x2d1>;
+				qcom,ap-owned;
+			};
+
+			mas-pcnoc-snoc {
+				qcom,mas-rpm-id = <0x1d>;
+				qcom,qport = <0x180>;
+				qcom,buswidth = <0x04>;
+				qcom,bus-dev = <0x31>;
+				label = "mas-pcnoc-snoc";
+				qcom,prio1 = <0x00>;
+				cell-id = <0x271a>;
+				qcom,ap-owned;
+				qcom,prio0 = <0x00>;
+				qcom,qos-mode = "fixed";
+				qcom,connections = <0x2e 0x2f 0x32>;
+				qcom,blacklist = <0x33>;
+			};
+
+			slv-a7ss {
+				linux,phandle = <0x39>;
+				phandle = <0x39>;
+				qcom,buswidth = <0x04>;
+				qcom,slv-rpm-id = <0xdf>;
+				qcom,bus-dev = <0x31>;
+				label = "slv-a7ss";
+				cell-id = <0x2eb>;
+				qcom,ap-owned;
+			};
+
+			slv-tcsr {
+				linux,phandle = <0x05>;
+				phandle = <0x05>;
+				qcom,buswidth = <0x04>;
+				qcom,slv-rpm-id = <0x32>;
+				qcom,bus-dev = <0x04>;
+				label = "slv-tcsr";
+				cell-id = <0x26f>;
+				qcom,ap-owned;
+			};
+
+			slv-srif {
+				linux,phandle = <0x11>;
+				phandle = <0x11>;
+				qcom,buswidth = <0x04>;
+				qcom,slv-rpm-id = <0xc7>;
+				qcom,bus-dev = <0x04>;
+				label = "slv-srif";
+				cell-id = <0x2d4>;
+				qcom,ap-owned;
+			};
+
+			slv-snoc-ddrc-m1 {
+				linux,phandle = <0x32>;
+				phandle = <0x32>;
+				qcom,buswidth = <0x08>;
+				qcom,slv-rpm-id = <0xde>;
+				qcom,bus-dev = <0x31>;
+				label = "slv-snoc-ddrc-m1";
+				cell-id = <0x2ea>;
+				qcom,ap-owned;
+			};
+
+			pcnoc-m-0 {
+				qcom,mas-rpm-id = <0x57>;
+				linux,phandle = <0x03>;
+				phandle = <0x03>;
+				qcom,qport = <0x0c>;
+				qcom,buswidth = <0x04>;
+				qcom,slv-rpm-id = <0x74>;
+				qcom,bus-dev = <0x04>;
+				label = "pcnoc-m-0";
+				qcom,prio1 = <0x01>;
+				cell-id = <0x271e>;
+				qcom,ap-owned;
+				qcom,prio0 = <0x01>;
+				qcom,qos-mode = "fixed";
+				qcom,connections = <0x2b>;
+			};
+
+			slv-pcie {
+				linux,phandle = <0x30>;
+				phandle = <0x30>;
+				qcom,buswidth = <0x08>;
+				qcom,slv-rpm-id = <0xe2>;
+				qcom,bus-dev = <0x31>;
+				label = "slv-pcie";
+				cell-id = <0x2ee>;
+				qcom,ap-owned;
+			};
+
+			mas-usb2-bam {
+				qcom,mas-rpm-id = <0x83>;
+				qcom,qport = <0x0f>;
+				qcom,buswidth = <0x08>;
+				qcom,bus-dev = <0x04>;
+				label = "mas-usb2-bam";
+				qcom,prio1 = <0x01>;
+				cell-id = <0x6e>;
+				qcom,ap-owned;
+				qcom,prio0 = <0x01>;
+				qcom,qos-mode = "fixed";
+				qcom,connections = <0x2b>;
+				qcom,blacklist = <0x05 0x06 0x07 0x08 0x09 0x0a 0x0b 0x0c 0x0d 0x0e 0x0f 0x10 0x11 0x12 0x13 0x14 0x15 0x16 0x17 0x18 0x19 0x1a 0x1b 0x1c 0x1d 0x1e 0x1f 0x20 0x21 0x22 0x23 0x24 0x25 0x26 0x27 0x28 0x29 0x2a>;
+			};
+
+			mas-adss-dma3 {
+				qcom,mas-rpm-id = <0x87>;
+				qcom,buswidth = <0x04>;
+				qcom,bus-dev = <0x04>;
+				label = "mas-adss-dma3";
+				cell-id = <0x72>;
+				qcom,ap-owned;
+				qcom,connections = <0x2c>;
+				qcom,blacklist = <0x05 0x06 0x07 0x08 0x09 0x0a 0x0b 0x0c 0x0d 0x0e 0x0f 0x10 0x11 0x12 0x13 0x14 0x15 0x16 0x17 0x18 0x19 0x1a 0x1b 0x1c 0x1d 0x1e 0x1f 0x20 0x21 0x22 0x23 0x24 0x25 0x26 0x27 0x28 0x29 0x2a>;
+			};
+
+			slv-clk-ctl {
+				linux,phandle = <0x22>;
+				phandle = <0x22>;
+				qcom,buswidth = <0x04>;
+				qcom,slv-rpm-id = <0x2f>;
+				qcom,bus-dev = <0x04>;
+				label = "slv-clk-ctl";
+				cell-id = <0x26c>;
+				qcom,ap-owned;
+			};
+
+			slv-ess-cfg {
+				linux,phandle = <0x35>;
+				phandle = <0x35>;
+				qcom,buswidth = <0x04>;
+				qcom,slv-rpm-id = <0xe5>;
+				qcom,bus-dev = <0x31>;
+				label = "slv-ess-cfg";
+				cell-id = <0x2f1>;
+				qcom,ap-owned;
+			};
+
+			pcnoc-m-1 {
+				qcom,mas-rpm-id = <0x58>;
+				linux,phandle = <0x2c>;
+				phandle = <0x2c>;
+				qcom,qport = <0x0d>;
+				qcom,buswidth = <0x04>;
+				qcom,slv-rpm-id = <0x75>;
+				qcom,bus-dev = <0x04>;
+				label = "pcnoc-m-1";
+				qcom,prio1 = <0x01>;
+				cell-id = <0x271f>;
+				qcom,ap-owned;
+				qcom,prio0 = <0x01>;
+				qcom,qos-mode = "fixed";
+				qcom,connections = <0x2b>;
+			};
+
+			mas-qdss-etr {
+				qcom,mas-rpm-id = <0x1f>;
+				qcom,qport = <0x220>;
+				qcom,buswidth = <0x08>;
+				qcom,bus-dev = <0x31>;
+				label = "mas-qdss-etr";
+				qcom,prio1 = <0x00>;
+				cell-id = <0x3c>;
+				qcom,ap-owned;
+				qcom,prio0 = <0x00>;
+				qcom,qos-mode = "fixed";
+				qcom,connections = <0x3b>;
+				qcom,blacklist = <0x34 0x35 0x39 0x30 0x3a 0x36 0x37 0x38 0x33>;
+			};
+
+			slv-srvc-pcnoc {
+				linux,phandle = <0x26>;
+				phandle = <0x26>;
+				qcom,buswidth = <0x04>;
+				qcom,slv-rpm-id = <0xdd>;
+				qcom,bus-dev = <0x04>;
+				label = "slv-srvc-pcnoc";
+				cell-id = <0x2e9>;
+				qcom,ap-owned;
+			};
+
+			slv-adss-vmidmt-cfg {
+				linux,phandle = <0x21>;
+				phandle = <0x21>;
+				qcom,buswidth = <0x04>;
+				qcom,slv-rpm-id = <0xc3>;
+				qcom,bus-dev = <0x04>;
+				label = "slv-adss-vmidmt-cfg";
+				cell-id = <0x2d0>;
+				qcom,ap-owned;
+			};
+
+			mas-blsp-bam {
+				qcom,mas-rpm-id = <0x82>;
+				qcom,buswidth = <0x04>;
+				qcom,bus-dev = <0x04>;
+				label = "mas-blsp-bam";
+				cell-id = <0x6d>;
+				qcom,ap-owned;
+				qcom,connections = <0x03>;
+				qcom,blacklist = <0x05 0x06 0x07 0x08 0x09 0x0a 0x0b 0x0c 0x0d 0x0e 0x0f 0x10 0x11 0x12 0x13 0x14 0x15 0x16 0x17 0x18 0x19 0x1a 0x1b 0x1c 0x1d 0x1e 0x1f 0x20 0x21 0x22 0x23 0x24 0x25 0x26 0x27 0x28 0x29 0x2a>;
+			};
+
+			slv-pcnoc-mpu-cfg {
+				linux,phandle = <0x1d>;
+				phandle = <0x1d>;
+				qcom,buswidth = <0x04>;
+				qcom,slv-rpm-id = <0xbf>;
+				qcom,bus-dev = <0x04>;
+				label = "slv-pcnoc-mpu-cfg";
+				cell-id = <0x2cd>;
+				qcom,ap-owned;
+			};
+
+			slv-wss1-cfg {
+				linux,phandle = <0x36>;
+				phandle = <0x36>;
+				qcom,buswidth = <0x04>;
+				qcom,slv-rpm-id = <0xe1>;
+				qcom,bus-dev = <0x31>;
+				label = "slv-wss1-cfg";
+				cell-id = <0x2ed>;
+				qcom,ap-owned;
+			};
+
+			snoc-int-0 {
+				qcom,mas-rpm-id = <0x63>;
+				linux,phandle = <0x2e>;
+				phandle = <0x2e>;
+				qcom,buswidth = <0x08>;
+				qcom,slv-rpm-id = <0x82>;
+				qcom,bus-dev = <0x31>;
+				label = "snoc-int-0";
+				cell-id = <0x2714>;
+				qcom,ap-owned;
+				qcom,connections = <0x46 0x3a>;
+			};
+
+			slv-ddrc-cfg {
+				linux,phandle = <0x0d>;
+				phandle = <0x0d>;
+				qcom,buswidth = <0x04>;
+				qcom,slv-rpm-id = <0xc8>;
+				qcom,bus-dev = <0x04>;
+				label = "slv-ddrc-cfg";
+				cell-id = <0x2db>;
+				qcom,ap-owned;
+			};
+
+			slv-ddrc-apu-cfg {
+				linux,phandle = <0x15>;
+				phandle = <0x15>;
+				qcom,buswidth = <0x04>;
+				qcom,slv-rpm-id = <0xc9>;
+				qcom,bus-dev = <0x04>;
+				label = "slv-ddrc-apu-cfg";
+				cell-id = <0x2dc>;
+				qcom,ap-owned;
+			};
+
+			slv-ddrc-mpu0-cfg {
+				linux,phandle = <0x0b>;
+				phandle = <0x0b>;
+				qcom,buswidth = <0x04>;
+				qcom,slv-rpm-id = <0xca>;
+				qcom,bus-dev = <0x04>;
+				label = "slv-ddrc-mpu0-cfg";
+				cell-id = <0x2dd>;
+				qcom,ap-owned;
+			};
+
+			pcnoc-s-4 {
+				qcom,mas-rpm-id = <0x5d>;
+				linux,phandle = <0x3f>;
+				phandle = <0x3f>;
+				qcom,buswidth = <0x04>;
+				qcom,slv-rpm-id = <0x7a>;
+				qcom,bus-dev = <0x04>;
+				label = "pcnoc-s-4";
+				cell-id = <0x2726>;
+				qcom,ap-owned;
+				qcom,connections = <0x07 0x21 0x23>;
+			};
+
+			slv-security {
+				linux,phandle = <0x1b>;
+				phandle = <0x1b>;
+				qcom,buswidth = <0x04>;
+				qcom,slv-rpm-id = <0x31>;
+				qcom,bus-dev = <0x04>;
+				label = "slv-security";
+				cell-id = <0x26e>;
+				qcom,ap-owned;
+			};
+
+			mas-qdss-dap {
+				qcom,mas-rpm-id = <0x31>;
+				qcom,buswidth = <0x04>;
+				qcom,bus-dev = <0x04>;
+				label = "mas-qdss-dap";
+				cell-id = <0x4c>;
+				qcom,ap-owned;
+				qcom,connections = <0x2d 0x2b>;
+			};
+
+			slv-fephy-cfg {
+				linux,phandle = <0x08>;
+				phandle = <0x08>;
+				qcom,buswidth = <0x04>;
+				qcom,slv-rpm-id = <0xc6>;
+				qcom,bus-dev = <0x04>;
+				label = "slv-fephy-cfg";
+				cell-id = <0x2d3>;
+				qcom,ap-owned;
+			};
+
+			pcnoc-s-2 {
+				qcom,mas-rpm-id = <0x5b>;
+				linux,phandle = <0x3d>;
+				phandle = <0x3d>;
+				qcom,buswidth = <0x04>;
+				qcom,slv-rpm-id = <0x78>;
+				qcom,bus-dev = <0x04>;
+				label = "pcnoc-s-2";
+				cell-id = <0x2724>;
+				qcom,ap-owned;
+				qcom,connections = <0x1c 0x1d 0x0e 0x1a>;
+			};
+
+			slv-wss1-vmidmt-cfg {
+				linux,phandle = <0x28>;
+				phandle = <0x28>;
+				qcom,buswidth = <0x04>;
+				qcom,slv-rpm-id = <0xdb>;
+				qcom,bus-dev = <0x04>;
+				label = "slv-wss1-vmidmt-cfg";
+				cell-id = <0x2e7>;
+				qcom,ap-owned;
+			};
+
+			slv-snoc-mpu-cfg {
+				linux,phandle = <0x27>;
+				phandle = <0x27>;
+				qcom,buswidth = <0x04>;
+				qcom,slv-rpm-id = <0x43>;
+				qcom,bus-dev = <0x04>;
+				label = "slv-snoc-mpu-cfg";
+				cell-id = <0x27e>;
+				qcom,ap-owned;
+			};
+
+			mas-adss-dma1 {
+				qcom,mas-rpm-id = <0x85>;
+				qcom,buswidth = <0x04>;
+				qcom,bus-dev = <0x04>;
+				label = "mas-adss-dma1";
+				cell-id = <0x70>;
+				qcom,ap-owned;
+				qcom,connections = <0x2c>;
+				qcom,blacklist = <0x05 0x06 0x07 0x08 0x09 0x0a 0x0b 0x0c 0x0d 0x0e 0x0f 0x10 0x11 0x12 0x13 0x14 0x15 0x16 0x17 0x18 0x19 0x1a 0x1b 0x1c 0x1d 0x1e 0x1f 0x20 0x21 0x22 0x23 0x24 0x25 0x26 0x27 0x28 0x29 0x2a>;
+			};
+
+			slv-ocimem {
+				linux,phandle = <0x46>;
+				phandle = <0x46>;
+				qcom,buswidth = <0x08>;
+				qcom,slv-rpm-id = <0x1a>;
+				qcom,bus-dev = <0x31>;
+				label = "slv-ocimem";
+				cell-id = <0x249>;
+				qcom,ap-owned;
+			};
+
+			mas-snoc-pcnoc {
+				qcom,mas-rpm-id = <0x4d>;
+				qcom,qport = <0x10>;
+				qcom,buswidth = <0x04>;
+				qcom,bus-dev = <0x04>;
+				label = "mas-snoc-pcnoc";
+				qcom,prio1 = <0x00>;
+				cell-id = <0x2739>;
+				qcom,ap-owned;
+				qcom,prio0 = <0x00>;
+				qcom,qos-mode = "fixed";
+				qcom,connections = <0x2d>;
+			};
+
+			mas-wss-0 {
+				qcom,mas-rpm-id = <0x8b>;
+				qcom,qport = <0x1a>;
+				qcom,buswidth = <0x04>;
+				qcom,bus-dev = <0x31>;
+				label = "mas-wss-0";
+				qcom,prio1 = <0x00>;
+				cell-id = <0x76>;
+				qcom,ap-owned;
+				qcom,prio0 = <0x00>;
+				qcom,qos-mode = "fixed";
+				qcom,connections = <0x2e 0x32>;
+				qcom,blacklist = <0x34 0x35 0x30 0x36 0x37 0x38 0x33>;
+			};
+
+			pcnoc-s-6 {
+				qcom,mas-rpm-id = <0x5e>;
+				linux,phandle = <0x41>;
+				phandle = <0x41>;
+				qcom,buswidth = <0x04>;
+				qcom,slv-rpm-id = <0x7b>;
+				qcom,bus-dev = <0x04>;
+				label = "pcnoc-s-6";
+				cell-id = <0x2740>;
+				qcom,ap-owned;
+				qcom,connections = <0x0b 0x15 0x1e 0x0d 0x0a>;
+			};
+
+			slv-mdio {
+				linux,phandle = <0x06>;
+				phandle = <0x06>;
+				qcom,buswidth = <0x04>;
+				qcom,slv-rpm-id = <0xc5>;
+				qcom,bus-dev = <0x04>;
+				label = "slv-mdio";
+				cell-id = <0x2d2>;
+				qcom,ap-owned;
+			};
+
+			mas-snoc-cfg {
+				qcom,mas-rpm-id = <0x90>;
+				qcom,buswidth = <0x04>;
+				qcom,bus-dev = <0x31>;
+				label = "mas-snoc-cfg";
+				cell-id = <0x7a>;
+				qcom,ap-owned;
+				qcom,connections = <0x33>;
+			};
+
+			pcnoc-s-1 {
+				qcom,mas-rpm-id = <0x5a>;
+				linux,phandle = <0x3c>;
+				phandle = <0x3c>;
+				qcom,buswidth = <0x04>;
+				qcom,slv-rpm-id = <0x77>;
+				qcom,bus-dev = <0x04>;
+				label = "pcnoc-s-1";
+				cell-id = <0x2723>;
+				qcom,ap-owned;
+				qcom,connections = <0x19 0x12 0x10>;
+			};
+
+			slv-srvc-snoc {
+				linux,phandle = <0x33>;
+				phandle = <0x33>;
+				qcom,buswidth = <0x08>;
+				qcom,slv-rpm-id = <0xe6>;
+				qcom,bus-dev = <0x31>;
+				label = "slv-srvc-snoc";
+				cell-id = <0x2f2>;
+				qcom,ap-owned;
+			};
+
+			slv-pcnoc-cfg {
+				linux,phandle = <0x0e>;
+				phandle = <0x0e>;
+				qcom,buswidth = <0x04>;
+				qcom,slv-rpm-id = <0x45>;
+				qcom,bus-dev = <0x04>;
+				label = "slv-pcnoc-cfg";
+				cell-id = <0x281>;
+				qcom,ap-owned;
+			};
+
+			pcnoc-s-5 {
+				qcom,mas-rpm-id = <0x81>;
+				linux,phandle = <0x40>;
+				phandle = <0x40>;
+				qcom,buswidth = <0x04>;
+				qcom,slv-rpm-id = <0xbd>;
+				qcom,bus-dev = <0x04>;
+				label = "pcnoc-s-5";
+				cell-id = <0x273f>;
+				qcom,ap-owned;
+				qcom,connections = <0x20 0x08 0x06 0x11>;
+			};
+
+			pcnoc-s-3 {
+				qcom,mas-rpm-id = <0x5c>;
+				linux,phandle = <0x45>;
+				phandle = <0x45>;
+				qcom,buswidth = <0x04>;
+				qcom,slv-rpm-id = <0x79>;
+				qcom,bus-dev = <0x04>;
+				label = "pcnoc-s-3";
+				cell-id = <0x2725>;
+				qcom,ap-owned;
+				qcom,connections = <0x13 0x16 0x2a 0x27>;
+			};
+
+			mas-usb3 {
+				qcom,mas-rpm-id = <0x20>;
+				qcom,qport = <0x07>;
+				qcom,buswidth = <0x08>;
+				qcom,bus-dev = <0x31>;
+				label = "mas-usb3";
+				qcom,prio1 = <0x00>;
+				cell-id = <0x3d>;
+				qcom,ap-owned;
+				qcom,prio0 = <0x00>;
+				qcom,qos-mode = "fixed";
+				qcom,connections = <0x2e 0x32>;
+				qcom,blacklist = <0x34 0x35 0x39 0x30 0x3a 0x36 0x37 0x38 0x33>;
+			};
+
+			mas-adss-dma2 {
+				qcom,mas-rpm-id = <0x86>;
+				qcom,buswidth = <0x04>;
+				qcom,bus-dev = <0x04>;
+				label = "mas-adss-dma2";
+				cell-id = <0x71>;
+				qcom,ap-owned;
+				qcom,connections = <0x2c>;
+				qcom,blacklist = <0x05 0x06 0x07 0x08 0x09 0x0a 0x0b 0x0c 0x0d 0x0e 0x0f 0x10 0x11 0x12 0x13 0x14 0x15 0x16 0x17 0x18 0x19 0x1a 0x1b 0x1c 0x1d 0x1e 0x1f 0x20 0x21 0x22 0x23 0x24 0x25 0x26 0x27 0x28 0x29 0x2a>;
+			};
+
+			slv-imem-cfg {
+				linux,phandle = <0x10>;
+				phandle = <0x10>;
+				qcom,buswidth = <0x04>;
+				qcom,slv-rpm-id = <0x36>;
+				qcom,bus-dev = <0x04>;
+				label = "slv-imem-cfg";
+				cell-id = <0x273>;
+				qcom,ap-owned;
+			};
+
+			slv-prng-apu-cfg {
+				linux,phandle = <0x19>;
+				phandle = <0x19>;
+				qcom,buswidth = <0x04>;
+				qcom,slv-rpm-id = <0xbe>;
+				qcom,bus-dev = <0x04>;
+				label = "slv-prng-apu-cfg";
+				cell-id = <0x2cc>;
+				qcom,ap-owned;
+			};
+
+			qdss-int {
+				qcom,mas-rpm-id = <0x62>;
+				linux,phandle = <0x3b>;
+				phandle = <0x3b>;
+				qcom,buswidth = <0x08>;
+				qcom,slv-rpm-id = <0x80>;
+				qcom,bus-dev = <0x31>;
+				label = "qdss-int";
+				cell-id = <0x2719>;
+				qcom,ap-owned;
+				qcom,connections = <0x2e 0x32>;
+			};
+
+			slv-sdcc-cfg {
+				linux,phandle = <0x29>;
+				phandle = <0x29>;
+				qcom,buswidth = <0x04>;
+				qcom,slv-rpm-id = <0xd8>;
+				qcom,bus-dev = <0x04>;
+				label = "slv-sdcc-cfg";
+				cell-id = <0x2e4>;
+				qcom,ap-owned;
+			};
+
+			slv-crypto-cfg {
+				linux,phandle = <0x38>;
+				phandle = <0x38>;
+				qcom,buswidth = <0x04>;
+				qcom,slv-rpm-id = <0xe4>;
+				qcom,bus-dev = <0x31>;
+				label = "slv-crypto-cfg";
+				cell-id = <0x2f0>;
+				qcom,ap-owned;
+			};
+
+			fab-pcnoc {
+				linux,phandle = <0x04>;
+				qcom,bypass-qos-prg;
+				phandle = <0x04>;
+				qcom,base-name = "pcnoc-base";
+				qcom,bus-type = <0x01>;
+				label = "fab-pcnoc";
+				cell-id = <0x1000>;
+				clocks;
+				qcom,qos-off = <0x1000>;
+				qcom,fab-dev;
+				qcom,base-offset = <0x00>;
+			};
+
+			pcnoc-int-0 {
+				qcom,mas-rpm-id = <0x55>;
+				linux,phandle = <0x2d>;
+				phandle = <0x2d>;
+				qcom,buswidth = <0x08>;
+				qcom,slv-rpm-id = <0x72>;
+				qcom,bus-dev = <0x04>;
+				label = "pcnoc-int-0";
+				cell-id = <0x271c>;
+				qcom,ap-owned;
+				qcom,connections = <0x3c 0x3d 0x3e 0x3f 0x40 0x41 0x42 0x43 0x44 0x45>;
+			};
+
+			slv-prng {
+				linux,phandle = <0x12>;
+				phandle = <0x12>;
+				qcom,buswidth = <0x04>;
+				qcom,slv-rpm-id = <0x2c>;
+				qcom,bus-dev = <0x04>;
+				label = "slv-prng";
+				cell-id = <0x26a>;
+				qcom,ap-owned;
+			};
+
+			slv-ess-apu-cfg {
+				linux,phandle = <0x0f>;
+				phandle = <0x0f>;
+				qcom,buswidth = <0x04>;
+				qcom,slv-rpm-id = <0xd4>;
+				qcom,bus-dev = <0x04>;
+				label = "slv-ess-apu-cfg";
+				cell-id = <0x2e0>;
+				qcom,ap-owned;
+			};
+
+			slv-usb3-cfg {
+				linux,phandle = <0x34>;
+				phandle = <0x34>;
+				qcom,buswidth = <0x04>;
+				qcom,slv-rpm-id = <0xe3>;
+				qcom,bus-dev = <0x31>;
+				label = "slv-usb3-cfg";
+				cell-id = <0x2ef>;
+				qcom,ap-owned;
+			};
+
+			slv-blsp-cfg {
+				linux,phandle = <0x24>;
+				phandle = <0x24>;
+				qcom,buswidth = <0x04>;
+				qcom,slv-rpm-id = <0xd6>;
+				qcom,bus-dev = <0x04>;
+				label = "slv-blsp-cfg";
+				cell-id = <0x2e2>;
+				qcom,ap-owned;
+			};
+
+			pcnoc-s-8 {
+				qcom,mas-rpm-id = <0x60>;
+				linux,phandle = <0x43>;
+				phandle = <0x43>;
+				qcom,buswidth = <0x04>;
+				qcom,slv-rpm-id = <0x7d>;
+				qcom,bus-dev = <0x04>;
+				label = "pcnoc-s-8";
+				cell-id = <0x2727>;
+				qcom,ap-owned;
+				qcom,connections = <0x29 0x0c 0x24>;
+			};
+
+			mas-spdm {
+				qcom,mas-rpm-id = <0x32>;
+				qcom,buswidth = <0x04>;
+				qcom,bus-dev = <0x04>;
+				label = "mas-spdm";
+				cell-id = <0x24>;
+				qcom,ap-owned;
+				qcom,connections = <0x03>;
+				qcom,blacklist = <0x05 0x06 0x07 0x08 0x09 0x0a 0x0b 0x0c 0x0d 0x0e 0x0f 0x10 0x11 0x12 0x13 0x14 0x15 0x16 0x17 0x18 0x19 0x1a 0x1b 0x1c 0x1d 0x1e 0x1f 0x20 0x21 0x22 0x23 0x24 0x25 0x26 0x27 0x28 0x29 0x2a>;
+			};
+
+			pcnoc-s-0 {
+				qcom,mas-rpm-id = <0x59>;
+				linux,phandle = <0x3e>;
+				phandle = <0x3e>;
+				qcom,buswidth = <0x04>;
+				qcom,slv-rpm-id = <0x76>;
+				qcom,bus-dev = <0x04>;
+				label = "pcnoc-s-0";
+				cell-id = <0x2722>;
+				qcom,ap-owned;
+				qcom,connections = <0x22 0x05 0x1b 0x17>;
+			};
+
+			slv-qdss-stm {
+				linux,phandle = <0x3a>;
+				phandle = <0x3a>;
+				qcom,buswidth = <0x04>;
+				qcom,slv-rpm-id = <0x1e>;
+				qcom,bus-dev = <0x31>;
+				label = "slv-qdss-stm";
+				cell-id = <0x24c>;
+				qcom,ap-owned;
+			};
+
+			slv-wss1-apu-cfg {
+				linux,phandle = <0x09>;
+				phandle = <0x09>;
+				qcom,buswidth = <0x04>;
+				qcom,slv-rpm-id = <0xdc>;
+				qcom,bus-dev = <0x04>;
+				label = "slv-wss1-apu-cfg";
+				cell-id = <0x2e8>;
+				qcom,ap-owned;
+			};
+
+			slv-ess-vmidmt-cfg {
+				linux,phandle = <0x1f>;
+				phandle = <0x1f>;
+				qcom,buswidth = <0x04>;
+				qcom,slv-rpm-id = <0xd3>;
+				qcom,bus-dev = <0x04>;
+				label = "slv-ess-vmidmt-cfg";
+				cell-id = <0x2df>;
+				qcom,ap-owned;
+			};
+
+			pcnoc-s-7 {
+				qcom,mas-rpm-id = <0x5f>;
+				linux,phandle = <0x42>;
+				phandle = <0x42>;
+				qcom,buswidth = <0x04>;
+				qcom,slv-rpm-id = <0x7c>;
+				qcom,bus-dev = <0x04>;
+				label = "pcnoc-s-7";
+				cell-id = <0x2752>;
+				qcom,ap-owned;
+				qcom,connections = <0x0f 0x25 0x1f>;
+			};
+
+			slv-qdss-cfg {
+				linux,phandle = <0x13>;
+				phandle = <0x13>;
+				qcom,buswidth = <0x04>;
+				qcom,slv-rpm-id = <0x3f>;
+				qcom,bus-dev = <0x04>;
+				label = "slv-qdss-cfg";
+				cell-id = <0x27b>;
+				qcom,ap-owned;
+			};
+
+			slv-qpic-cfg {
+				linux,phandle = <0x0c>;
+				phandle = <0x0c>;
+				qcom,buswidth = <0x04>;
+				qcom,slv-rpm-id = <0xd7>;
+				qcom,bus-dev = <0x04>;
+				label = "slv-qpic-cfg";
+				cell-id = <0x2e3>;
+				qcom,ap-owned;
+			};
+
+			slv-usb2-cfg {
+				linux,phandle = <0x25>;
+				phandle = <0x25>;
+				qcom,buswidth = <0x04>;
+				qcom,slv-rpm-id = <0xd5>;
+				qcom,bus-dev = <0x04>;
+				label = "slv-usb2-cfg";
+				cell-id = <0x2e1>;
+				qcom,ap-owned;
+			};
+
+			mas-adss-dma0 {
+				qcom,mas-rpm-id = <0x84>;
+				qcom,buswidth = <0x04>;
+				qcom,bus-dev = <0x04>;
+				label = "mas-adss-dma0";
+				cell-id = <0x6f>;
+				qcom,ap-owned;
+				qcom,connections = <0x2c>;
+				qcom,blacklist = <0x05 0x06 0x07 0x08 0x09 0x0a 0x0b 0x0c 0x0d 0x0e 0x0f 0x10 0x11 0x12 0x13 0x14 0x15 0x16 0x17 0x18 0x19 0x1a 0x1b 0x1c 0x1d 0x1e 0x1f 0x20 0x21 0x22 0x23 0x24 0x25 0x26 0x27 0x28 0x29 0x2a>;
+			};
+
+			pcnoc-s-9 {
+				qcom,mas-rpm-id = <0x61>;
+				linux,phandle = <0x44>;
+				phandle = <0x44>;
+				qcom,buswidth = <0x04>;
+				qcom,slv-rpm-id = <0x7e>;
+				qcom,bus-dev = <0x04>;
+				label = "pcnoc-s-9";
+				cell-id = <0x2728>;
+				qcom,ap-owned;
+				qcom,connections = <0x09 0x28 0x18 0x14>;
+			};
+
+			snoc-int-1 {
+				qcom,mas-rpm-id = <0x64>;
+				linux,phandle = <0x2f>;
+				phandle = <0x2f>;
+				qcom,buswidth = <0x08>;
+				qcom,slv-rpm-id = <0x83>;
+				qcom,bus-dev = <0x31>;
+				label = "snoc-int-1";
+				cell-id = <0x2715>;
+				qcom,ap-owned;
+				qcom,connections = <0x38 0x39 0x35 0x34 0x36 0x37>;
+			};
+
+			slv-wss0-cfg {
+				linux,phandle = <0x37>;
+				phandle = <0x37>;
+				qcom,buswidth = <0x04>;
+				qcom,slv-rpm-id = <0xe0>;
+				qcom,bus-dev = <0x31>;
+				label = "slv-wss0-cfg";
+				cell-id = <0x2ec>;
+				qcom,ap-owned;
+			};
+
+			mas-pcnoc-cfg {
+				qcom,mas-rpm-id = <0x54>;
+				qcom,buswidth = <0x04>;
+				qcom,bus-dev = <0x04>;
+				label = "mas-pcnoc-cfg";
+				cell-id = <0x58>;
+				qcom,ap-owned;
+				qcom,connections = <0x26>;
+			};
+
+			slv-adss-apu {
+				linux,phandle = <0x23>;
+				phandle = <0x23>;
+				qcom,buswidth = <0x04>;
+				qcom,slv-rpm-id = <0xc2>;
+				qcom,bus-dev = <0x04>;
+				label = "slv-adss-apu";
+				cell-id = <0x2d0>;
+				qcom,ap-owned;
+			};
+
+			mas-ess {
+				qcom,mas-rpm-id = <0x8d>;
+				qcom,qport = <0x2c>;
+				qcom,buswidth = <0x08>;
+				qcom,bus-dev = <0x31>;
+				label = "mas-ess";
+				qcom,prio1 = <0x00>;
+				cell-id = <0x78>;
+				qcom,ap-owned;
+				qcom,prio0 = <0x00>;
+				qcom,qos-mode = "fixed";
+				qcom,connections = <0x2e 0x32>;
+				qcom,blacklist = <0x34 0x35 0x39 0x30 0x3a 0x36 0x37 0x38 0x33>;
+			};
+
+			slv-spdm {
+				linux,phandle = <0x1c>;
+				phandle = <0x1c>;
+				qcom,buswidth = <0x04>;
+				qcom,slv-rpm-id = <0x3c>;
+				qcom,bus-dev = <0x04>;
+				label = "slv-spdm";
+				cell-id = <0x279>;
+				qcom,ap-owned;
+			};
+
+			mas-pcie {
+				qcom,mas-rpm-id = <0x8e>;
+				qcom,qport = <0x06>;
+				qcom,buswidth = <0x08>;
+				qcom,bus-dev = <0x31>;
+				label = "mas-pcie";
+				qcom,prio1 = <0x00>;
+				cell-id = <0x2d>;
+				qcom,ap-owned;
+				qcom,prio0 = <0x00>;
+				qcom,qos-mode = "fixed";
+				qcom,connections = <0x2e 0x32>;
+				qcom,blacklist = <0x34 0x35 0x30 0x3a 0x36 0x37 0x38 0x33>;
+			};
+
+			mas-ddrc-snoc {
+				qcom,mas-rpm-id = <0x8a>;
+				qcom,buswidth = <0x10>;
+				qcom,bus-dev = <0x31>;
+				label = "mas-ddrc-snoc";
+				cell-id = <0x75>;
+				qcom,ap-owned;
+				qcom,connections = <0x2e 0x2f 0x30>;
+				qcom,blacklist = <0x32 0x33>;
+			};
+
+			slv-snoc-cfg {
+				linux,phandle = <0x2a>;
+				phandle = <0x2a>;
+				qcom,buswidth = <0x04>;
+				qcom,slv-rpm-id = <0x46>;
+				qcom,bus-dev = <0x04>;
+				label = "slv-snoc-cfg";
+				cell-id = <0x282>;
+				qcom,ap-owned;
+			};
+
+			mas-qdss-bamndp {
+				qcom,mas-rpm-id = <0x8f>;
+				qcom,qport = <0x240>;
+				qcom,buswidth = <0x04>;
+				qcom,bus-dev = <0x31>;
+				label = "mas-qdss-bamndp";
+				qcom,prio1 = <0x00>;
+				cell-id = <0x79>;
+				qcom,ap-owned;
+				qcom,prio0 = <0x00>;
+				qcom,qos-mode = "fixed";
+				qcom,connections = <0x3b>;
+				qcom,blacklist = <0x34 0x35 0x39 0x30 0x3a 0x36 0x37 0x38 0x33>;
+			};
+		};
+
+		ledc@1937000 {
+			status = "ok";
+			pinctrl-names = "default";
+			compatible = "qca,ledc";
+			qcom,ledc_blink_indices_cnt = <0x00>;
+			reg = <0x1937000 0x20070>;
+			reg-names = "ledc_base_addr";
+			qcom,ledc_blink_indices = <0x00>;
+			qcom,tcsr_ledc_values = <0x320193 0x14720800 0x20d 0x00 0x00 0xffffffff 0x00 0x07 0x7d0010 0x00 0x10482090 0x3fffdfc>;
+			pinctrl-0 = <0x53>;
+		};
+
+		usb2@6000000 {
+			#address-cells = <0x01>;
+			ranges;
+			status = "ok";
+			compatible = "qca,dwc3";
+			reg = <0x60f8800 0x100>;
+			clocks = <0x02 0x34 0x02 0x35 0x02 0x36>;
+			reg-names = "qscratch_base";
+			#size-cells = <0x01>;
+			qca,host = <0x01>;
+			clock-names = "master", "sleep", "mock_utmi";
+
+			dwc3@6000000 {
+				usb-phy = <0x4d 0x4e>;
+				usb2-host-discon-phy-misc-reg = <0x24>;
+				tx-fifo-resize;
+				dr_mode = "host";
+				compatible = "snps,dwc3";
+				phy-names = "usb2-phy", "usb3-phy";
+				interrupts = <0x00 0x88 0x00>;
+				reg = <0x6000000 0xf8000>;
+				usb2-susphy-quirk;
+				usb2-host-discon-mask = <0x100>;
+				usb2-host-discon-quirk;
+			};
+		};
+
+		serial@78af000 {
+			status = "ok";
+			pinctrl-names = "default";
+			compatible = "qcom,msm-uartdm-v1.4", "qcom,msm-uartdm";
+			interrupts = <0x00 0x6b 0x00>;
+			reg = <0x78af000 0x200>;
+			clocks = <0x02 0x1a 0x02 0x15>;
+			clock-names = "core", "iface";
+			pinctrl-0 = <0x48>;
+		};
+
+		mdio@90000 {
+			#address-cells = <0x01>;
+			compatible = "qcom,ipq40xx-mdio";
+			reg = <0x90000 0x64>;
+			#size-cells = <0x01>;
+
+			ethernet-phy@3 {
+				reg = <0x03>;
+			};
+
+			ethernet-phy@1 {
+				reg = <0x01>;
+			};
+
+			ethernet-phy@2 {
+				reg = <0x02>;
+			};
+
+			ethernet-phy@4 {
+				reg = <0x04>;
+			};
+
+			ethernet-phy@0 {
+				reg = <0x00>;
+			};
+		};
+
+		sdhci@7824000 {
+			status = "ok";
+			pinctrl-names = "default";
+			compatible = "qcom,sdhci-msm-v4";
+			vqmmc-supply = <0x55>;
+			sd-ldo-gpios = <0x52 0x21 0x01>;
+			interrupts = <0x00 0x7b 0x00 0x00 0x8a 0x00>;
+			reg = <0x7824900 0x11c 0x7824000 0x800>;
+			clocks = <0x02 0x2e 0x02 0x2d>;
+			bus-width = <0x08>;
+			clock-names = "core", "iface";
+			cd-gpios = <0x52 0x16 0x01>;
+			pinctrl-0 = <0x54>;
+		};
+
+		i2c@78b8000 {
+			#address-cells = <0x01>;
+			pinctrl-1 = <0x50>;
+			qcom,bam-pipe-idx-prod = <0x0b>;
+			status = "ok";
+			pinctrl-names = "i2c_active", "i2c_sleep";
+			compatible = "qcom,i2c-msm-v2";
+			qcom,clk-freq-out = <0x186a0>;
+			qcom,clk-freq-in = <0x122ae10>;
+			qcom,noise-rjct-scl = <0x00>;
+			interrupts = <0x00 0x62 0x00 0x00 0xee 0x00>;
+			qcom,noise-rjct-sda = <0x00>;
+			interrupt-names = "qup_irq", "bam_irq";
+			reg = <0x78b8000 0x600 0x7884000 0x23000>;
+			clocks = <0x02 0x15 0x02 0x18>;
+			reg-names = "qup_phys_addr", "bam_phys_addr";
+			#size-cells = <0x00>;
+			qcom,master-id = <0x00>;
+			qcom,bam-pipe-idx-cons = <0x0a>;
+			clock-names = "iface_clk", "core_clk";
+			pinctrl-0 = <0x50>;
+		};
+
+		watchdog@b017000 {
+			status = "ok";
+			compatible = "qcom,kpss-wdt-ipq40xx";
+			wdt_bite_time = <0x14>;
+			wdt_bark_time = <0x10>;
+			reg = <0xb017000 0x40>;
+			clocks = <0x47>;
+			wdt_en = <0x08>;
+			wdt_res = <0x04>;
+			timeout-sec = <0x0a>;
+		};
+	};
+
+	memory {
+		device_type = "memory";
+		reg = <0x80000000 0x20000000>;
+	};
+
+	aliases {
+		spi0 = "/soc/spi@78b5000";
+		ethernet0 = "/soc/edma/gmac0";
+		ethernet1 = "/soc/edma/gmac1";
+		i2c0 = "/soc/i2c@78b7000";
+		i2c1 = "/soc/i2c@78b8000";
+	};
+
+	clocks {
+
+		gcc_sleep_clk_src {
+			linux,phandle = <0x47>;
+			compatible = "fixed-clock";
+			phandle = <0x47>;
+			clock-frequency = <0x7d00>;
+			#clock-cells = <0x00>;
+		};
+
+		xo {
+			compatible = "fixed-clock";
+			clock-frequency = <0x2dc6c00>;
+			#clock-cells = <0x00>;
+		};
+
+		clock@0 {
+			linux,phandle = <0x58>;
+			compatible = "fixed-clock";
+			phandle = <0x58>;
+			clock-frequency = <0x2dc6c00>;
+			#clock-cells = <0x00>;
+			clock-output-names = "ad9361_ext_refclk";
+		};
+	};
+
+	reserved-memory {
+		#address-cells = <0x01>;
+		ranges;
+		#size-cells = <0x01>;
+
+		rsvd2@87B00000 {
+			reg = <0x87b00000 0x500000>;
+			no-map;
+		};
+
+		rsvd1@87000000 {
+			reg = <0x87000000 0x500000>;
+			no-map;
+		};
+
+		wifi_dump@87500000 {
+			reg = <0x87500000 0x600000>;
+			no-map;
+		};
+	};
+
+	chosen {
+		bootargs-append = " clk_ignore_unused";
+		bootargs = "dmac=25M isolcpus=1 nohz=off ubi.mtd=rootfs ubi.block=0,ubi_rootfs1 root=/dev/ubiblock0_1 rootfstype=squashfs rdw_flags=0 rootwait";
+	};
+};

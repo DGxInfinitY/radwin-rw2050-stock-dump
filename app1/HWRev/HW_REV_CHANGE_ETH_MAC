@@ -1,0 +1,32 @@
+#!/bin/sh
+
+clear
+
+# find MTDBLOCK device holding ART
+mtdblock=$(cat /proc/mtd | grep 0:ART | cut -d ":" -f1 | sed s/mtd/mtdblock/)
+
+echo Reading HW Revision from flash
+dd if=/dev/$mtdblock bs=32 count=1792 skip=6400 2> /dev/null | tr -d '\377' > /tmp/hw_rev_ch_EthMac
+if [ $? -eq 0 ]; then
+
+	#Change directory
+	cd /app/HWRev/
+	
+	#Copy MTDBLOCK to temp file
+	./print_hw_rev /tmp/hw_rev_ch_EthMac | grep -v checksum | head -c -1 > /tmp/hw_rev_ch
+	
+	#Change MAC address to new one in temp file
+	sed -i "s/Eth_Mac=.*/Eth_Mac=$1/g" /tmp/hw_rev_ch
+	
+	#Enable service
+	/etc/init.d/hw_rev enable 
+
+	#Write temp file with new MAC address
+	./HW_REV_WR /tmp/hw_rev_ch
+
+	
+	#Remove temp file
+	rm /tmp/hw_rev_ch_EthMac
+else
+	echo Can not read data from flash
+fi

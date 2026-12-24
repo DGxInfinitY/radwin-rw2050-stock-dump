@@ -1,0 +1,14 @@
+
+config system
+	option hostname 'OpenWrt'
+	option timezone 'UTC'
+	option log_file '/common/oduLinux.log'
+	option log_type 'file'
+	option log_size '100'
+	option log_buffer_size '2048'
+	option log_remote '0'
+
+config timeserver 'ntp'
+	option enable_server '0'
+	option server '0.0.0.0'
+

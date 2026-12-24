@@ -1,0 +1,11 @@
+#!/bin/sh /etc/rc.common
+# Copyright (C) 2015 OpenWrt.org
+
+START=80
+
+USE_PROCD=1
+
+start_service() {
+        echo "Starting Logs Central Station Service"
+        /usr/bin/python /app/rdw-python/rdw_lcs/logs_central_station.pyc
+}

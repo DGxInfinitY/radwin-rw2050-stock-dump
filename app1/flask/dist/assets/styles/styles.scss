@@ -1,0 +1,21 @@
+html{
+  font-size: 10px;
+}
+pinch-zoom{
+  div:nth-child(1){
+    //display: block!important;
+  }
+}
+@import './font-icons/font-icons.scss';
+@import './font-icons/dfs-icons/dfs-icons.scss';
+//@import '../font-icons/radar-font-icons.scss';
+@import './variables.scss';
+@import './_animate';
+@import './_helper';
+@import './_hover';
+@import './_mobile';
+
+
+
+
+

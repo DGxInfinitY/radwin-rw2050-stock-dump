@@ -1,0 +1,142 @@
+#!/bin/sh
+# Copyright (C) 2006 OpenWrt.org
+# Copyright (C) 2010 Vertical Communications
+
+# Vladi - Adding Rdw support
+check_ubi_volume_exist() { #ubi dev number #ubi volume name
+	ubinfo -d $1 -N $2 > /dev/null
+	local ret=$?
+
+	if [ $ret -ne 0 ]; then
+		echo "UBI vol $2 doesn't exist"
+		return 1
+	fi
+
+	return 0
+}
+
+rdw_img_num() {
+        local ImageString="rdw_img"
+        local ImageNumber=0
+
+        set -- $(cat /proc/cmdline)
+        for x in "$@"; do
+            case "$x" in
+                $ImageString=*)
+                ImageNumber="${x#$ImageString=}"
+                ;;
+            esac
+        done
+
+        echo $ImageNumber
+}
+
+# Vladi - Adding Rdw support
+switch_rootfs_data() {
+	echo "switch_rootfs_data ----------------"
+	# Check what volume shall be used for rootfs data. uboot adds this string to bootargs only when SWU is performed
+	local ImgNum=$(rdw_img_num)
+	local active_data
+	local standby_data
+	
+	if [ $ImgNum -eq 1 ]; then
+		echo "Switch to rootfs1_data -----------"
+		active_data="rootfs1_data"
+		standby_data="rootfs2_data"
+	elif [ $ImgNum -eq 2 ]; then
+		echo "Switch to rootfs2_data -----------"
+		active_data="rootfs2_data"
+		standby_data="rootfs1_data"		
+	else
+		# SWU was not performed
+		echo "Use current rootfs_data --------------"
+		return
+	fi
+
+	# check that Volume that will be renamed to rootfs_data (active_data) exists:
+	check_ubi_volume_exist 0 $active_data
+	local ret=$?
+	if [ $ret -ne 0 ] ; then
+		echo "UBI $active_data volume does not exist. Use current rootfs_data"
+		return
+	fi
+
+	# Switch rootfs_data UBI volumes: 1. current rootfs_data -> standby_rootfs_data 2. New rootsfs_data -> rootfs_data
+	ubirename /dev/ubi0 rootfs_data $standby_data
+	sync
+	
+	ubirename /dev/ubi0 $active_data rootfs_data
+	# If failed to switch rootfs_data return the previous value
+	ret=$?
+	if [ $ret -ne 0 ] ; then
+		echo "switch_rootfs_data ----- Failed to switch $active_data to rootfs_data. Revert rootfs_data back to $standby_data"
+		ubirename /dev/ubi0 $standby_data rootfs_data
+	fi	
+}
+
+check_rootfs_data_partition() {
+
+	#get rootfs_data volume ID
+	volumeID=`ubinfo -d 0 -N rootfs_data | head -1 | tr -s " " | cut -d " " -f3`
+
+	#try to mount rootfs_data as rw, if success => return
+	mkdir -p /tmp/check_rootfs_data/mnt
+	mount -w -t ubifs /dev/ubi0_$volumeID /tmp/check_rootfs_data/mnt
+	ret=$?
+	umount -f /dev/ubi0_$volumeID
+	if [ $ret -eq 0 ] ; then
+		rm -rf /tmp/check_rootfs_data
+		return
+	fi
+
+	#try to mount rootfs_data as ro, save data in /tmp, format rootfs_data and copy data back from tmp and return
+	mount -r -t ubifs /dev/ubi0_$volumeID /tmp/check_rootfs_data/mnt
+	if [ $? -eq 0 ] ; then
+		mkdir -p /tmp/check_rootfs_data/data
+		cp -a /tmp/check_rootfs_data/mnt/* /tmp/check_rootfs_data/data/
+		umount -f /dev/ubi0_$volumeID
+		mkfs.ubifs -y /dev/ubi0_$volumeID
+		if [ $? -eq 0 ] ; then
+			mount -w -t ubifs /dev/ubi0_$volumeID /tmp/check_rootfs_data/mnt
+			if [ $? -eq 0 ] ; then
+				cp -a /tmp/check_rootfs_data/data/* /tmp/check_rootfs_data/mnt/
+				umount -f /dev/ubi0_$volumeID
+				rm -rf /tmp/check_rootfs_data
+				return
+			fi
+		fi
+	fi
+
+	#clean
+	umount -f /dev/ubi0_$volumeID
+	rm -rf /tmp/check_rootfs_data
+
+	#in case of SWU/restore => format rootfs_data and reboot
+	if [ $(rdw_img_num) -ne 0 ] ; then
+		mkfs.ubifs -y /dev/ubi0_$volumeID
+		reboot -f
+	fi
+
+	#if not SWU/restore => TBD - maybe copy ini file from the other rootfs_data partition
+}
+
+do_mount_root() {
+	# ###########
+	# Vladi: Rdw Support
+	echo "80_mount_root ------------"
+	switch_rootfs_data
+
+	check_rootfs_data_partition
+	mount_root
+	boot_run_hook preinit_mount_root
+	[ -f /sysupgrade.tgz ] && {
+		echo "- config restore -"
+		cd /
+		mv sysupgrade.tgz /tmp
+		tar xzf /tmp/sysupgrade.tgz
+		rm -f /tmp/sysupgrade.tgz
+		sync
+	}
+}
+
+[ "$INITRAMFS" = "1" ] || boot_hook_add preinit_main do_mount_root

@@ -1,0 +1,10 @@
+Package: iputils-tracepath
+Version: 20101006-1
+Depends: libc
+Source: package/network/utils/iputils
+Section: net
+Maintainer: Jo-Philipp Wich <jow@openwrt.org>
+Architecture: ipq806x
+Installed-Size: 3825
+Description:  Program tracepath from iputils.
+ Traces path to a network host discovering MTU along this path (IPv4).

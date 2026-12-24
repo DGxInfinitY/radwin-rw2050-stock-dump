@@ -1,0 +1,8 @@
+antonn-dev
+LOCATION: /home/jenkins/workspace/manifest_build/sdks/dakota/qsdk/qca/src/linux
+HOST: a3408ca54569
+REMOTE: ssh://git@bitbucket:7999/odu/linux.git
+BRANCH: ulc-3.14.43
+HASH: 014992de6be
+Developer: 
+LAST TAG: 0.11

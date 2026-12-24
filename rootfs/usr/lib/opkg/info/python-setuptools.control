@@ -1,0 +1,9 @@
+Package: python-setuptools
+Version: 20.7.0-1
+Depends: libc, python, ca-certificates
+Source: package/utils/python-setuptools
+Section: lang
+Maintainer: Alexandru Ardelean <ardeleanalex@gmail.com>
+Architecture: ipq806x
+Installed-Size: 482
+Description:  Easily download, build, install, upgrade, and uninstall Python packages

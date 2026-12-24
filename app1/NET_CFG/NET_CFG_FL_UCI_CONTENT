@@ -1,0 +1,83 @@
+#!/bin/sh
+status=0
+if [ $# -eq 1 ]; then
+	if [ "$1" = "-h" ]; then
+		echo "Usage:"
+		echo "   ./NET_CFG_FL_UCI_CONTENT - consistency status of Flash and UCI"
+		echo
+		echo "Return Values:"
+		echo "   0 - well synchronized"
+		echo "   1 - can't find good flash configuration"
+		echo "   2 - Flash / UCI inconsistency"
+
+		exit
+	fi
+fi
+
+DIR=$(dirname "$0"); DIR=$(eval "cd \"$DIR\" && pwd")
+
+
+read_uci_net_cfg() {
+	# read Network configuration from UCI
+	ipaddr=$(uci show network.mng_addr.ipaddr | cut -d "'" -f2)
+	ipmask=$(uci show network.mng_addr.netmask | cut -d "'" -f2)
+	ipgate=$(uci show network.mng_addr.gateway | cut -d "'" -f2)
+	ip6asn=$(uci show network.mng_addr.ip6assign | cut -d "'" -f2)
+	ipaddr6=$(uci show network.mng_addr.ip6addr | cut -d "'" -f2)
+	ipgate6=$(uci show network.mng_addr.ip6gw | cut -d "'" -f2)
+
+	# read VLAN configuration from UCI
+	vstate=$(uci show network.mng_vlan.auto | cut -d "'" -f2)
+	vid=$(uci show network.mng_vlan.ifname | cut -d "'" -f2 | cut -d "." -f2)
+
+	# store IP configuration
+	echo ipaddr=$ipaddr > $1
+	echo netmask=$ipmask >> $1
+	echo ip6assign=$ip6asn >> $1
+	echo gateway=$ipgate >> $1
+	echo ip6addr=$ipaddr6 >> $1
+	echo ip6gw=$ipgate6 >> $1
+
+	# store VLAN configuration
+	if [ "$vstate" -eq "0" ]; then 
+		echo vlan=0 >> $1
+	else
+		echo vlan=$vid >> $1
+	fi
+}
+
+# read network configuration from flash to file
+. $DIR/NET_CFG 0 /tmp/net_cfg.fl > /dev/null
+if [ $? -ne 0 ]; then
+	rm -rf /tmp/net_cfg.fl
+	. $DIR/NET_CFG 1 /tmp/net_cfg.fl > /dev/null
+	if [ $? -ne 0 ]; then
+		rm -f /tmp/net_cfg.fl
+		status=1
+		echo result=$status
+		return 1
+	fi
+fi
+# Generate Network configuration from UCI
+read_uci_net_cfg /tmp/net_cfg.uci
+
+# compute MD5 for configuration from Flash
+dirty=`md5sum /tmp/net_cfg.fl | cut -d ' ' -f1`
+md5_calc_fl=${dirty//[[:alpha:]]/} 
+# compute MD5 for UCI 
+dirty=`md5sum /tmp/net_cfg.uci | cut -d ' ' -f1`
+md5_calc_uci=${dirty//[[:alpha:]]/} 
+# compare MD5s
+if [ "$md5_calc_uci" = "$md5_calc_fl" ]; then
+	echo uci=flash
+	status=0
+else
+	echo uci and flash non synchronized 
+#	echo UCI = $md5_calc_uci, FL = $md5_calc_fl
+	status=2
+fi
+
+# remove temporary files
+rm -f /tmp/net_cfg.*
+echo result=$status
+return $status

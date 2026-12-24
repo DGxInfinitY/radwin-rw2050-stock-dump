@@ -1,0 +1,10 @@
+Package: python-flup
+Version: 1.0.2-1
+Depends: libc, python
+Source: qca/feeds/oldpackages/lang/python-flup
+License: BSD
+Section: lang
+Maintainer: Hamish Guthrie <hcg@openwrt.org>
+Architecture: ipq806x
+Installed-Size: 40866
+Description:  Random assortment of WSGI servers

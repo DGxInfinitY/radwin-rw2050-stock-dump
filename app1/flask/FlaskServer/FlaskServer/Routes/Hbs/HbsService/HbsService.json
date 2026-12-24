@@ -1,0 +1,60 @@
+{
+  "register": 
+  {
+    "hbsAntennaType":  { "object": 36864, "attr": 903,  "index": 0, "attrType": "NONE",  "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "hbsAntennaType"},
+    "hsuGeoLocation":  { "object": 36608, "attr": 1391, "index": 0, "attrType": "NONE",  "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "hsuGeoLocation"},
+    "hbsType":         { "object": 36608, "attr": 1929, "index": 0, "attrType": "NONE",  "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "hbsType"},
+    "frequencyBandId": { "object": 39936, "attr": 1059, "index": 0, "attrType": "COMBO", "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "frequencyBandId"}
+  },
+  "deregister": 
+  {
+    "radiusAuthMode": { "object": 48128, "attr": 1781, "index": 0, "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "radiusAuthMode"}
+  },
+  "update-service": 
+  {
+    "hbsAntennaType":           { "object": 36864, "attr": 903,  "index": 0, "attrType": "NONE",  "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "hbsAntennaType"},
+    "hsuAntennaType":           { "object": 36608, "attr": 1306, "index": 0, "attrType": "NONE",  "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "hsuAntennaType"},
+    "hbsType":                  { "object": 36608, "attr": 1929, "index": 0, "attrType": "NONE",  "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "hbsType"},
+    "hsuType":                  { "object": 36864, "attr": 1384, "index": 0, "attrType": "NONE",  "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "hsuType"},
+    "hsuResourcesUl":           { "object": 36608, "attr": 1854, "index": 0, "attrType": "NONE",  "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "hsuResourcesUl"},
+    "hsuResourcesDl":           { "object": 36608, "attr": 1853, "index": 0, "attrType": "NONE",  "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "hsuResourcesDl"},
+    "hsuAntennaTxMode":         { "object": 41216, "attr": 1158, "index": 0, "attrType": "HSU",   "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "hsuAntennaTxMode"},
+    "hsuGeoLocationInHbs":      { "object": 36608, "attr": 1391, "index": 0, "attrType": "HSU",   "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "hsuGeoLocationInHbs"},
+    "frequencyBandId":          { "object": 39936, "attr": 1059, "index": 0, "attrType": "COMBO", "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "frequencyBandId"},
+    "radiusAuthorizationMode":  { "object": 48128, "attr": 1781, "index": 0, "attrType": "NONE",  "deviceModes": ["HBS_SECTOR", "HBS_TVWS"], "SwCapabilities": [], "name": "radiusAuthorizationMode"},
+    "registeredCpeIdToCarrier": { "object": 41216, "attr": 2428, "index": 0, "attrType": "HSU",   "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "registeredCpeIdToCarrier"}  
+  },
+  "qos": 
+  {
+    "mode":               { "object": 36352, "attr": 1344, "index": 0, "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "mode"},
+    "voIPState":          { "object": 36352, "attr": 2059, "index": 0, "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "voIPState"},
+    "vlanQueueGroup":     { "object": 36352, "attr": 1345, "index": 0, "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "vlanQueueGroup"},
+    "diffservQueueGroup": { "object": 36352, "attr": 1346, "index": 0, "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "diffservQueueGroup"},
+    "voip": 
+    [
+      {
+        "voipSupported": { "object": 41216, "attr": 2063, "index": 0, "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "voipSupported"}
+      }
+    ]
+  },
+  "mir": 
+  {
+    "mirUl": { "object": 41216, "attr": 1165, "index": 0, "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "mirUl"},
+    "mirDl": { "object": 41216, "attr": 1167, "index": 0, "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "mirDl"}
+  },
+  "mimo-mode": 
+  {
+    "hsuAntennaTxMode": { "object": 41216, "attr": 1158, "index": 0, "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "hsuAntennaTxMode"}
+  },
+  "lqd": 
+  {
+    "supported":          { "object": 36608, "attr": 1940, "index": 0, "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "supported"},
+    "mode":               { "object": 36608, "attr": 1941, "index": 0, "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "mode"},
+    "threshold":          { "object": 36608, "attr": 1956, "index": 0, "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "threshold"},
+    "seconds":            { "object": 36608, "attr": 1942, "index": 0, "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "seconds"}    
+  },
+  "security-mode":
+  {
+    "securityMode": { "object": 2560, "attr": 1986, "index": 0, "deviceModes": ["ALL"], "SwCapabilities": ["Security"],    "name": "securityMode"}
+  }
+}

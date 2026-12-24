@@ -1,0 +1,16 @@
+<html>
+<head>
+<title>
+Redirecting...</title></head>
+<script language="JavaScript">
+function redirectHttpsToHttp()
+{
+    var httpsURL= window.location.hostname + window.location.pathname + window.location.search;
+    var httpURL= "http://" + httpsURL;
+    window.location = httpURL;
+}
+redirectHttpsToHttp();
+</script>
+<body>
+</body>
+</html>

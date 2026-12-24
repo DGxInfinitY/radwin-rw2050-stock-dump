@@ -1,0 +1,10 @@
+Package: ubus
+Version: 2015-05-25_2-34c6e818e431cc53478a0f7c7c1eca07d194d692
+Depends: libc, libubus, libblobmsg-json, ubusd
+Source: package/system/ubus
+License: LGPL-2.1
+Section: base
+Maintainer: Felix Fietkau <nbd@openwrt.org>
+Architecture: ipq806x
+Installed-Size: 4980
+Description:  OpenWrt RPC client utility

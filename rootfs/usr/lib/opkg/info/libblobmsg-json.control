@@ -1,0 +1,10 @@
+Package: libblobmsg-json
+Version: 2014-08-04_2-96305a3cafcc9c0df7f189567671bb26ce3eb129
+Depends: libc, libjson-c, libubox
+Source: package/libs/libubox
+License: ISC BSD-3c
+Section: libs
+Maintainer: Felix Fietkau <nbd@openwrt.org>
+Architecture: ipq806x
+Installed-Size: 3310
+Description:  blobmsg <-> json conversion library

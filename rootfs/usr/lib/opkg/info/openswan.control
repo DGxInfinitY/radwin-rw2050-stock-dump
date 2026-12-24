@@ -1,0 +1,9 @@
+Package: openswan
+Version: 2.6.41-1
+Depends: libc, libgmp, kmod-openswan
+Source: qca/feeds/networking/openswan
+Section: net
+Architecture: ipq806x
+Installed-Size: 802855
+Description:  Openswan is an IPsec implementation for Linux.
+ This package contains the Openswan user-land daemon.

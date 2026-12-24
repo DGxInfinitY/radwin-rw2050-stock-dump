@@ -1,0 +1,8 @@
+Package: kmod-qca-nss-drv-profile
+Version: 3.14.43+g5aae540-1
+Depends: kernel (=3.14.43-1-daafb31db719c2a6aebe1e757c7c737d), kmod-qca-nss-drv
+Source: package/kernel/qca-nss-clients
+Section: kernel
+Architecture: ipq806x
+Installed-Size: 5274
+Description:  Profiler for QCA NSS driver (IPQ806x)

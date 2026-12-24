@@ -1,0 +1,60 @@
+#!/bin/sh
+
+cond=running
+while IFS= read -r line; do
+	if [ $cond = running ]; then
+		case "$line" in
+		*=*)
+			echo $line; 
+			echo $line >> /tmp/tmp_rev
+			;;
+		*)
+			md5_crc=${line//[[:alpha:]]/}
+			cond=stop
+		esac
+	fi
+done < $1
+
+if [ ! -f /tmp/tmp_rev ]; then
+    echo ">>> Error: Could not calculate checksum"
+	exit 1
+fi
+
+
+dirty=`md5sum /tmp/tmp_rev | cut -d ' ' -f1`
+md5_calc=${dirty//[[:alpha:]]/} 
+if [ $md5_calc = $md5_crc ]; then
+	echo ">>> checksum is OK"
+
+	rm /etc/config/vendor > /dev/null 2>&1
+	touch /etc/config/vendor
+
+	cond=running
+
+	uci set vendor.hw_rev=hw-rev
+
+	while IFS= read -r line; do 
+		if [ $cond = running ]; then
+			case "$line" in
+			*=*)
+
+				field_name=$(echo $line | cut -d "=" -f1)
+				field_val=$(echo $line | cut -d "=" -f2)
+
+				uci set vendor.hw_rev.$field_name=$field_val
+				;;
+			*)
+				uci set vendor.hw_rev.MD5=$line
+				cond=stop
+			esac
+		fi
+	done < $1
+
+	uci commit vendor
+else
+	echo ">>> checksum is corrupted!"
+	echo read $md5_crc
+	echo calc $md5_calc
+fi
+
+rm -f /tmp/tmp_rev

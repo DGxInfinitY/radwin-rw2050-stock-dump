@@ -1,0 +1,5 @@
+/usr/bin/sfe_dump
+/etc/modules.d/09-shortcut-fe
+/lib/modules/3.14.43/shortcut-fe.ko
+/lib/modules/3.14.43/shortcut-fe-ipv6.ko
+/etc/init.d/shortcut-fe

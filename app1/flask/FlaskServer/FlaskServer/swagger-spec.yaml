@@ -1,0 +1,5810 @@
+openapi: "3.0.0"
+info:
+  description: "This is the API for the HBS Jet Duo Manager and HSU linux from release 4.9.75"
+  version: 1.0.2
+  title: "Web Manager API"
+paths:
+  /swagger:
+    get:
+      summary: Return swagger API specification
+      description: |
+        Returns the HBS Jet Duo Manager API spec as a json swagger doc.
+      tags:
+        - Meta
+      responses:
+        '200':
+          description: The HBS Jet Duo Manager API spec as a json swagger doc.
+          content:
+            application/json:
+              schema:
+                type: string
+        '500':
+          description: Unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /postman:
+    get:
+      summary: Return postman collection for API endpoints
+      description: |
+        Returns a postman collection for endpoint testing in json format.
+      tags:
+        - Meta
+      responses:
+        '200':
+          description: The postman collection as a json object.
+          content:
+            application/json:
+              schema:
+                type: string
+        '500':
+          description: Unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /api/v1/hbs/table-map:
+    get:
+      summary: Get main screen table columns mapping
+      tags:
+        - HBS General
+      operationId: getHbsTableColumns
+      parameters:
+        - $ref: '#/components/parameters/clientIdParam'
+      responses:
+        '200':
+          description: The HBS table columns
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TableColumnsModel'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                example1:
+                  value:
+                    error:
+                      code: 2001
+                      userMessage: Operation failed  
+  /api/v1/hbs/monitor:
+    get:
+      summary: Get monitor data for main screen
+      tags:
+        - Monitor
+      operationId: getHbsMonitorData
+      parameters:
+        - $ref: '#/components/parameters/clientIdParam'
+        - $ref: '#/components/parameters/configMonitorQueryParam'
+      responses:
+        '200':
+          description: The HBS monitor data
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  oneOf:
+                    - $ref: '#/components/schemas/HbsMonitorModel'
+                    - $ref: '#/components/schemas/HbsBitFailedMonitorModel'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                example1:
+                  value:
+                    error:
+                      code: 2001
+                      userMessage: Operation failed  
+  /login:
+    post:
+      summary: Logs in and returns the authentication cookie
+      tags:
+        - Authentication
+      operationId: login
+      requestBody:
+        required: true
+        description: A JSON object containing the usernam and password.
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+      responses:
+        '200':
+          description: Successfully authenticated.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  clientId:
+                    type: string
+                    format: uuid
+  /fresh-login:
+    post:
+      summary: Make a fresh access token for a user (by verifying they have the correct username and password)
+      tags:
+        - Authentication
+      operationId: freshLogin
+      requestBody:
+        required: true
+        description: A JSON object containing the username and password.
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+      responses:
+        '200':
+          description: Successfully authenticated.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  clientId:
+                    type: string
+                    format: uuid
+  /login/refresh:
+    post:
+      summary: Refresh access token
+      tags:
+        - Authentication
+      operationId: refresh
+      parameters:
+        - $ref: '#/components/parameters/clientIdParam'
+      responses:
+        '200':
+          description: Successfully refreshed.          
+  /api/v1/logout:
+    post:
+      summary: Delete cookies
+      tags:
+        - Authentication
+      operationId: logout
+      parameters:
+        - $ref: '#/components/parameters/clientIdParam'
+      responses:
+        '200':
+          description: Successfully deleted. 
+  ####HBS Service Methods v1##############
+  /api/v1/hbs/service/register/{mac_addr}:
+    get:
+      summary: Get initial data for HSU registration
+      tags:
+        - Service
+      operationId: initHsuRegistrationData
+      parameters:
+        - $ref: '#/components/parameters/clientIdParam'
+        - $ref: '#/components/parameters/macParam'
+      responses:
+        '200':
+          description: The initial data for HSU registration
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/InitRegisterModel'
+                  - $ref: '#/components/schemas/FieldVerificationModel'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                example1:
+                  value:
+                    error:
+                      code: 2001
+                      userMessage: Operation failed
+    post:
+      summary: Register HSU device
+      tags:
+        - Service
+      operationId: registerHsu
+      parameters:
+        - $ref: '#/components/parameters/clientIdParam'
+        - $ref: '#/components/parameters/macParam'
+      requestBody:
+        description: registration parameters
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegisterModel'
+      responses:
+        '200':
+          description: Registration done successfully
+        '400':
+          description: Bad Request
+          content:
+            'application/json':
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                example1:
+                  value:
+                    error:
+                      code: 1001
+                      userMessage: Wrong operation method
+                example2:
+                  value:
+                    error:
+                      code: 1002
+                      userMessage: Location too long (maximum 30 characters)
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                example1:
+                  value:
+                    error:
+                      code: 2001
+                      userMessage: Operation failed
+  /api/v1/hbs/service/evaluate/{mac_addr}:
+    post:
+      summary: Start/Stop HSU service evaliation
+      tags:
+        - Service
+      operationId: evaluateHsuService
+      parameters:
+        - $ref: '#/components/parameters/clientIdParam'
+        - $ref: '#/components/parameters/macParam'
+      requestBody:
+        description: evaluation parameters
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EvaluateModel'
+      responses:
+        '200':
+          description: Evaluation started/stoped successfully
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                example1:
+                  value:
+                    error:
+                      code: 1001
+                      userMessage: Wrong operation method
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                example1:
+                  value:
+                    error:
+                      code: 2001
+                      userMessage: Operation failed
+  /api/v1/hbs/service/update-service/{mac_addr}:
+    get:
+      summary: Get initial data for HSU service configuration
+      tags:
+        - Service
+      operationId: initHsuUpdateServiceData
+      parameters:
+        - $ref: '#/components/parameters/clientIdParam'
+        - $ref: '#/components/parameters/macParam'
+      responses:
+        '200':
+          description: The initial data for HSU service configuration
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/InitUpdateServiceModel'
+                  - $ref: '#/components/schemas/FieldVerificationModel'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                example1:
+                  value:
+                    error:
+                      code: 2001
+                      userMessage: Operation failed
+    put:
+      summary: HSU service configuration
+      tags:
+        - Service
+      operationId: updateHsuService
+      parameters:
+        - $ref: '#/components/parameters/clientIdParam'
+        - $ref: '#/components/parameters/macParam'
+      requestBody:
+        description: update service parameters
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateServiceModel'
+      responses:
+        '200':
+          description: Update service done successfully
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                example1:
+                  value:
+                    error:
+                      code: 1001
+                      userMessage: Wrong operation method
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                example1:
+                  value:
+                    error:
+                      code: 2001
+                      userMessage: Operation failed
+  /api/v1/hbs/service/deregister/{mac_addr}:
+    get:
+      summary: Get initial data for deregister HSU
+      tags:
+        - Service
+      operationId: initHsuDeregistrationData
+      parameters:
+        - $ref: '#/components/parameters/clientIdParam'
+        - $ref: '#/components/parameters/macParam'
+      responses:
+        '200':
+          description: The initial data for HSU deregister
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InitDeregisterModel'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                example1:
+                  value:
+                    error:
+                      code: 2001
+                      userMessage: Operation failed
+    post:
+      summary: Deregister HSU
+      tags:
+        - Service
+      operationId: deregisterHsu
+      parameters:
+        - $ref: '#/components/parameters/clientIdParam'
+        - $ref: '#/components/parameters/macParam'
+      requestBody:
+        description: deregister HSU
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DeregisterModel'
+      responses:
+        '200':
+          description: HSU deregistered successfully
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                example1:
+                  value:
+                    error:
+                    code: 1001
+                    userMessage: Wrong operation method
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                example1:
+                  value:
+                    error:
+                    code: 2001
+                    userMessage: Operation failed
+  /api/v1/hbs/service/suspend/{mac_addr}:
+    post:
+      summary: Suspend unregistered HSU
+      tags:
+        - Service
+      operationId: suspendHsu
+      parameters:
+        - $ref: '#/components/parameters/clientIdParam'
+        - $ref: '#/components/parameters/macParam'
+      requestBody:
+        description: Suspend HSU
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SuspendModel'
+      responses:
+        '200':
+          description: HSU suspended successfully
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                example1:
+                  value:
+                    error:
+                    code: 1001
+                    userMessage: Wrong operation method
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                example1:
+                  value:
+                    error:
+                    code: 2001
+                    userMessage: Operation failed
+  /api/v1/hbs/service/replace/{mac_addr}:
+    post:
+      summary: Replace registered out of sync HSU
+      tags:
+        - Service
+      operationId: replaceHsu
+      parameters:
+        - $ref: '#/components/parameters/clientIdParam'
+        - $ref: '#/components/parameters/macParam'
+      requestBody:
+        description: Replace HSU
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReplaceModel'
+      responses:
+        '200':
+          description: HSU replaced successfully
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                example1:
+                  value:
+                    error:
+                    code: 1001
+                    userMessage: Wrong operation method
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                example1:
+                  value:
+                    error:
+                    code: 2001
+                    userMessage: Operation failed
+  /api/v1/hbs/service/speed-test/{mac_addr}:
+    post:
+      summary: Test UL/DL speed of HSU
+      tags:
+        - Service
+      operationId: speedTestHsu
+      parameters:
+        - $ref: '#/components/parameters/clientIdParam'
+        - $ref: '#/components/parameters/macParam'
+      requestBody:
+        description: Speed test HSU
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SpeedTestModel'
+      responses:
+        '200':
+          description: Speed test started successfully
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                example1:
+                  value:
+                    error:
+                    code: 1001
+                    userMessage: Wrong operation method
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                example1:
+                  value:
+                    error:
+                    code: 2001
+                    userMessage: Operation failed
+  /api/v1/hbs/service/qos:
+    get:
+      summary: Get data for HBS Quality of service configuration
+      tags:
+        - Service
+      operationId: getHbsQoSData
+      parameters:
+        - $ref: '#/components/parameters/clientIdParam'
+      responses:
+        '200':
+          description: The data for HBS Quality of service configuration
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/HbsQoSModel'
+                  - $ref: '#/components/schemas/FieldVerificationModel'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                example1:
+                  value:
+                    error:
+                      code: 2001
+                      userMessage: Operation failed
+    put:
+      summary: Update HBS Quality of service configuration
+      tags:
+        - Service
+      operationId: updateHbsQoSData
+      parameters:
+        - $ref: '#/components/parameters/clientIdParam'
+      requestBody:
+        description: Quality of service parameters
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/HbsQoSModel'
+      responses:
+        '200':
+          description: set done successfully
+        '400':
+          description: Bad Request
+          content:
+            'application/json':
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                example1:
+                  value:
+                    error:
+                      code: 2001
+                      userMessage: Operation failed
+  /api/v1/hsu/service/qos/{hsuId}:
+    get:
+      summary: Holds the QoS operations towards all the registered HSUs.
+      tags:
+        - Service
+      operationId: getHbsQoSRegisteredHsusData
+      parameters:
+        - $ref: '#/components/parameters/clientIdParam'
+        - $ref: '#/components/parameters/hsuIdParam'
+      responses:
+        '200':
+          description: The data for registered HSUs Quality of service configuration
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HsuQoSModel'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    put:
+      summary: Update HBS Quality of service configuration for registered HSUs
+      tags:
+        - Service
+      operationId: updateHbsQoSRegisteredHsusData
+      parameters:
+        - $ref: '#/components/parameters/clientIdParam'
+        - $ref: '#/components/parameters/hsuIdParam'
+      requestBody:
+        description: Data for registered HSUs Quality of service configuration
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/HsuQoSModel'
+      responses:
+        '200':
+          description: set done successfully
+        '400':
+          description: Bad Request
+          content:
+            'application/json':
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /api/v1/hsu/service/vlan/{hsuId}:
+    get:
+      summary: Holds the VLAN operations towards registered HSU.
+      tags:
+        - Service
+      operationId: getHbsVlanRegisteredHsuData
+      parameters:
+        - $ref: '#/components/parameters/clientIdParam'
+        - $ref: '#/components/parameters/hsuIdParam'
+        - $ref: '#/components/parameters/lanQueryParam'
+      responses:
+        '200':
+          description: The configuration data for registered HSU VLAN
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HbsVlanRegisteredModel'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    put:
+      summary: Set HBS VLAN service configuration
+      tags:
+        - Service
+      operationId: updateHbsVlanRegisteredHsuData
+      parameters:
+        - $ref: '#/components/parameters/clientIdParam'
+        - $ref: '#/components/parameters/hsuIdParam'
+        - $ref: '#/components/parameters/lanQueryParam'
+      requestBody:
+        description: Data for registered HSU Vlan service configuration
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/HbsVlanRegisteredModel'
+      responses:
+        '200':
+          description: set done successfully
+        '400':
+          description: Bad Request
+          content:
+            'application/json':
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /api/v1/hsu/service/speed-test:
+    post:
+      summary: Test UL/DL speed of HSU
+      tags:
+        - Service
+      operationId: speedTestHsuLocal
+      parameters:
+        - $ref: '#/components/parameters/clientIdParam'
+      requestBody:
+        description: Speed test HSU
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SpeedTestModel'
+      responses:
+        '200':
+          description: Speed test started successfully
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                example1:
+                  value:
+                    error:
+                    code: 1001
+                    userMessage: Wrong operation method
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                example1:
+                  value:
+                    error:
+                    code: 2001
+                    userMessage: Operation failed
+  /api/v1/hbs/service/mir/{hsuId}:
+    get:
+      summary: Get initial data for MIR configuration
+      tags:
+        - Service
+      operationId: getHsuMirData
+      parameters:
+        - $ref: '#/components/parameters/clientIdParam'
+        - $ref: '#/components/parameters/hsuIdParam'
+      responses:
+        '200':
+          description: The initial data for MIR configuration
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/MirModel'
+                  - $ref: '#/components/schemas/FieldVerificationModel'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                example1:
+                  value:
+                    error:
+                      code: 2001
+                      userMessage: Operation failed
+    put:
+      summary: Update HSU mir configuration
+      tags:
+        - Service
+      operationId: setHsuMirData
+      parameters:
+        - $ref: '#/components/parameters/clientIdParam'
+        - $ref: '#/components/parameters/hsuIdParam'
+      requestBody:
+        description: registration parameters
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MirModel'
+      responses:
+        '200':
+          description: Update done successfully
+        '400':
+          description: Bad Request
+          content:
+            'application/json':
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                example1:
+                  value:
+                    error:
+                      code: 2001
+                      userMessage: Operation failed
+  /api/v1/hbs/config/radio/{carrierId}:
+    get:
+      summary: Get air interface configuration data of HBS
+      tags:
+        - HBS Configuration
+      operationId: getHbsRadioConfigData
+      parameters:
+        - $ref: '#/components/parameters/clientIdParam'
+        - $ref: '#/components/parameters/carrierParam'
+        - $ref: '#/components/parameters/macQueryParam'
+      responses:
+        '200':
+          description: Air interface configuration data
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/RadioModel'
+                  - $ref: '#/components/schemas/FieldVerificationModel'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                example1:
+                  value:
+                    error:
+                      code: 2001
+                      userMessage: Operation failed
+    put:
+      summary: Set air interface configuration data of HBS
+      tags:
+        - HBS Configuration
+      operationId: setHbsRadioConfigData
+      parameters:
+        - $ref: '#/components/parameters/clientIdParam'
+        - $ref: '#/components/parameters/carrierParam'
+        - $ref: '#/components/parameters/macQueryParam'
+      requestBody:
+        description: Data air interface configuration data of HBS
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RadioModel'
+      responses:
+        '200':
+          description: set done successfully
+        '400':
+          description: Bad Request
+          content:
+            'application/json':
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /api/v1/hbs/config/tx-ratio:
+    get:
+      summary: Get tx ratio configuration data of HBS
+      tags:
+        - HBS Configuration
+      operationId: getHbsTxRatioConfigData
+      parameters:
+        - $ref: '#/components/parameters/clientIdParam'
+      responses:
+        '200':
+          description: Tx ratio configuration data
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/TxRatioModel'
+                  - $ref: '#/components/schemas/FieldVerificationModel'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                example1:
+                  value:
+                    error:
+                      code: 2001
+                      userMessage: Operation failed
+    put:
+      summary: Set tx ratio configuration data of HBS
+      tags:
+        - HBS Configuration
+      operationId: setHbsTxRatioConfigData
+      parameters:
+        - $ref: '#/components/parameters/clientIdParam'
+      requestBody:
+        description: Data tx ratio configuration data of HBS
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TxRatioModel'
+      responses:
+        '200':
+          description: set done successfully
+        '400':
+          description: Bad Request
+          content:
+            'application/json':
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /api/v1/hbs/activate/{carrierId}:
+    post:
+      summary: Activate HBS device
+      tags:
+        - HBS Configuration
+      operationId: activateHbs
+      parameters:
+        - $ref: '#/components/parameters/clientIdParam'
+        - $ref: '#/components/parameters/carrierParam'
+      responses:
+        '200':
+          description: Done successfully
+        '400':
+          description: Bad Request
+          content:
+            'application/json':
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /api/v1/hbs/deactivate/{carrierId}:
+    post:
+      summary: Deactivate HBS device
+      tags:
+        - HBS Configuration
+      operationId: deactivateHbs
+      parameters:
+        - $ref: '#/components/parameters/clientIdParam'
+        - $ref: '#/components/parameters/carrierParam'
+      responses:
+        '200':
+          description: Done successfully
+        '400':
+          description: Bad Request
+          content:
+            'application/json':
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /api/v1/config/network:
+    get:
+      summary: Get network configuration data
+      tags:
+        - Common Configuration
+      operationId: getnetworkConfigData
+      parameters:
+        - $ref: '#/components/parameters/clientIdParam'
+        - $ref: '#/components/parameters/macQueryParam'
+        - $ref: '#/components/parameters/serialQueryParam'
+      responses:
+        '200':
+          description: Network configuration data
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/NetworkModel'
+                  - $ref: '#/components/schemas/FieldVerificationModel'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                example1:
+                  value:
+                    error:
+                      code: 2001
+                      userMessage: Operation failed
+    put:
+      summary: Set network configuration data
+      tags:
+        - Common Configuration
+      operationId: setNetworkConfigData
+      parameters:
+        - $ref: '#/components/parameters/clientIdParam'
+        - $ref: '#/components/parameters/macQueryParam'
+        - $ref: '#/components/parameters/serialQueryParam'
+      requestBody:
+        description: Network configuration data
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NetworkModel'
+      responses:
+        '200':
+          description: set done successfully
+        '400':
+          description: Bad Request
+          content:
+            'application/json':
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /api/v1/config/antenna/{carrierId}:
+    get:
+      summary: Get antenna configuration data
+      tags:
+        - Common Configuration
+      operationId: getAntennaConfigData
+      parameters:
+        - $ref: '#/components/parameters/clientIdParam'
+        - $ref: '#/components/parameters/carrierParam'
+        - $ref: '#/components/parameters/macQueryParam'
+        - $ref: '#/components/parameters/serialQueryParam'
+      responses:
+        '200':
+          description: Antenna configuration data
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/AntennaModel'
+                  - $ref: '#/components/schemas/FieldVerificationModel'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                example1:
+                  value:
+                    error:
+                      code: 2001
+                      userMessage: Operation failed
+    put:
+      summary: Set antenna configuration data
+      tags:
+        - Common Configuration
+      operationId: setAntennaConfigData
+      parameters:
+        - $ref: '#/components/parameters/clientIdParam'
+        - $ref: '#/components/parameters/carrierParam'
+        - $ref: '#/components/parameters/macQueryParam'
+        - $ref: '#/components/parameters/serialQueryParam'
+      requestBody:
+        description: Antenna configuration data
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AntennaModel'
+      responses:
+        '200':
+          description: set done successfully
+        '400':
+          description: Bad Request
+          content:
+            'application/json':
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /api/v1/config/bands/{carrierId}:
+    get:
+      summary: Get bands configuration data
+      tags:
+        - Common Configuration
+      operationId: getBandsConfigData
+      parameters:
+        - $ref: '#/components/parameters/clientIdParam'
+        - $ref: '#/components/parameters/carrierParam'
+      responses:
+        '200':
+          description: Bands configuration data
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/BandModel'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                example1:
+                  value:
+                    error:
+                      code: 2001
+                      userMessage: Operation failed
+    put:
+      summary: Change HBS/HSU band
+      tags:
+        - Common Configuration
+      operationId: changeBand
+      parameters:
+        - $ref: '#/components/parameters/clientIdParam'
+        - $ref: '#/components/parameters/carrierParam'
+      requestBody:
+        description: change band parameters
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ChangeBandModel'
+      responses:
+        '200':
+          description: Change band started
+        '400':
+          description: Bad Request
+          content:
+            'application/json':
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                example1:
+                  value:
+                    error:
+                      code: 1001
+                      userMessage: Wrong operation method
+                example2:
+                  value:
+                    error:
+                      code: 1002
+                      userMessage: Location too long (maximum 30 characters)
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                example1:
+                  value:
+                    error:
+                      code: 2001
+                      userMessage: Operation failed
+  /api/v1/config/system:
+    get:
+      summary: Get system configuration data
+      tags:
+        - Common Configuration
+      operationId: getSystemConfigData
+      parameters:
+        - $ref: '#/components/parameters/clientIdParam'
+        - $ref: '#/components/parameters/macQueryParam'
+        - $ref: '#/components/parameters/serialQueryParam'
+      responses:
+        '200':
+          description: System configuration data
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SystemModel'
+                  - $ref: '#/components/schemas/FieldVerificationModel'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                example1:
+                  value:
+                    error:
+                      code: 2001
+                      userMessage: Operation failed
+    put:
+      summary: Set system configuration data
+      tags:
+        - Common Configuration
+      operationId: setSystemConfigData
+      parameters:
+        - $ref: '#/components/parameters/clientIdParam'
+        - $ref: '#/components/parameters/macQueryParam'
+        - $ref: '#/components/parameters/serialQueryParam'
+      requestBody:
+        description: System configuration data
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SystemModel'
+      responses:
+        '200':
+          description: set done successfully
+        '400':
+          description: Bad Request
+          content:
+            'application/json':
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /api/v1/config/coordinates:
+    get:
+      summary: Get geo coordinates data
+      tags:
+        - Common Configuration
+      operationId: getCoordinatesData
+      parameters:
+        - $ref: '#/components/parameters/clientIdParam'
+        - $ref: '#/components/parameters/macQueryParam'
+        - $ref: '#/components/parameters/serialQueryParam'
+      responses:
+        '200':
+          description: Geo coordinates data
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/GeoDataModel'
+                  - $ref: '#/components/schemas/FieldVerificationModel'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                example1:
+                  value:
+                    error:
+                      code: 2001
+                      userMessage: Operation failed
+    put:
+      summary: Set geo coordinates data
+      tags:
+        - Common Configuration
+      operationId: setCoordinatesData
+      parameters:
+        - $ref: '#/components/parameters/clientIdParam'
+        - $ref: '#/components/parameters/macQueryParam'
+        - $ref: '#/components/parameters/serialQueryParam'
+      requestBody:
+        description: Geo coordinates data
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GeoDataModel'
+      responses:
+        '200':
+          description: set done successfully
+        '400':
+          description: Bad Request
+          content:
+            'application/json':
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /api/v1/config/change-link-password:
+    put:
+      summary: Change link password
+      tags:
+        - Common Configuration
+      operationId: changeLinkPassword
+      parameters:
+        - $ref: '#/components/parameters/clientIdParam'
+      requestBody:
+        description: Link password data
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LinkPasswordModel'
+      responses:
+        '200':
+          description: Done successfully
+        '400':
+          description: Bad Request
+          content:
+            'application/json':
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /api/v1/config/change-communities:
+    put:
+      summary: Change snmp communities
+      tags:
+        - Common Configuration
+      operationId: changeCommunities
+      parameters:
+        - $ref: '#/components/parameters/clientIdParam'
+        - $ref: '#/components/parameters/macQueryParam'
+        - $ref: '#/components/parameters/serialQueryParam'
+      requestBody:
+        description: communities data
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SetCommunitiesModel'
+      responses:
+        '200':
+          description: Done successfully
+        '400':
+          description: Bad Request
+          content:
+            'application/json':
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /api/v1/config/trap-destinations:
+    get:
+      summary: Get trap destinations data
+      tags:
+        - Common Configuration
+      operationId: getTrapDestinationsData
+      parameters:
+        - $ref: '#/components/parameters/clientIdParam'
+        - $ref: '#/components/parameters/macQueryParam'
+        - $ref: '#/components/parameters/serialQueryParam'
+      responses:
+        '200':
+          description: Trap destinations data
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/TrapDestinationDataModel'
+                  - $ref: '#/components/schemas/FieldVerificationModel'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                example1:
+                  value:
+                    error:
+                      code: 2001
+                      userMessage: Operation failed
+    put:
+      summary: Update trap destinations data
+      tags:
+        - Common Configuration
+      operationId: updateTrapDestinationsData to update
+      parameters:
+        - $ref: '#/components/parameters/clientIdParam'
+        - $ref: '#/components/parameters/macQueryParam'
+        - $ref: '#/components/parameters/serialQueryParam'
+      requestBody:
+        description: Trap destinations data
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateTrapDestinationModel'
+      responses:
+        '200':
+          description: set done successfully
+        '400':
+          description: Bad Request
+          content:
+            'application/json':
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    post:
+      summary: Add trap destinations data
+      tags:
+        - Common Configuration
+      operationId: addTrapDestinationsData
+      parameters:
+        - $ref: '#/components/parameters/clientIdParam'
+        - $ref: '#/components/parameters/macQueryParam'
+        - $ref: '#/components/parameters/serialQueryParam'
+      requestBody:
+        description: Trap destinations data to add
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TrapDestinationModel'
+      responses:
+        '200':
+          description: set done successfully
+        '400':
+          description: Bad Request
+          content:
+            'application/json':
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    delete:
+      summary: Delete trap destination
+      tags:
+        - Common Configuration
+      operationId: deleteTrapDestination
+      parameters:
+        - $ref: '#/components/parameters/clientIdParam'
+        - $ref: '#/components/parameters/trapQueryParam'
+        - $ref: '#/components/parameters/macQueryParam'
+        - $ref: '#/components/parameters/serialQueryParam'
+      responses:
+        '200':
+          description: trap destination successfully deleted
+        '400':
+          description: Bad Request
+          content:
+            'application/json':
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /api/v1/config/protocols:
+    get:
+      summary: Get protocols configuration data
+      tags:
+        - Common Configuration
+      operationId: getProtocolsConfigData
+      parameters:
+        - $ref: '#/components/parameters/clientIdParam'
+        - $ref: '#/components/parameters/macQueryParam'
+        - $ref: '#/components/parameters/serialQueryParam'
+      responses:
+        '200':
+          description: Protocols configuration data
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/ProtocolsModel'
+                  - $ref: '#/components/schemas/FieldVerificationModel'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                example1:
+                  value:
+                    error:
+                      code: 2001
+                      userMessage: Operation failed
+    put:
+      summary: Set protocols configuration data
+      tags:
+        - Common Configuration
+      operationId: setProtocolsConfigData
+      parameters:
+        - $ref: '#/components/parameters/clientIdParam'
+        - $ref: '#/components/parameters/macQueryParam'
+        - $ref: '#/components/parameters/serialQueryParam'
+      requestBody:
+        description: Protocols configuration data
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProtocolsModel'
+      responses:
+        '200':
+          description: set done successfully
+        '400':
+          description: Bad Request
+          content:
+            'application/json':
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /api/v1/config/ntp:
+    get:
+      summary: Get date and time configuration data
+      tags:
+        - Common Configuration
+      operationId: getDateTimeConfigData
+      parameters:
+        - $ref: '#/components/parameters/clientIdParam'
+        - $ref: '#/components/parameters/macQueryParam'
+        - $ref: '#/components/parameters/serialQueryParam'
+      responses:
+        '200':
+          description: Date and Time configuration data
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/DateTimeModel'
+                  - $ref: '#/components/schemas/FieldVerificationModel'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                example1:
+                  value:
+                    error:
+                      code: 2001
+                      userMessage: Operation failed
+    put:
+      summary: Set date and time configuration data
+      tags:
+        - Common Configuration
+      operationId: setDateTimeConfigData
+      parameters:
+        - $ref: '#/components/parameters/clientIdParam'
+        - $ref: '#/components/parameters/macQueryParam'
+        - $ref: '#/components/parameters/serialQueryParam'
+      requestBody:
+        description: Date and Time configuration data
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DateTimeModel'
+      responses:
+        '200':
+          description: set done successfully
+        '400':
+          description: Bad Request
+          content:
+            'application/json':
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /api/v1/config/lan-ports:
+    get:
+      summary: Get LAN ports configuration data
+      tags:
+        - Common Configuration
+      operationId: getLanPortsConfigData
+      parameters:
+        - $ref: '#/components/parameters/clientIdParam'
+        - $ref: '#/components/parameters/macQueryParam'
+        - $ref: '#/components/parameters/serialQueryParam'
+      responses:
+        '200':
+          description: LAN ports configuration data
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  allOf:
+                    - $ref: '#/components/schemas/LanConfigModel'
+                    - $ref: '#/components/schemas/FieldVerificationModel'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                example1:
+                  value:
+                    error:
+                      code: 2001
+                      userMessage: Operation failed
+    put:
+      summary: Set LAN ports configuration data
+      tags:
+        - Common Configuration
+      operationId: setLanPortsConfigData
+      parameters:
+        - $ref: '#/components/parameters/clientIdParam'
+        - $ref: '#/components/parameters/macQueryParam'
+        - $ref: '#/components/parameters/serialQueryParam'
+      requestBody:
+        description: LAN ports configuration data
+        required: true
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                $ref: '#/components/schemas/LanConfigModel'
+      responses:
+        '200':
+          description: set done successfully
+        '400':
+          description: Bad Request
+          content:
+            'application/json':
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /api/v1/hbs/config/atpc/{carrierId}:
+    get:
+      summary: Get atpc configuration data
+      tags:
+        - HBS Configuration
+      operationId: getAtpcConfigData
+      parameters:
+        - $ref: '#/components/parameters/clientIdParam'
+        - $ref: '#/components/parameters/carrierParam'
+      responses:
+        '200':
+          description: Atpc configuration data
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AtpcHbsModel'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                example1:
+                  value:
+                    error:
+                      code: 2001
+                      userMessage: Operation failed
+    put:
+      summary: Set atpc configuration data
+      tags:
+        - HBS Configuration
+      operationId: setAtpcConfigData
+      parameters:
+        - $ref: '#/components/parameters/clientIdParam'
+        - $ref: '#/components/parameters/carrierParam'
+      requestBody:
+        description: ATPC configuration data
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AtpcHbsModel'
+      responses:
+        '200':
+          description: set done successfully
+        '400':
+          description: Bad Request
+          content:
+            'application/json':
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /api/v1/hbs/config/be-ratio/{carrierId}:
+    get:
+      summary: Get CIR/BE resources configuration data
+      tags:
+        - HBS Configuration
+      operationId: getBeRatioConfigData
+      parameters:
+        - $ref: '#/components/parameters/clientIdParam'
+        - $ref: '#/components/parameters/carrierParam'
+      responses:
+        '200':
+          description: CIR/BE resource allocation configuration data
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BeRatioModel'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                example1:
+                  value:
+                    error:
+                      code: 2001
+                      userMessage: Operation failed
+    put:
+      summary: Set CIR/BE resources configuration data
+      tags:
+        - HBS Configuration
+      operationId: setBeRatioConfigData
+      parameters:
+        - $ref: '#/components/parameters/clientIdParam'
+        - $ref: '#/components/parameters/carrierParam'
+      requestBody:
+        description: CIR/BE resource allocation configuration data
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BeRatioModel'
+      responses:
+        '200':
+          description: set done successfully
+        '400':
+          description: Bad Request
+          content:
+            'application/json':
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /api/v1/hbs/config/air-advanced/{carrierId}:
+    get:
+      summary: Get Air Interface advanced settings
+      tags:
+        - HBS Configuration
+      operationId: getAirAdvancedData
+      parameters:
+        - $ref: '#/components/parameters/clientIdParam'
+        - $ref: '#/components/parameters/carrierParam'
+      responses:
+        '200':
+          description: Delay vs. Throughput optimization type and UCBP
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/FieldVerificationModel'
+                  - $ref: '#/components/schemas/DelaySensitivityModel'
+                  - type: object
+                    properties:
+                      ucbpData:
+                        $ref: '#/components/schemas/UcbpModel'
+                  
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                example1:
+                  value:
+                    error:
+                      code: 2001
+                      userMessage: Operation failed
+    put:
+      summary: Update Air Interface advanced settings
+      tags:
+        - HBS Configuration
+      operationId: setAirAdvancedData
+      parameters:
+        - $ref: '#/components/parameters/clientIdParam'
+        - $ref: '#/components/parameters/carrierParam'
+      requestBody:
+        description: Delay vs. Throughput optimization type and UCBP
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/DelaySensitivityModel'
+                - type: object
+                  properties:
+                    ucbpData:
+                      $ref: '#/components/schemas/UcbpModel'
+      responses:
+        '200':
+          description: set done successfully
+        '400':
+          description: Bad Request
+          content:
+            'application/json':
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  
+  /api/v1/general/updates:
+    get:
+      summary: Get updates data
+      tags:
+        - General
+      operationId: getUpdatesData
+      parameters:
+        - $ref: '#/components/parameters/clientIdParam'
+      responses:
+        '200':
+          description: Updates data
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UpdatesModel'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                example1:
+                  value:
+                    error:
+                      code: 2001
+                      userMessage: Operation failed
+  /api/v1/config/inventory:
+    get:
+      summary: Get device inventory data
+      tags:
+        - Common Configuration
+      operationId: getInventoryData
+      parameters:
+        - $ref: '#/components/parameters/clientIdParam'
+        - $ref: '#/components/parameters/macQueryParam'
+        - $ref: '#/components/parameters/serialQueryParam'
+      responses:
+        '200':
+          description: Network configuration data
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InventoryModel'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                example1:
+                  value:
+                    error:
+                      code: 2001
+                      userMessage: Operation failed
+  /api/v1/operations/status:
+    get:
+      summary: Get status of current proccess
+      tags:
+        - Operations
+      operationId: getOperationStatus
+      parameters:
+        - $ref: '#/components/parameters/clientIdParam'
+        - $ref: '#/components/parameters/macQueryParam'
+        - $ref: '#/components/parameters/serialQueryParam'
+      responses:
+        '200':
+          description: Operation status hold the last process status that activated by client
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OperationStatusModel'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                example1:
+                  value:
+                    error:
+                      code: 2001
+                      userMessage: Operation failed
+  /api/v1/operations/activate-license:
+    post:
+      summary: Activates license 
+      tags:
+        - Operations
+      operationId: activateLicense
+      parameters:
+        - $ref: '#/components/parameters/clientIdParam'
+        - $ref: '#/components/parameters/macQueryParam'
+        - $ref: '#/components/parameters/serialQueryParam'
+      requestBody:
+        description: license to activate
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LicenseActivationModel'
+      responses:
+        '200':
+          description: License activation status
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LicenseActivationStatusModel'
+        '400':
+          description: Bad Request
+          content:
+            'application/json':
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                example1:
+                  value:
+                    error:
+                      code: 1001
+                      userMessage: Wrong operation method
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                example1:
+                  value:
+                    error:
+                      code: 2001
+                      userMessage: Operation failed
+  /api/v1/operations/upload-license:
+    post:
+      summary: Activates license from file
+      tags:
+        - Operations
+      operationId: activateLicenseFile
+      parameters:
+        - $ref: '#/components/parameters/clientIdParam'
+        - $ref: '#/components/parameters/macQueryParam'
+        - $ref: '#/components/parameters/serialQueryParam'
+      requestBody:
+        content:
+          application/octet-stream:
+            schema:
+              type: string
+              format: binary
+      responses:
+        '200':
+          description: License activation status
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/LicenseActivationStatusModel'
+        '400':
+          description: Bad Request
+          content:
+            'application/json':
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                example1:
+                  value:
+                    error:
+                      code: 1001
+                      userMessage: Wrong operation method
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                example1:
+                  value:
+                    error:
+                      code: 2001
+                      userMessage: Operation failed
+  /api/v1/operations/resynchronize:
+    post:
+      summary: Resynchronize device
+      tags:
+        - Operations
+      operationId: resynchronizeDevice
+      parameters:
+        - $ref: '#/components/parameters/clientIdParam'
+        - $ref: '#/components/parameters/macQueryParam'
+        - $ref: '#/components/parameters/serialQueryParam'
+      responses:
+        '200':
+          description: done successfully
+        '400':
+          description: Bad Request
+          content:
+            'application/json':
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                example1:
+                  value:
+                    error:
+                      code: 1001
+                      userMessage: Wrong operation method
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                example1:
+                  value:
+                    error:
+                      code: 2001
+                      userMessage: Operation failed  
+  /api/v1/operations/resynchronizeAll:
+    post:
+      summary: Resynchronize selected devices
+      tags:
+        - Operations
+      operationId: resynchronizeDevices
+      parameters:
+        - $ref: '#/components/parameters/clientIdParam'
+        - $ref: '#/components/parameters/devicesSerialParam'
+        - $ref: '#/components/parameters/devicesMacParam'
+      responses:
+        '200':
+          description: done successfully
+        '400':
+          description: Bad Request
+          content:
+            'application/json':
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                example1:
+                  value:
+                    error:
+                      code: 1001
+                      userMessage: Wrong operation method
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                example1:
+                  value:
+                    error:
+                      code: 2001
+                      userMessage: Operation failed                      
+  /api/v1/operations/reset:
+    post:
+      summary: Reset device
+      tags:
+        - Operations
+      operationId: resetDevice
+      parameters:
+        - $ref: '#/components/parameters/clientIdParam'
+        - $ref: '#/components/parameters/macQueryParam'
+        - $ref: '#/components/parameters/serialQueryParam'
+      responses:
+        '200':
+          description: done successfully
+        '400':
+          description: Bad Request
+          content:
+            'application/json':
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                example1:
+                  value:
+                    error:
+                      code: 1001
+                      userMessage: Wrong operation method
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                example1:
+                  value:
+                    error:
+                      code: 2001
+                      userMessage: Operation failed  
+  /api/v1/operations/resetAll:
+    post:
+      summary: Reset selected devices
+      tags:
+        - Operations
+      operationId: resetDevices
+      parameters:
+        - $ref: '#/components/parameters/clientIdParam'
+        - $ref: '#/components/parameters/devicesSerialParam'
+        - $ref: '#/components/parameters/devicesMacParam'
+      responses:
+        '200':
+          description: done successfully
+        '400':
+          description: Bad Request
+          content:
+            'application/json':
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                example1:
+                  value:
+                    error:
+                      code: 1001
+                      userMessage: Wrong operation method
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                example1:
+                  value:
+                    error:
+                      code: 2001
+                      userMessage: Operation failed  
+  /api/v1/hbs/config/hss:
+    get:
+      summary: Get Hub Sync Site configuration
+      tags:
+        - HBS Configuration
+      operationId: getHssConfigData
+      parameters:
+        - $ref: '#/components/parameters/clientIdParam'
+      responses:
+        '200':
+          description: Hss configuration
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/HssModel'
+                  - $ref: '#/components/schemas/FieldVerificationModel'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                example1:
+                  value:
+                    error:
+                      code: 2001
+                      userMessage: Operation failed
+    put:
+      summary: Set Hub Sync Site configuration
+      tags:
+        - HBS Configuration
+      operationId: setHssConfigData
+      parameters:
+        - $ref: '#/components/parameters/clientIdParam'
+      requestBody:
+        description: Hss configuration
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/HssModel'
+      responses:
+        '200':
+          description: set done successfully
+        '400':
+          description: Bad Request
+          content:
+            'application/json':
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /api/v1/general/history-events:
+    get:
+      summary: Get history events data of selected devices
+      tags:
+        - General
+      operationId: getDevicesHistoryEventsData
+      parameters:
+        - $ref: '#/components/parameters/clientIdParam'
+        - $ref: '#/components/parameters/devicesSerialParam'
+        - $ref: '#/components/parameters/eventsPageParam'
+        - $ref: '#/components/parameters/eventsCountParam'
+      responses:
+        '200':
+          description: Aggregated history events data of all selected device
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/EventsModel'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                example1:
+                  value:
+                    error:
+                      code: 2001
+                      userMessage: Operation failed
+  /api/v1/general/current-events:
+    get:
+      summary: Get current events data of selected devices
+      tags:
+        - General
+      operationId: getDevicesCurrentEventsData
+      parameters:
+        - $ref: '#/components/parameters/clientIdParam'
+        - $ref: '#/components/parameters/devicesSerialParam'
+      responses:
+        '200':
+          description: Aggregated current events data of all selected device
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/EventsModel'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                example1:
+                  value:
+                    error:
+                      code: 2001
+                      userMessage: Operation failed
+  /api/v1/general/performance-monitor:
+    get:
+      summary: Get perfromance monitor data of selected device
+      tags:
+        - General
+      operationId: getDevicePerformanceData
+      parameters:
+        - $ref: '#/components/parameters/clientIdParam'
+        - $ref: '#/components/parameters/macQueryParam'
+        - $ref: '#/components/parameters/serialQueryParam'
+        - $ref: '#/components/parameters/intervalPmParam'
+        - $ref: '#/components/parameters/directionPmParam'
+        - $ref: '#/components/parameters/lanQueryParam'
+        - $ref: '#/components/parameters/dateTimeQueryParam'
+      responses:
+        '200':
+          description: Perfromance monitor data
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  oneOf:
+                    - $ref: '#/components/schemas/PmEthernetModel'
+                    - $ref: '#/components/schemas/PmCommonModel'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                example1:
+                  value:
+                    error:
+                      code: 2001
+                      userMessage: Operation failed
+  /api/v1/general/feature-init:
+    get:
+      summary: Get generic feature init data
+      tags:
+        - General
+      operationId: getDevicesInitData
+      parameters:
+        - $ref: '#/components/parameters/clientIdParam'
+        - $ref: '#/components/parameters/featureParam'
+        - $ref: '#/components/parameters/devicesSerialParam'
+        - $ref: '#/components/parameters/devicesMacParam'
+        - $ref: '#/components/parameters/carrierQueryParam'
+      responses:
+        '200':
+          description: Get generic feature init data
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  oneOf:
+                    - $ref: '#/components/schemas/PmInitModel'
+                    - $ref: '#/components/schemas/SpectrumInitModel'
+                    - $ref: '#/components/schemas/LinkActionsInitModel'
+                    - $ref: '#/components/schemas/SpeedTestInitModel'
+                    - $ref: '#/components/schemas/DeviceInitModel'
+                    - $ref: '#/components/schemas/VlanInitModel'
+                    - $ref: '#/components/schemas/UrlsInitModel'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                example1:
+                  value:
+                    error:
+                      code: 2001
+                      userMessage: Operation failed
+  /api/v1/general/performance-thresholds:
+    get:
+      summary: Get thresholds configuration
+      tags:
+        - General
+      operationId: getDeviceThresoldsConfig
+      parameters:
+        - $ref: '#/components/parameters/clientIdParam'
+        - $ref: '#/components/parameters/macQueryParam'
+        - $ref: '#/components/parameters/serialQueryParam'
+        - $ref: '#/components/parameters/directionPmParam'
+      responses:
+        '200':
+          description: Current thresholds configuration
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PmThresholdModel'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                example1:
+                  value:
+                    error:
+                      code: 2001
+                      userMessage: Operation failed
+    post:
+      summary: Set thresholds configuration
+      tags:
+        - General
+      operationId: setDeviceThresholdsConfig
+      parameters:
+        - $ref: '#/components/parameters/clientIdParam'
+        - $ref: '#/components/parameters/macQueryParam'
+        - $ref: '#/components/parameters/serialQueryParam'
+      requestBody:
+        description: Thresholds configuration
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PmThresholdModel'
+      responses:
+        '200':
+          description: set done successfully
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                example1:
+                  value:
+                    error:
+                      code: 1001
+                      userMessage: Wrong operation method
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                example1:
+                  value:
+                    error:
+                      code: 2001
+                      userMessage: Operation failed
+  /api/v1/general/spectrum/{carrierId}:
+    get:
+      summary: Get spectrum data of selected device
+      tags:
+        - General
+      operationId: getDeviceSpectrumData
+      parameters:
+        - $ref: '#/components/parameters/clientIdParam'
+        - $ref: '#/components/parameters/carrierParam'
+        - $ref: '#/components/parameters/macQueryParam'
+        - $ref: '#/components/parameters/serialQueryParam'
+      responses:
+        '200':
+          description: Spectrum monitor data
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SpectrumModel'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                example1:
+                  value:
+                    error:
+                      code: 2001
+                      userMessage: Operation failed
+  /api/v1/operations/start-spectrum/{carrierId}:
+    post:
+      summary: Start spectrum analyses on selected devices
+      tags:
+        - Operations
+      operationId: startSpectrum
+      parameters:
+        - $ref: '#/components/parameters/clientIdParam'
+        - $ref: '#/components/parameters/carrierParam'
+        - $ref: '#/components/parameters/devicesSerialParam'
+      requestBody:
+        description: devices to reset
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SpectrumStartModel'
+      responses:
+        '200':
+          description: started successfully
+        '400':
+          description: Bad Request
+          content:
+            'application/json':
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                example1:
+                  value:
+                    error:
+                      code: 1001
+                      userMessage: Wrong operation method
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                example1:
+                  value:
+                    error:
+                      code: 2001
+                      userMessage: Operation failed 
+  /api/v1/operations/stop-spectrum/{carrierId}:
+    post:
+      summary: Stop spectrum analyses on selected devices
+      tags:
+        - Operations
+      operationId: stopSpectrum
+      parameters:
+        - $ref: '#/components/parameters/clientIdParam'
+        - $ref: '#/components/parameters/carrierParam'
+        - $ref: '#/components/parameters/devicesSerialParam'
+      responses:
+        '200':
+          description: stoped successfully
+        '400':
+          description: Bad Request
+          content:
+            'application/json':
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                example1:
+                  value:
+                    error:
+                      code: 1001
+                      userMessage: Wrong operation method
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                example1:
+                  value:
+                    error:
+                      code: 2001
+                      userMessage: Operation failed 
+  /api/v1/config/users:
+    get:
+      summary: Get users
+      tags:
+        - Common Configuration
+      operationId: getUsersData
+      parameters:
+        - $ref: '#/components/parameters/clientIdParam'
+        - $ref: '#/components/parameters/macQueryParam'
+        - $ref: '#/components/parameters/serialQueryParam'
+      responses:
+        '200':
+          description: Users data
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/UsersModel'
+                  - $ref: '#/components/schemas/FieldVerificationModel'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                example1:
+                  value:
+                    error:
+                      code: 2001
+                      userMessage: Operation failed
+    put:
+      summary: Update user data
+      tags:
+        - Common Configuration
+      operationId: updateUserData
+      parameters:
+        - $ref: '#/components/parameters/clientIdParam'
+        - $ref: '#/components/parameters/macQueryParam'
+        - $ref: '#/components/parameters/serialQueryParam'
+      requestBody:
+        description: User update
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateUserModel'
+      responses:
+        '200':
+          description: update done successfully
+        '400':
+          description: Bad Request
+          content:
+            'application/json':
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    post:
+      summary: Update user data
+      tags:
+        - Common Configuration
+      operationId: createUser
+      parameters:
+        - $ref: '#/components/parameters/clientIdParam'
+        - $ref: '#/components/parameters/macQueryParam'
+        - $ref: '#/components/parameters/serialQueryParam'
+      requestBody:
+        description: User update
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AddUserModel'
+      responses:
+        '200':
+          description: create done successfully
+        '400':
+          description: Bad Request
+          content:
+            'application/json':
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    delete:
+      summary: Delete user
+      tags:
+        - Common Configuration
+      operationId: deleteUser
+      parameters:
+        - $ref: '#/components/parameters/clientIdParam'
+        - $ref: '#/components/parameters/userQueryParam'
+        - $ref: '#/components/parameters/macQueryParam'
+        - $ref: '#/components/parameters/serialQueryParam'
+      responses:
+        '200':
+          description: user successfully deleted
+        '400':
+          description: Bad Request
+          content:
+            'application/json':
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /api/v1/config/change-user-password:
+    put:
+      summary: Change user password
+      tags:
+        - Common Configuration
+      operationId: changeUserPassword
+      parameters:
+        - $ref: '#/components/parameters/clientIdParam'
+        - $ref: '#/components/parameters/macQueryParam'
+        - $ref: '#/components/parameters/serialQueryParam'
+      requestBody:
+        description: User password data
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserPasswordModel'
+      responses:
+        '200':
+          description: Done successfully
+        '400':
+          description: Bad Request
+          content:
+            'application/json':
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /api/v1/config/mng-vlan:
+    get:
+      summary: Get management VLAN configuration data
+      tags:
+        - Common Configuration
+      operationId: getMngVlanData
+      parameters:
+        - $ref: '#/components/parameters/clientIdParam'
+        - $ref: '#/components/parameters/macQueryParam'
+        - $ref: '#/components/parameters/serialQueryParam'
+      responses:
+        '200':
+          description: VLAN management configuration data
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/VlanManagementModel'
+                  - $ref: '#/components/schemas/FieldVerificationModel'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                example1:
+                  value:
+                    error:
+                      code: 2001
+                      userMessage: Operation failed
+    put:
+      summary: Set VLAN management configuration data
+      tags:
+        - Common Configuration
+      operationId: setMngVlanData
+      parameters:
+        - $ref: '#/components/parameters/clientIdParam'
+        - $ref: '#/components/parameters/macQueryParam'
+        - $ref: '#/components/parameters/serialQueryParam'
+      requestBody:
+        description: VLAN management configuration data
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/VlanManagementModel'
+      responses:
+        '200':
+          description: set done successfully
+        '400':
+          description: Bad Request
+          content:
+            'application/json':
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /api/v1/config/buzzer:
+    get:
+      summary: Get buzzer configuration
+      tags:
+        - Common Configuration
+      operationId: getBuzzer
+      parameters:
+        - $ref: '#/components/parameters/clientIdParam'
+        - $ref: '#/components/parameters/macQueryParam'
+        - $ref: '#/components/parameters/serialQueryParam'
+      responses:
+        '200':
+          description: Buzzer configuration
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/BuzzerModel'
+                  - $ref: '#/components/schemas/FieldVerificationModel'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                example1:
+                  value:
+                    error:
+                      code: 2001
+                      userMessage: Operation failed
+    put:
+      summary: Set buzzer configuration
+      tags:
+        - Common Configuration
+      operationId: setBuzzer
+      parameters:
+        - $ref: '#/components/parameters/clientIdParam'
+        - $ref: '#/components/parameters/macQueryParam'
+        - $ref: '#/components/parameters/serialQueryParam'
+      requestBody:
+        description: Buzzer configuration
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BuzzerModel'
+      responses:
+        '200':
+          description: set done successfully
+        '400':
+          description: Bad Request
+          content:
+            'application/json':
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /api/v1/config/security:
+    get:
+      summary: Get security configuration
+      tags:
+        - Common Configuration
+      operationId: getSecurity
+      parameters:
+        - $ref: '#/components/parameters/clientIdParam'
+        - $ref: '#/components/parameters/macQueryParam'
+        - $ref: '#/components/parameters/serialQueryParam'
+      responses:
+        '200':
+          description: Security configuration
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SecurityModel'
+                  - $ref: '#/components/schemas/FieldVerificationModel'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                example1:
+                  value:
+                    error:
+                      code: 2001
+                      userMessage: Operation failed
+    put:
+      summary: Set security configuration
+      tags:
+        - Common Configuration
+      operationId: setSecurity
+      parameters:
+        - $ref: '#/components/parameters/clientIdParam'
+        - $ref: '#/components/parameters/macQueryParam'
+        - $ref: '#/components/parameters/serialQueryParam'
+      requestBody:
+        description: security configuration
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SecurityModel'
+      responses:
+        '200':
+          description: set done successfully
+        '400':
+          description: Bad Request
+          content:
+            'application/json':
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /api/v1/hbs/general:
+    get:
+      summary: Get HBS general configurations
+      tags:
+        - HBS General
+      operationId: getHbsConfig
+      parameters:
+        - $ref: '#/components/parameters/clientIdParam'
+      responses:
+        '200':
+          description: HBS general configuration
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/HbsGeneralModel'
+                  - $ref: '#/components/schemas/FieldVerificationModel'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                example1:
+                  value:
+                    error:
+                      code: 2001
+                      userMessage: Operation failed
+    put:
+      summary: Set HBS general configurations
+      tags:
+        - HBS General
+      operationId: setBuzzer
+      parameters:
+        - $ref: '#/components/parameters/clientIdParam'
+      requestBody:
+        description: HBS general configuration
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/HbsGeneralModel'
+      responses:
+        '200':
+          description: set done successfully
+        '400':
+          description: Bad Request
+          content:
+            'application/json':
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /api/v1/config/wifi:
+    get:
+      summary: Get WIFI configuration
+      tags:
+        - Common Configuration
+      operationId: getWifi
+      parameters:
+        - $ref: '#/components/parameters/clientIdParam'
+        - $ref: '#/components/parameters/macQueryParam'
+        - $ref: '#/components/parameters/serialQueryParam'
+      responses:
+        '200':
+          description: Wifi configuration
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/WifiModel'
+                  - $ref: '#/components/schemas/FieldVerificationModel'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                example1:
+                  value:
+                    error:
+                      code: 2001
+                      userMessage: Operation failed
+    put:
+      summary: Set WIFI configuration
+      tags:
+        - Common Configuration
+      operationId: setWifi
+      parameters:
+        - $ref: '#/components/parameters/clientIdParam'
+        - $ref: '#/components/parameters/macQueryParam'
+        - $ref: '#/components/parameters/serialQueryParam'
+      requestBody:
+        description: wifi configuration
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/WifiModel'
+      responses:
+        '200':
+          description: set done successfully
+        '400':
+          description: Bad Request
+          content:
+            'application/json':
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /api/v1/general/version:
+    get:
+      summary: Get version
+      tags:
+        - General
+      operationId: getVersion
+      parameters:
+        - $ref: '#/components/parameters/clientIdParam'
+        - $ref: '#/components/parameters/macQueryParam'
+        - $ref: '#/components/parameters/serialQueryParam'
+      responses:
+        '200':
+          description: Get device version
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/VersionModel'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                example1:
+                  value:
+                    error:
+                      code: 2001
+                      userMessage: Operation failed
+  /api/v1/hsu/config/radio:
+    get:
+      summary: Get air interface configuration data of HSU
+      tags:
+        - HSU Configuration
+      operationId: getHsuRadioConfigData
+      parameters:
+        - $ref: '#/components/parameters/clientIdParam'
+      responses:
+        '200':
+          description: Air interface configuration data
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/HsuRadioModel'
+                  - $ref: '#/components/schemas/FieldVerificationModel'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                example1:
+                  value:
+                    error:
+                      code: 2001
+                      userMessage: Operation failed
+    put:
+      summary: Set air interface configuration data of HSU
+      tags:
+        - HSU Configuration
+      operationId: setHsuRadioConfigData
+      parameters:
+        - $ref: '#/components/parameters/clientIdParam'
+      requestBody:
+        description: Data air interface configuration data of HSU
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/HsuRadioModel'
+      responses:
+        '200':
+          description: set done successfully
+        '400':
+          description: Bad Request
+          content:
+            'application/json':
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /api/v1/hsu/monitor:
+    get:
+      summary: Get monitor data for main screen
+      tags:
+        - Monitor
+      operationId: getHsuMonitorData
+      parameters:
+        - $ref: '#/components/parameters/clientIdParam'
+        - $ref: '#/components/parameters/configMonitorQueryParam'
+      responses:
+        '200':
+          description: The HSU monitor data
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  oneOf:
+                    - $ref: '#/components/schemas/HsuMonitorModel'
+                    - $ref: '#/components/schemas/HsuBitFailedMonitorModel'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                example1:
+                  value:
+                    error:
+                      code: 2001
+                      userMessage: Operation failed  
+components:
+  schemas:
+  #models
+    VersionModel:
+      type: object
+      properties:
+        swVersion:
+          type: string
+    UcbpModel:
+      type: object
+      properties:
+        sharingPercentage:
+          type: integer
+          minimum: 15
+          maximum: 75
+        minCSLength:
+          type: integer
+          minimum: 5
+          maximum: 20
+    UrlsInitModel:
+      type: object
+      properties:
+        helpUrl:
+          type: string
+        updatesUrl:
+          type: string
+        licenseUrl:
+          type: string
+    VlanInitModel:
+      type: object
+      properties:
+        lanPortOptions:
+          readOnly: true
+          type: array
+          items:
+            $ref: '#/components/schemas/LanPortNames'
+    DeviceInitModel:
+      type: object
+      properties:
+        bitFailed:
+          type: boolean
+        serialNumber:
+          type: string
+    WifiModel:
+      type: object
+      properties:
+        mode:
+          $ref: '#/components/schemas/WifiModes'
+        modeOptions:
+          readOnly: true
+          type: array
+          items:
+            $ref: '#/components/schemas/WifiModes'
+        securityType:
+          readOnly: true
+          type: string
+        ssid:
+          readOnly: true
+          type: string
+        password:
+          type: string
+          writeOnly: true
+          minLength: 8
+          maxLength: 63
+        ipAddress:
+          type: string
+          format: ipv4
+        channel:
+          type: integer
+          format: int32
+          minimum: 1
+          maximum: 11
+        txPower:
+          type: integer
+          format: int32  
+          minimum: 1
+        txPowerOptions:
+          readOnly: true
+          type: array
+          items:
+            type: integer
+        status:
+          readOnly: true
+          allOf:
+            - $ref: '#/components/schemas/WifiStatus'
+        rssiTable:
+          readOnly: true
+          type: array
+          items:
+            $ref: '#/components/schemas/WifiRssiModel'
+    WifiRssiModel:
+      type: object
+      properties:
+        mac:
+          type: string
+        rssi:
+          type: string
+    HbsGeneralModel:
+      type: object
+      properties:
+        gen3Backwards:
+          description: Backward support indication.
+          allOf:
+            - $ref: '#/components/schemas/EnabledModes'
+        floodingBroadcast:
+          description: Flood overload protection
+          allOf:
+            - $ref: '#/components/schemas/EnabledModes'
+        agingTime:
+          type: integer
+          format: int32 
+          minimum: 1
+          maximum: 1048575
+          description: Timeout in seconds for aging
+    SecurityModel:
+      type: object
+      properties:
+        mode:
+          $ref: '#/components/schemas/SecurityMode'
+        modeOptions:
+          readOnly: true
+          type: array
+          items:
+            $ref: '#/components/schemas/SecurityMode'
+    BuzzerModel:
+      type: object
+      properties:
+        mode:
+          $ref: '#/components/schemas/BuzzerMode'
+        modeOptions:
+          readOnly: true
+          type: array
+          items:
+            $ref: '#/components/schemas/BuzzerMode'
+    SpeedTestModel:
+      type: object
+      required:
+        - operation
+        - macAddress
+      properties:
+        operation:
+          $ref: '#/components/schemas/HsuServiceOperation'
+        macAddress:
+          type: string
+    SpeedTestInitModel:
+      type: object
+      properties:
+        capacityLimit:
+          type: integer
+          format: int32 
+          description: Capacity Limit in Kbps
+    ReplaceModel:
+      type: object
+      required:
+        - operation
+        - macAddress
+        - newMacAdderss
+      properties:
+        operation:
+          $ref: '#/components/schemas/HsuServiceOperation'
+        macAddress:
+          type: string
+        newMacAdderss:
+          type: string
+    LinkActionsInitModel:
+      type: object
+      properties:
+        isSuspendAvailable:
+          type: boolean
+        isBuzzerAvailable:
+          type: boolean
+        isReplaceAvailable:
+          type: boolean
+        isSpeedTestAvailable:
+          type: boolean
+        isSecurityModeAvailable:
+          type: string
+          enum:
+            - supported
+            - notSupported
+            - notAllowed
+    SuspendModel:
+      type: object
+      required:
+        - operation
+        - macAddress
+        - time
+      properties:
+        operation:
+          $ref: '#/components/schemas/HsuServiceOperation'
+        macAddress:
+          type: string
+        time:
+          type: integer
+          format: int32
+          minimum: 10
+          maximum: 2500
+          description: time to suspend HSU in seconds
+    VlanManagementModel:
+      type: object
+      properties:
+        vlanMode:
+          $ref: '#/components/schemas/EnabledModes'
+        vlanId:
+          description: Management Vlan ID
+          type: integer
+          format: int32
+          minimum: 2
+          maximum: 4094
+        vlanPriority:
+          description: Management Vlan priority
+          type: integer
+          format: int32
+          minimum: 0
+          maximum: 7
+    UserPasswordModel:
+      type: object
+      required:
+        - currentPassword
+        - newPassword
+      properties:
+        currentPassword:
+          type: string
+          minLength: 8
+          maxLength: 16
+        newPassword:
+          type: string
+          minLength: 8
+          maxLength: 16
+    UsersModel:
+      type: object
+      properties:
+        users:
+          type: array
+          items:
+            $ref: '#/components/schemas/AddUserModel'
+    AddUserModel:
+      type: object
+      required:
+        - username
+        - password
+        - profile
+        - lastAccessTime
+      properties:
+        username:
+          type: string
+          minLength: 1
+          maxLength: 32
+        password:
+          type: string
+          minLength: 8
+          maxLength: 16
+          writeOnly: true
+        profile:
+          $ref: '#/components/schemas/UserProfile'
+        lastAccessTime:
+          type: string
+          readOnly: true
+    UpdateUserModel:
+      type: object
+      required:
+        - username
+      properties:
+        username:
+          type: string
+          minLength: 1
+          maxLength: 32
+        newusername:
+          type: string
+          minLength: 1
+          maxLength: 32
+        password:
+          type: string
+          minLength: 8
+          maxLength: 16
+        profile:
+          $ref: '#/components/schemas/UserProfile'
+    SpectrumStartModel:
+      type: object
+      required:
+        - minFrequency
+        - maxFrequency
+        - timeout
+      properties:
+        minFrequency:
+          type: integer
+          format: int32
+        maxFrequency:
+          type: integer
+          format: int32
+        timeout:
+          description: specrtum analyses timeout in seconds
+          type: integer
+          format: int32
+          minimum: 60
+          maximum: 86400
+    SpectrumInitModel:
+      type: object
+      properties:
+        chipMinFrequency:
+          description: The minimum frequency in MHz which the chip supports
+          type: integer
+          format: int32
+          readOnly: true
+        chipMaxFrequency:
+          description: The maximum frequency in MHz which the chip supports
+          type: integer
+          format: int32
+          readOnly: true
+        minFrequency:
+          description: The minimum frequency in MHz of current band
+          type: integer
+          format: int32
+          readOnly: true
+        maxFrequency:
+          description: The maximum frequency in MHz of current band
+          type: integer
+          format: int32
+          readOnly: true  
+        resolution:
+          description: when large than 100, the product is High Resolution
+          type: integer
+          format: int32
+          readOnly: true
+    SpectrumChannel:
+      type: object
+      properties:
+        frequency:
+          type: integer
+          format: int32
+          readOnly: true
+        currentValue:
+          type: integer
+          format: int32
+          readOnly: true
+        averageValue:
+          type: integer
+          format: int32
+          readOnly: true
+        maxValue:
+          type: integer
+          format: int32
+          readOnly: true
+        isAcs:
+          type: boolean
+        isScanned:
+          type: boolean
+        isCacPerformed:
+          type: boolean
+        lastCacTimeStamp:
+          type: string
+        isRadarDetected:
+          type: boolean
+        radarDetectedTimeStamp:
+          type: string
+    SpectrumModel:
+      type: object
+      properties:
+        channelsA:
+          type: array
+          items:  
+            $ref: '#/components/schemas/SpectrumChannel'
+        channelsB:
+          type: array
+          items:  
+            $ref: '#/components/schemas/SpectrumChannel'
+        channelBw:
+          type: integer
+          format: int32
+        currentFrequency:
+          type: integer
+          format: int32
+        timeStamp:
+          type: string
+    ResolutionModel:
+      type: object
+      properties:
+        minFrequency:
+          type: integer
+          format: int32
+          readOnly: true
+        maxFrequency:
+          type: integer
+          format: int32
+          readOnly: true
+        resolution:
+          description: when large than 100, the product is High Resolution
+          type: integer
+          format: int32
+          readOnly: true
+    PmThresholdModel:
+      type: object
+      properties:
+        rslThresh1:
+          type: integer
+          format: int32
+        rslThresh2:
+          type: integer
+          format: int32
+        tslThresh:
+          type: integer
+          format: int32
+        bberThresh:
+          type: integer
+          format: int32
+        capacityThres:
+          type: integer
+          format: int32
+        trafficThresh:
+          type: integer
+          format: int32
+    PmInitModel:
+      type: object
+      properties:
+        serialNumber:
+          type: string
+        lanPortOptions:
+          readOnly: true
+          type: array
+          items:
+            $ref: '#/components/schemas/LanPortNames'
+    PmCommonModel:
+      type: object
+      properties:
+        integrity:  
+          type: boolean 
+        dateTime:
+          type: string
+        uas:      
+          type: string                
+        es:        
+          type: string               
+        ses:   
+          type: string                   
+        bbe:        
+          type: string              
+        minRSL:     
+          type: string              
+        maxRSL:   
+          type: string                 
+        rslThresh1Exceeded:  
+          type: string      
+        rslThresh2Exceeded:
+          type: string        
+        minTSL:      
+          type: string              
+        maxTSL:      
+          type: string              
+        tslThresh1Exceeded: 
+          type: string      
+        bberThresh1Exceeded:   
+          type: string   
+        rxMBytes:    
+          type: integer              
+        txMBytes:    
+          type: integer              
+        ethCapacityThreshUnder:  
+          type: integer  
+        highTrafficThreshExceeded:
+          type: integer
+    PmEthernetModel:
+      type: object
+      properties:
+        integrity:  
+          type: boolean
+        dateTime:
+          type: string
+        uas:      
+          type: string                
+        es:        
+          type: string               
+        ses:   
+          type: string                   
+        bbe:        
+          type: string              
+        rxMBytes:    
+          type: integer              
+        txMBytes:    
+          type: integer              
+        ethCapacityThreshUnder:  
+          type: integer  
+        highTrafficThreshExceeded:
+          type: integer
+        activeSecconds:
+          type: integer
+    EventsModel:
+      type: object
+      properties:
+        hashId:
+          type: string
+        dateTime:
+          type: string
+        message:
+          type: string
+        source:
+          type: string
+          description: sender name
+        ipAddress:
+          type: string
+          format: ipv4
+        ipV6Address:
+          type: string
+          format: ipv6
+        severity:
+          $ref: '#/components/schemas/EventSeverity'
+        carrierId:
+          type: integer
+          format: int32  
+        interface:
+          type: string
+    LanConfigModel:
+      type: object
+      properties:
+        portIndex:
+          type: integer
+          format: int32
+        portName:
+          readOnly: true
+          allOf:
+            - $ref: '#/components/schemas/LanPortNames'
+        currentPortState:
+          readOnly: true
+          allOf:
+            - $ref: '#/components/schemas/LanPortState'
+        desiredPortState:
+          $ref: '#/components/schemas/LanPortState'
+        availablePortStates:
+          readOnly: true
+          type: array
+          items:  
+            $ref: '#/components/schemas/LanPortState'
+        crcErrors:
+          type: integer
+          format: int32
+          readOnly: true
+        isMainTrafficPort:
+          type: boolean
+        sfpProperties:
+          readOnly: true
+          allOf:
+            - $ref: '#/components/schemas/SfpModel'
+    SfpModel:
+      type: object
+      properties:
+        version:
+          type: string
+        vendorName:
+          type: string
+        vendorPartNumber:
+          type: string
+    DateTimeModel:
+      type: object
+      properties:
+        ntpIpAddress:
+          type: string
+          format: ipv4
+        ntpIpV6Address:
+          type: string
+          format: ipv6
+        ntpOffset:
+          description:  Offset from Coordinated Universal Time (minutes).
+          type: integer
+          format: int32
+          minimum: -1439
+          maximum: 1439
+        realDateTime:
+          type: string
+    HssMonitorModel:
+      type: object
+      properties:
+        currentState:
+          $ref: '#/components/schemas/HssStates'
+        syncStatus:
+          $ref: '#/components/schemas/HssSyncStatus'
+        externalPulsesStatus:
+          $ref: '#/components/schemas/ExternalPulsesStatus'
+        ethernetSyncStatus:
+          $ref: '#/components/schemas/EthernetSyncStatus'
+        hsmIpAddress:
+          type: string
+          format: ipv4
+        hsmIpV6Address:
+          type: string 
+          format: ipv6 
+        delayToHsm:
+          type: integer
+          format: int32
+        syncSeconds:
+          type: integer
+          format: int32
+    HssModel:
+      type: object
+      properties:
+        currentState:
+          description: Current Hub Site Synchronization operating state.
+          readOnly: true
+          allOf:
+            - $ref: '#/components/schemas/HssStates'
+        operationState:
+          description: Required Hub Site Synchronization operating state.
+                        For HssSyncUnits :For hssISU :[inu,isu] ,For hssGSU :[inu,gps]
+                        For HBS:[inu,hsm,hsc-ct,hsc-dt,gps]
+          allOf:
+            - $ref: '#/components/schemas/HssStates'
+        operationStatesList:
+          type: array
+          items:
+            $ref: '#/components/schemas/HssStates'
+          readOnly: true
+        externalPulseType:
+          allOf:
+            - $ref: '#/components/schemas/ExtarnalPulseTypes'
+          readOnly: true
+        transmissionPhase:
+          $ref: '#/components/schemas/TxPhases'
+        tcModeEnabled:
+          type: boolean
+        syncProtocol:
+          $ref: '#/components/schemas/SyncProtocols'
+        syncProtocolsList:
+          type: array
+          items:
+            $ref: '#/components/schemas/SyncProtocols'
+          readOnly: true
+        domainId:
+          description:  EHSS domain. Indentify set of CUs with same HSS synchronization
+          type: string
+          minLength: 0
+          maxLength: 8
+        vlanId: 
+          description: EHSS Vlan ID
+          type: integer
+          format: int32
+          minimum: 2
+          maximum: 4094
+        priority: 
+          description:  EHSS Vlan priority
+          type: integer
+          format: int32
+          minimum: 0
+          maximum: 7  
+    LicenseActivationModel:
+      type: object
+      properties:
+        license:
+          type: string
+    LicenseActivationStatusModel:
+      type: object
+      properties:
+        deviceName:
+          type: string
+        serialNumber:
+          type: string
+        status:
+          type: array
+          items:
+            $ref: '#/components/schemas/LicenseKeyStatus'
+    LicenseKeyStatus:
+      type: object
+      properties:
+        licenseKey: 
+          type: string
+        isActivated:
+          type: boolean
+        message:
+          type: string  
+        resynRequired:
+          type: boolean
+    ProtocolsModel:
+      type: object
+      properties:
+        snmpMode:
+          $ref: '#/components/schemas/SnmpModes'
+        authSnmpMode:
+          $ref: '#/components/schemas/AuthSnmpModes'
+        webMode:
+          $ref: '#/components/schemas/WebModes'
+        httpState:
+          $ref: '#/components/schemas/HttpStates'
+        telnet:
+          $ref: '#/components/schemas/TelnetModes'
+        ssh:
+          $ref: '#/components/schemas/EnabledModes'
+    OperationStatusModel:
+      type: object
+      properties:
+        status:
+          $ref: '#/components/schemas/OperationStatuses'
+        error:
+          $ref: '#/components/schemas/Error'
+    BandModel:
+      type: object
+      properties:
+        bandId:
+          type: string
+        bandName:
+          type: string
+        frequencyBandId:
+          type: string
+        isHighResolution:
+          type: boolean
+        isCurrent:
+          type: boolean
+        radioConfiguration:
+          $ref: '#/components/schemas/BandRadioModel'
+    ChangeBandModel:
+      type: object
+      required:
+        - frequencyBandId
+        - isHighResolution
+      properties:
+        frequencyBandId:
+          type: string
+        channelBw:
+          type: integer
+          format: int32
+        frequency:
+          type: integer
+          format: int32
+        allowableChannels:
+          type: array
+          items:
+            type: string
+        isHighResolution:
+          type: boolean
+        frequencyResolution:
+          $ref: '#/components/schemas/ResolutionModel'
+        ignoreNotSync:
+          type: boolean
+    InventoryModel:
+      type: object
+      properties:
+        productName:
+          type: string
+        swVersion:
+          type: string
+        hwVersion:
+          type: string
+        macAddress:
+          type: string
+        serial:
+          type: string  
+        aggregateCapacity:
+          type: string
+          description: Aggregate capacity in Mbps
+        temperature:
+          type: string
+        carrierId:
+          type: integer
+          format: int32
+        coordinates:
+          $ref: '#/components/schemas/GeoDataModel'
+        upTime:
+          type: string
+        powerConsumption:
+          type: integer
+          format: int32
+    TxRatioModel:
+      type: object
+      properties:
+        currentRatio:
+          type: integer
+          format: int32
+          description: actual Tx ratio (winlink1000OduAirCurrentNetMasterTxRatio)
+          readOnly: true
+        desiredRatio:
+          type: integer
+          format: int32
+          description: desired Tx ratio (winlink1000OduAirDesiredNetMasterTxRatio)  
+        minRatio:
+          type: integer
+          format: int32
+          description:  minimal value the user can configure for Desired Tx Ratio (winlink1000OduAirMinUsableMasterTxRatio)
+          readOnly: true
+        maxRatio:
+          type: integer
+          format: int32
+          description:  minimal value the user can configure for Desired Tx Ratio (winlink1000OduAirMaxUsableMasterTxRatio)
+          readOnly: true
+        minRatioForAllCbw:
+          type: integer
+          format: int32
+          description: Minimal TX ratio that may be used by the HSM and still enable proper operation of all CBW's (winlink1000OduAirChannelBWMinRatioForSupporting)
+          readOnly: true
+        maxRatioForAllCbw:
+          type: integer
+          format: int32
+          description: Maximal TX ratio that may be used by the HSM and still enable proper operation of all CBW's (winlink1000OduAirChannelBWMaxRatioForSupporting)
+          readOnly: true
+        minMaxRatioPerCbw:
+          type: array
+          items:
+            $ref: '#/components/schemas/TxRatioPerCbwModel'
+          readOnly: true
+        hssState:
+          allOf:
+            - $ref: '#/components/schemas/HssStates'
+          readOnly: true
+    TxRatioPerCbwModel:
+      type: object
+      properties:
+        cbw:
+          $ref: '#/components/schemas/Cbw'
+        min:
+          type: integer
+        max:
+          type: integer
+    MirModel:
+      type: object
+      properties:
+        mirUl:
+          type: integer
+          description: Uplink MIR towards specific HSU in units of kbps (winlink1000HbsAirConfUpMir)
+          format: int32
+          minimum: 0
+          maximum: 250000
+        mirDl:
+          type: integer
+          description: Downlonk MIR towards specific HSU in units of kbps (winlink1000HbsAirConfDownMir)
+          format: int32
+          minimum: 0
+          maximum: 250000
+        capacityLimit:
+          readOnly: true
+          type: integer
+          format: int32 
+          description: Capacity Limit in Kbps
+    TableColumnsModel:
+      type: object
+      properties:
+        columnId:
+          type: integer
+        columnName:
+          type: string
+        apiName:
+          type: string
+        required:
+          type: boolean
+        orderIndex:
+          type: integer
+        sortable:
+          type: boolean
+        sortType:
+          type: string
+          description: types of sort can be text, number, IPAddress, currency, url, date
+        isLarge:
+          type: boolean
+          description: the large text fields shall receive true to get large min widht on init
+    UpdatesModel:
+      type: object
+      properties:
+        name:
+          type: string
+    DelaySensitivityModel:
+      type: object
+      properties:
+        tputMode:
+          $ref: '#/components/schemas/TputModes'
+    BeRatioModel:
+      type: object
+      properties:
+        uplinkPercentage:
+          type: integer
+          format: int32
+          minimum: 0
+          maximum: 100
+        downlinkPercentage:
+          type: integer
+          format: int32  
+          minimum: 0
+          maximum: 100
+    FieldVerificationModel:
+      type: object
+      properties:
+        fieldsVerification:
+          type: array
+          items:
+            $ref: '#/components/schemas/FieldModel'
+    FieldModel:
+      type: object
+      properties:
+        name:
+          type: string
+        state:
+          $ref: '#/components/schemas/FieldsStates'
+        userMessage:
+          type: string
+        internalMessage:
+          type: string
+        info:
+          type: array
+          items:
+            type: string
+    AtpcHbsModel:
+      type: object
+      properties:
+        mode:
+          $ref: '#/components/schemas/AtpcModes'
+        rateIndex:
+          type: integer
+          format: int32
+        rssPerRateList:
+          type: array
+          items: 
+            $ref: '#/components/schemas/RssPerRateModel'
+          readOnly: true
+    RssPerRateModel:
+      type: object
+      properties:
+        rateIndex:
+          type: integer
+          format: int32
+        rss:
+          type: integer
+          format: int32
+    TrapDestinationDataModel:
+      type: object
+      properties:
+        traps:
+          type: array
+          items: 
+            $ref: '#/components/schemas/TrapDestinationModel'
+    UpdateTrapDestinationModel:
+      type: object
+      allOf:
+        - type: object
+          properties:
+            newHostIp:
+              type: string
+        - $ref: '#/components/schemas/TrapDestinationModel'
+    TrapDestinationModel:
+      type: object
+      properties:
+        hostIndex:
+          type: string
+          readOnly: true
+        hostIp:
+          type: string
+        hostPort:
+          type: string
+        securityModel:
+          $ref: '#/components/schemas/SnmpSecurityModel'
+        username:
+          type: string
+        password:
+          type: string
+          writeOnly: true
+    LinkPasswordModel:
+      type: object
+      required:
+        - currentPassword
+        - newPassword
+      properties:
+        currentPassword:
+          type: string
+          minLength: 8
+          maxLength: 16
+        newPassword:
+          type: string
+          minLength: 8
+          maxLength: 16
+    SetCommunitiesModel:
+      type: object
+      required:
+        - current
+      properties:
+        current:
+          type: string
+          minLength: 5
+          maxLength: 32
+        readonly:
+          type: string
+          minLength: 5
+          maxLength: 32
+        readwrite:
+          type: string
+          minLength: 5
+          maxLength: 32
+        trap:
+          type: string
+          minLength: 5
+          maxLength: 32
+    GeoDataModel:
+      type: object
+      properties:
+        latitude:
+          type: string
+        longitude:
+          type: string
+    HbsBitFailedMonitorModel:
+      type: object
+      properties:
+        carrier1Data:
+          type: object
+          properties:
+            hbsState:
+              $ref: '#/components/schemas/DeviceState'
+        carrier2Data:
+          type: object
+          properties:
+            hbsState:
+              $ref: '#/components/schemas/DeviceState'
+    HsuBitFailedMonitorModel:
+      type: object
+      properties:
+        hsuState:
+          $ref: '#/components/schemas/DeviceState'
+    HbsMonitorModel:
+      type: object
+      properties:
+        name:
+          type: string
+        location:
+          type: string
+        productName:
+          type: string
+        sectorId:
+          type: string
+        ipAddress:
+          type: string
+          format: ipv4
+        subnetMask:
+          type: string
+          format: ipv4
+        txRatio:
+          type: integer
+          format: float
+        trafficLan1:
+          $ref: '#/components/schemas/TrafficDataModel'
+        trafficLan2:
+          $ref: '#/components/schemas/TrafficDataModel'
+        readOnlyState:
+          $ref: '#/components/schemas/ReadOnlyStates'
+        upTime:
+          type: string
+        gpsData:
+          type: object
+          properties:
+            latitude:
+              type: string
+            longitude:
+              type: string
+            altitude:
+              type: string
+            numOfSatellites:
+              type: integer
+              format: int32
+            status:
+              $ref: '#/components/schemas/GpsStates'
+        carrier1Data:
+          $ref: '#/components/schemas/CarrierDataModel'
+        carrier2Data:
+          $ref: '#/components/schemas/CarrierDataModel'
+        linksData:
+          type: array
+          items:
+            $ref: '#/components/schemas/HsuDataModel'
+        numOfLanPorts:
+          type: integer
+          format: int32
+        hssMonitor:
+          $ref: '#/components/schemas/HssMonitorModel'
+        realDateTime:
+          type: string
+    HsuMonitorModel:
+      type: object
+      properties:
+        linkState:
+          $ref: '#/components/schemas/LinkState'
+        sectorId:
+          type: string
+        txRatio:
+          type: integer
+          format: float
+        trafficData:
+          $ref: '#/components/schemas/TrafficMonitorModel'
+        readOnlyState:
+          $ref: '#/components/schemas/ReadOnlyStates'
+        upTime:
+          type: string
+        hsuState:
+          $ref: '#/components/schemas/DeviceState'
+        hsuType: 
+          $ref: '#/components/schemas/HsuType'
+        hsuId:
+          type: integer
+          format: int32  
+        antennaType:
+          $ref: '#/components/schemas/AntennaType'
+        wifiMode:
+          $ref: '#/components/schemas/WifiModes'
+        gpsData:
+          type: object
+          properties:
+            latitude:
+              type: string
+            longitude:
+              type: string
+            altitude:
+              type: string
+            numOfSatellites:
+              type: integer
+              format: int32
+            status:
+              $ref: '#/components/schemas/GpsStates'
+        radioData:
+          $ref: '#/components/schemas/HsuRadioMonitorModel'
+        linkData:
+          $ref: '#/components/schemas/LinkDataModel'
+        systemDataHsu:
+          $ref: '#/components/schemas/SystemMonitorModel'
+        systemDataHbs:
+          $ref: '#/components/schemas/SystemMonitorModel'
+        numOfLanPorts:
+          type: integer
+          format: int32
+        realDateTime:
+          type: string
+    TrafficMonitorModel:
+      type: object
+      properties:
+        hsuTrafficLan1:
+          $ref: '#/components/schemas/TrafficDataModel'
+        hsuTrafficLan2:
+          $ref: '#/components/schemas/TrafficDataModel'
+        hbsTrafficLan1:
+          $ref: '#/components/schemas/TrafficDataModel'
+        hbsTrafficLan2:
+          $ref: '#/components/schemas/TrafficDataModel'
+    LinkDataModel:
+      type: object
+      properties:
+        workingMode:
+          type: string
+        rss:
+          $ref: '#/components/schemas/RssDataModel'
+        rssChain1:
+          $ref: '#/components/schemas/RssDataModel'
+        rssChain2:
+          $ref: '#/components/schemas/RssDataModel'
+        throughput:
+          $ref: '#/components/schemas/TputDataModel'
+        rateDl:
+          type: string
+          description: downlink rate modulation
+        rateUl:
+          type: string
+          description: uplink rate modulation
+        range:
+          type: integer
+          format: float
+          description: link range in kilometers
+        atpcStatus:
+          $ref: '#/components/schemas/AtpcStatus'
+    HsuDataModel:
+      type: object
+      properties:
+        state:
+          $ref: '#/components/schemas/LinkState'
+        workingMode:
+          type: string
+        name:
+          type: string
+        location:
+          type: string
+        ipAddress:
+          type: string
+          format: ipv4
+        ipV6Address:
+          type: string
+          format: ipv6
+        rss:
+          $ref: '#/components/schemas/RssDataModel'
+        rssChain1:
+          $ref: '#/components/schemas/RssDataModel'
+        rssChain2:
+          $ref: '#/components/schemas/RssDataModel'
+        trafficAggregate:
+          $ref: '#/components/schemas/TrafficDataModel'
+        trafficLan1:
+          $ref: '#/components/schemas/TrafficDataModel'
+        trafficLan2:
+          $ref: '#/components/schemas/TrafficDataModel'
+        throughput:
+          $ref: '#/components/schemas/TputDataModel'
+        rateDl:
+          type: string
+          description: downlink rate modulation
+        rateUl:
+          type: string
+          description: uplink rate modulation
+        range:
+          type: integer
+          format: float
+          description: link range in kilometers
+        resourcesDl: 
+          type: string
+        resourcesUl: 
+          type: string  
+        atpcStatus:
+          $ref: '#/components/schemas/AtpcStatus'
+        aggregateCapacity:
+          type: string
+          description: HSU aggregate capacity in Mbps
+        bsaAzimuth:
+          type: string
+          description: Absolute (geographical) azimuth of the HSU (looking from HBS site).
+        serviceCategory:
+          type: string  
+        serialNumber:
+          type: string
+        macAddress:
+          type: string
+        swVersion:
+          type: string
+          description:  ODU Software Version. [winlink1000OduAdmSwRev]
+        igmpMg:
+          type: string  
+        carrierId:
+          type: integer
+          format: int32
+        resourceType:
+          $ref: '#/components/schemas/ResourceType'
+        hsuType: 
+          $ref: '#/components/schemas/HsuType'
+        hsuId:
+          type: integer
+          format: int32
+    RssDataModel:
+      type: object
+      properties:
+        rssDl:
+          type: integer
+          format: int32
+        rssUl:
+          type: integer
+          format: int32
+        rssBalanceDl:
+          type: integer
+          format: int32
+          description:  Holds the RSS Balance of specific link (HBS side).
+                        -2:Radio 2 RSS is much stronger than Radio 1 RSS.
+                        -1:Radio 2 RSS is stronger than Radio 1 RSS.
+                        0:Radio 2 RSS is equal to Radio 1 RSS.
+                        1  :Radio 1 RSS is stronger than Radio 2 RSS.
+                        2  :Radio 1 RSS is much stronger than Radio 2 RSS.
+        rssBalanceUl:
+          type: integer
+          format: int32
+          description:  Holds the RSS Balance of specific link (HSU side).
+                        -2:Radio 2 RSS is much stronger than Radio 1 RSS.
+                        -1:Radio 2 RSS is stronger than Radio 1 RSS.
+                        0:Radio 2 RSS is equal to Radio 1 RSS.
+                        1  :Radio 1 RSS is stronger than Radio 2 RSS.
+                        2  :Radio 1 RSS is much stronger than Radio 2 RSS.
+    TputDataModel:
+      type: object
+      properties:
+        throughputDl:
+          type: integer
+          format: int32
+          description: downlink CIR throughput in Kbps
+        throughputUl:
+          type: integer
+          format: int32
+          description: uplink CIR throughput in Kbps
+        peakThroughputDl:
+          type: integer
+          format: int32
+          description: downlink peak throughput in Kbps
+        peakThroughputUl:
+          type: integer
+          format: int32
+          description: uplink peak throughput in Kbps
+        maxThroughputDl:
+          type: integer
+          format: int32
+          description: max downlink throughput in Kbps
+        maxThroughputUl:
+          type: integer
+          format: int32
+          description: max uplink throughput in Kbps
+        mirUl:
+          type: integer
+          format: int32
+        mirDl:
+          type: integer
+          format: int32
+        speedDl:
+          type: integer
+          format: int32
+          description: downlink speed in Kbps
+        speedUl:
+          type: integer
+          format: int32
+          description: uplink speed in Kbps
+    TrafficDataModel:
+      type: object
+      properties:
+        rxRateMbpsLan:
+          type: string
+          readOnly: true
+        txRateMbpsLan:
+          type: string
+          readOnly: true
+        rxRateFpsLan:
+          type: string
+          readOnly: true
+        txRateFpsLan:
+          type: string
+          readOnly: true
+    CarrierDataModel:
+      type: object
+      properties:
+        hbsState:
+          $ref: '#/components/schemas/DeviceState'
+        frequency:
+          type: string
+          readOnly: true
+        channelBW:
+          type: integer
+          format: int32
+          readOnly: true
+        band:
+          type: string
+          readOnly: true
+        dfsState:
+          $ref: '#/components/schemas/EnabledModes'
+        txPower:
+          type: integer
+          format: int32
+          readOnly: true   
+        cirResourcesDl:
+          type: integer
+          format: int32
+          readOnly: true
+          description: CIR occupied carrier resources downlink.
+        cirResourcesUl:
+          type: integer
+          format: int32
+          readOnly: true
+          description: CIR occupied carrier resources upLink.
+        serviceType:
+          type: string
+          description: Service type carrier configuration ("BE Only","CIR Only","Mixed CIR/BE")
+    HsuRadioMonitorModel:
+      type: object
+      properties:
+        frequency:
+          type: string
+          readOnly: true
+        channelBW:
+          type: integer
+          format: int32
+          readOnly: true
+        band:
+          type: string
+          readOnly: true
+        dfsState:
+          $ref: '#/components/schemas/EnabledModes'
+        txPower:
+          type: integer
+          format: int32
+          readOnly: true 
+    SystemMonitorModel:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 60
+        location:
+          type: string
+          minLength: 1
+          maxLength: 30
+        ipAddress:
+          type: string
+          format: ipv4
+        subnetMask:
+          type: string
+          format: ipv4
+        ipV6Address:
+          type: string
+          format: ipv6
+        subnetV6Prefix:
+          type: integer
+          format: int32
+        ipStack:
+          $ref: '#/components/schemas/IpStackModes'
+    SystemModel:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 60
+        location:
+          type: string
+          minLength: 1
+          maxLength: 30
+        sectorId:
+          type: string
+          minLength: 8
+          maxLength: 24
+        sysObjectId:
+          type: string
+          readOnly: true
+        sysDescription:
+          type: string
+          readOnly: true
+        sysContact:
+          type: string
+          minLength: 1
+          maxLength: 30
+        sysUptime:
+          type: string
+          readOnly: true
+    AntennaModel:
+      type: object
+      properties:
+        antennaConnectionType:
+          $ref: '#/components/schemas/AntennaConnectionType'
+        antennaType:
+          $ref: '#/components/schemas/AntennaType'
+        antennaTypeOptions:
+          readOnly: true
+          type: array
+          items:
+            $ref: '#/components/schemas/AntennaType'
+        txPower:
+          type: integer
+          format: int32
+        txPowerMin:
+          type: integer
+          format: int32
+          readOnly: true
+        txPowerMax:
+          type: integer
+          format: int32
+          readOnly: true
+        currentTxPower:
+          type: integer
+          format: int32
+          readOnly: true
+        totalTxPower:
+          type: integer
+          format: int32
+          readOnly: true
+        antennaGain:
+          type: integer
+          format: int32
+        maxAntennaGain:
+          type: integer
+          format: int32
+          readOnly: true
+        minAntennaGain:
+          type: integer
+          format: int32
+          readOnly: true
+        cableLoss:
+          type: integer
+          format: int32
+        maxEirp:
+          type: integer
+          format: int32
+          readOnly: true
+        beamwidth:
+          type: integer
+          format: float
+          description: Geographic antenna beamwidth in degrees.
+        azimuth:
+          type: integer
+          format: float
+          description: Geographic sector azimuth in degrees.
+        fccEirpLimitation:
+          type: integer
+          format: int32
+          description: Maximum EIRP value for FCC products. Zero value for unlimited.
+          readOnly: true
+    NetworkModel:
+      type: object
+      properties:
+        ipAddress:
+          type: string
+          format: ipv4
+        subnetMask:
+          type: string
+          format: ipv4
+        gateway:
+          type: string
+          format: ipv4
+        ipV6Address:
+          type: string
+          format: ipv6
+        subnetV6Prefix:
+          type: integer
+          format: int32
+        gatewayV6:
+          type: string
+          format: ipv6
+        ipStack:
+          $ref: '#/components/schemas/IpStackModes'
+    RadioModel:
+      type: object
+      properties:
+        frequency:
+          type: integer
+          format: int32
+          readOnly: true
+        channelBw:
+          type: integer
+          format: int32
+        allowableChannels:
+          type: array
+          items:
+            type: string
+        adminChannels:
+          type: array
+          items: 
+            $ref: '#/components/schemas/AdminChannelModel'
+          readOnly: true
+        dfsState:
+          allOf:
+            - $ref: '#/components/schemas/EnabledModes'
+          readOnly: true
+        sectorId:
+          type: string
+          minLength: 8
+          maxLength: 24
+        frequencyResolution:
+          $ref: '#/components/schemas/ResolutionModel'
+    BandRadioModel:
+      type: object
+      properties:
+        frequency:
+          type: integer
+          format: int32
+          readOnly: true
+        channelBw:
+          type: integer
+          format: int32
+        allowableChannels:
+          type: array
+          items:
+            type: string
+        adminChannels:
+          type: array
+          items: 
+            $ref: '#/components/schemas/AdminChannelModel'
+          readOnly: true
+        dfsState:
+          allOf:
+            - $ref: '#/components/schemas/EnabledModes'
+          readOnly: true
+        frequencyResolution:
+          $ref: '#/components/schemas/ResolutionModel'
+    AdminChannelModel:
+      type: object
+      properties:
+        channelBw:
+          type: integer
+          format: int32
+        channels:
+          type: array
+          items:
+            type: string
+    LoginRequest:
+      type: object
+      required:
+        - username
+        - password
+      properties:
+        username:
+          type: string
+        password:
+          type: string
+    RegisterModel:
+      type: object
+      required:
+        - operation
+        - macAddress
+        - hsuName
+        - hsuLocation
+        - antennaTxMode
+        - mirUl
+        - mirDl
+        - parameter
+        - resourcesUl
+        - resourcesDl
+        - resourceType
+      properties:
+        operation:
+          $ref: '#/components/schemas/HsuServiceOperation'
+        macAddress:
+          type: string
+        hsuName:
+          type: string
+          minLength: 1
+          maxLength: 60
+        hsuLocation:
+          type: string
+          minLength: 1
+          maxLength: 30
+        antennaTxMode:
+          $ref: '#/components/schemas/AntennaTxMode'
+        mirUl:
+          type: integer
+          format: int32
+          minimum: 0
+          maximum: 250000
+        mirDl:
+          type: integer
+          format: int32
+          minimum: 0
+          maximum: 250000
+        resourcesUl:
+          type: integer
+          format: int32
+          minimum: 0
+          maximum: 1000
+        resourcesDl:
+          type: integer
+          format: int32
+          minimum: 0
+          maximum: 1000
+        resourceType:
+          $ref: '#/components/schemas/ResourceType'
+        geoLocation:
+          $ref: '#/components/schemas/GeoLocation'
+        parameter:
+          $ref: '#/components/schemas/ServiceCommandParameter'
+        hsuId:
+          type: integer
+          format: int32
+          description: this id used for offline registration
+          minimum: 1
+          maximum: 64
+    UpdateServiceModel:
+      type: object
+      required:
+        - operation
+        - macAddress
+        - antennaTxMode
+        - resourcesUl
+        - resourcesDl
+        - resourceType
+      properties:
+        operation:
+          $ref: '#/components/schemas/HsuServiceOperation'
+        macAddress:
+          type: string
+        antennaTxMode:
+          $ref: '#/components/schemas/AntennaTxMode'
+        resourcesUl:
+          type: integer
+          format: int32
+        resourcesDl:
+          type: integer
+          format: int32
+        resourceType:
+          $ref: '#/components/schemas/ResourceType'
+    EvaluateModel:
+      type: object
+      required:
+        - operation
+        - macAddress
+        - antennaTxMode
+        - parameter
+      properties:
+        operation:
+          $ref: '#/components/schemas/HsuServiceOperation'
+        macAddress:
+          type: string
+        antennaTxMode:
+          $ref: '#/components/schemas/AntennaTxMode'
+        parameter:
+          type: string
+          enum:
+            - on
+            - off
+    InitRegisterModel:
+      type: object
+      required:
+        - hsuName
+        - hsuLocation
+        - hbsAntennaType
+        - hsuAntennaType
+        - hsuGeoLocation
+        - hbsType
+        - hsuType
+        - hbsAvailableResourcesUl
+        - hbsAvailableResourcesDl
+      properties:
+        hsuName: #remote attr
+          description: HSU name
+          type: string
+        hsuLocation: #remote attr
+          description: HSU location
+          type: string
+        hbsAntennaType: 
+          $ref: '#/components/schemas/AntennaType'
+        hsuAntennaType: #remote attr
+          $ref: '#/components/schemas/AntennaType'
+        hsuGeoLocation: #remote attr
+          $ref: '#/components/schemas/GeoLocation'
+        hbsType:
+          $ref: '#/components/schemas/HbsType'
+        hsuType: #remote attr
+          $ref: '#/components/schemas/HsuType'
+        hbsAvailableResourcesUl:
+          type: integer
+          format: int32
+        hbsAvailableResourcesDl:
+          type: integer
+          format: int32 
+        capacityLimit:
+          type: integer
+          format: int32 
+          description: Capacity Limit in Kbps
+    InitUpdateServiceModel:
+      type: object
+      required:
+        - hbsAntennaType
+        - hsuAntennaType
+        - hbsType
+        - hsuType
+        - hbsAvailableResourcesUl
+        - hbsAvailableResourcesDl
+        - hsuNameInHbs
+        - hsuLocationInHbs
+        - hsuGeoLocationInHbs
+        - hsuResourcesUl
+        - hsuResourcesDl
+        - hsuAntennaTxMode
+      properties:
+        hbsAntennaType:
+          $ref: '#/components/schemas/AntennaType'
+        hsuAntennaType: #remote attr
+          $ref: '#/components/schemas/AntennaType'
+        hbsType:
+          $ref: '#/components/schemas/HbsType'
+        hsuType:
+          $ref: '#/components/schemas/HsuType'
+        hbsAvailableResourcesUl:
+          type: integer
+          format: int32
+        hbsAvailableResourcesDl:
+          type: integer
+          format: int32  
+        hsuNameInHbs:
+          type: string
+        hsuLocationInHbs:
+          type: string
+        hsuGeoLocationInHbs:
+          $ref: '#/components/schemas/GeoLocation'
+        hsuResourcesUl:
+          type: integer
+          format: int32
+        hsuResourcesDl:
+          type: integer
+          format: int32 
+        hsuAntennaTxMode:
+          $ref: '#/components/schemas/AntennaTxMode' 
+        capacityLimit:
+          type: integer
+          format: int32 
+          description: Capacity Limit in Kbps 
+    DeregisterModel:
+      type: object
+      required:
+        - operation
+        - macAddress
+        - parameter
+      properties:
+        operation:
+          $ref: '#/components/schemas/HsuServiceOperation'
+        macAddress:
+          type: string
+        parameter:
+          $ref: '#/components/schemas/ServiceCommandParameter'
+        time:
+          type: integer
+          format: int32
+          description: time to suspend HSU in seconds
+    InitDeregisterModel:
+      type: object
+      required:
+        - radiusAuthMode
+        - hsuType
+      properties:
+        radiusAuthMode:
+          $ref: '#/components/schemas/EnabledModes'
+        hsuType:
+          $ref: '#/components/schemas/HsuType'
+    GeoLocation:
+      type: object
+      description: lat/lng required for Location definition
+      required:
+        - lat
+        - lng
+      properties:
+        lat:
+          type: number
+          format: double
+        lng:
+          type: number
+          format: double
+        alt:
+          type: number
+          format: double
+          description: height in meters
+    Error:
+      type: object
+      required:
+        - error
+      properties:
+        error:
+          $ref: '#/components/schemas/ErrorObj'
+    ErrorObj:
+      type: object
+      required:
+        - code
+        - userMessage
+      properties:
+        code:
+          type: string
+        userMessage:
+          type: string
+        internalMessage:
+          type: string
+        moreInfo:
+          $ref: '#/components/schemas/MoreInfo'
+    MoreInfo:
+      type: object
+    HbsQoSModel:
+      type: object
+      properties:
+        mode:
+          $ref: '#/components/schemas/QosModes'
+        voIPState:
+          $ref: '#/components/schemas/EnabledModes'
+        voIPForAll:
+          $ref: '#/components/schemas/EnabledModes'
+          writeOnly: true
+        queues:
+          type: array
+          items:
+            description: Frame classification according to VLAN and Diffserv priority (all 4 groups)
+            $ref: '#/components/schemas/QosQueueHbs'
+    QosQueueHbs:
+      type: object
+      properties:
+        name:
+          $ref: '#/components/schemas/QoSQueueNames'
+        enabledDiffserv:
+          type: boolean
+        enabledVlan:
+          type: boolean
+        minPriorityVlan:
+          type: integer
+          format: int32
+          minimum: 0
+        maxPriorityVlan:
+          type: integer
+          format: int32 
+          maximum: 7
+        minPriorityDiffserv:
+          type: integer
+          format: int32
+          minimum: 0
+        maxPriorityDiffserv:
+          type: integer
+          format: int32  
+          maximum: 63   
+    HsuQoSModel:
+      type: object
+      properties:
+        mode:
+          $ref: '#/components/schemas/EnabledModes'
+        voIPState:
+          $ref: '#/components/schemas/EnabledModes'
+        uplinkGeneralMir:
+          description: General uplink MIR for registered HSU
+          type: integer
+          format: int32
+          readOnly: true
+        downlinkGeneralMir:
+          description: General downlink MIR for registered HSU
+          type: integer
+          format: int32
+          readOnly: true
+        maxRtQueuesPercent: 
+          type: integer
+          format: int32
+          readOnly: true
+        capacityLimit:
+          readOnly: true
+          type: integer
+          format: int32 
+          description: Capacity Limit in Kbps
+        downlink:
+          type: array
+          items:
+            description: QoS configuration downlink for all 4 queues
+            $ref: '#/components/schemas/QosQueueHsu'
+        uplink:
+          type: array
+          items:
+            description: QoS configuration uplink for all 4 queues
+            $ref: '#/components/schemas/QosQueueHsu'
+    QosQueueHsu:
+      type: object
+      properties:
+        name:
+          $ref: '#/components/schemas/QoSQueueNames'
+        enabled:
+          type: boolean
+          readOnly: true
+        configuration:
+          $ref: '#/components/schemas/QoSUpDownModel'
+    QoSUpDownModel:
+      type: object
+      required:
+        - strict
+        - weight
+        - mir
+        - ttl
+      properties:
+        strict:
+          description:  Strict QOS Boolean indication for queue
+          type: boolean
+        weight:
+          description: Weight in percent for queue
+          type: integer
+          format: int32
+          minimum: 0
+          maximum: 100
+        mir:
+          description: Private MIR for queue
+          type: integer
+          format: int32
+        ttl:
+          description: TTL in milisecond for queue
+          type: integer
+          format: int32
+    HbsVlanRegisteredModel:
+      type: object
+      properties:
+        mode:
+          $ref: '#/components/schemas/VlanModes'
+        vlanId:
+          description: The VID to be used when adding TAG or adding Provider
+          type: integer
+          format: int32
+          minimum: 2
+          maximum: 4094
+        priority:
+          description:  The Vlan priority 0-7 to be used when adding TAG or adding Provider
+          type: integer
+          format: int32
+          minimum: 0
+          maximum: 7
+        egressMode:
+          $ref: '#/components/schemas/VlanEgressMode'
+        ingressMode:
+          $ref: '#/components/schemas/VlanIngressMode'
+        egressFilters:
+          description: VLAN Filter (1..4) VIDs and Untag mode
+          type: array
+          items:
+            $ref: '#/components/schemas/VlanFiltersModel'
+        providerTpId:
+          description:  Holds the Provider TPID that is used in all provider operations.
+          type: string
+        providerTpIdList:
+          description: Holds the possible Provider TPIDs.
+          type: array
+          items:
+            type: string
+          readOnly: true
+    VlanFiltersModel:
+      type: object
+      properties:
+        vlanId:
+          description: The VID to be used for allowed filter
+          type: integer
+          format: int32
+          minimum: 2
+          maximum: 4094
+        untag:
+          description: Represents if to Untag a frame after it is filtered (Egress direction)
+          type: boolean
+    HsuRadioModel:
+      type: object
+      properties:
+        channelBw:
+          type: integer
+          format: int32
+        sectorId:
+          type: string
+          minLength: 4
+          maxLength: 24
+#Enums
+    LanPortNames:
+      type: string
+      enum:
+        - LAN1
+        - LAN2
+        - SFP
+    WifiStatus:
+      type: string
+      enum:
+        - On
+        - Off
+        - Connected
+        - Limited
+    WifiModes:
+      type: string
+      enum:
+        - undefined #read only - no wifi
+        - on #permanently on
+        - off
+        - alwaysOn #read only, not relevant from 4.9
+        - auto #auto from 4.9
+        - onFor2min #auto from 4.9.50
+    SecurityMode:
+      type: string
+      enum:
+        - undefined
+        - standard
+        - high
+        - veryHigh
+    BuzzerMode:
+      type: string
+      enum:
+        - disabled
+        - enabled
+        - auto
+        - advancedAuto
+    UserProfile:
+      type: string
+      enum:
+        - disabled
+        - observer
+        - installer
+        - operator
+    EventSeverity:
+      type: string
+      enum:
+        - info
+        - normal
+        - warning
+        - minor
+        - major
+        - critical
+    LanPortState:
+      type: string
+      enum:
+        - undefined
+        - 10Mbps/Half Duplex 
+        - 10Mbps/Full Duplex 
+        - 100Mbps/Half Duplex
+        - 100Mbps/Full Duplex
+        - 1Gbps/Full Duplex
+        - Auto (100 Mbps)
+        - Auto Detect
+        - Disabled
+    ConfigMonitorTypesModel:
+      type: string
+      enum:
+        - antenna
+        - hss
+        - datetime
+    FeatureType:
+      type: string
+      enum:
+        - pm
+        - spectrum
+        - linkActions
+        - speedTest
+        - init
+        - vlan
+        - urls
+    EventTypesModel:
+      type: string
+      enum:
+        - current
+        - history
+    SyncProtocols:
+      type: string
+      enum:
+        - undefined
+        - serial
+        - ethernet
+        - serialAndEthernet
+        - gps
+    EthernetSyncStatus:
+      type: string
+      enum:
+        - undefined
+        - notSynchronized
+        - synchronized
+        - startSynchronization
+    ExternalPulsesStatus:
+      type: string
+      enum:
+        - undefined
+        - notDetected
+        - generating
+        - generatingAndDetected
+        - generatingAndImproperDetected
+        - detected
+        - improperDetected
+        - multipleSourcesDetected 
+    HssSyncStatus:
+      type: string
+      enum:
+        - undefined
+        - notSynchronized
+        - synchronized
+    TxPhases:
+      type: string
+      enum:
+        - undefined
+        - normal
+        - shifted
+    ExtarnalPulseTypes:
+      type: string
+      enum:
+        - undefined
+        - typeA
+        - typeB
+        - typeC
+        - typeD
+        - typeE
+        - typeF
+    OperationStatuses:
+      type: string
+      enum:
+        - idle
+        - inProgress
+        - error
+        - finished
+    QoSQueueNames:
+      type: string
+      enum:
+        - Real Time
+        - Near Real Time
+        - Controlled Load
+        - Best Effort
+    GpsStates:
+      type: string
+      enum:
+        - undefined
+        - notSynchronized
+        - fixed
+        - shortCircuit
+        - faulty
+        - synchronized
+        - synchronizedGlonass
+    ReadOnlyStates:
+      type: string
+      enum:
+        - enabled
+        - swu
+        - swuResetRequired
+        - spectrum
+        - updateConfigFiles
+    DeviceState:
+      type: string
+      enum:
+        - bitFailed
+        - inactive
+        - spectrum
+        - scanning
+        - probing
+        - transceiving
+        - standBy
+    LinkState:
+      type: string
+      enum:
+        - noSync
+        - violated
+        - syncUnregistered
+        - syncRegistered
+        - authenticationError
+        - swUpgradeRequired
+        - syncRegisteredPassive
+        - syncRegisteredALP
+    HsuServiceOperation:
+      type: string
+      enum:
+        - registration
+        - unregister
+        - linkSuspend
+        - evaluationStart
+        - evaluationStop
+        - estimateTput
+        - estimateTputRepeat
+        - hsuReplacement
+        - spectrumStart
+        - spectrumStop
+        - spectrumStartSingle
+        - registrationMobile
+        - evaluationStartRemote
+        - evaluationStopRemote
+        - startSiteWalkTputTest
+        - stopSiteWalkTputTest
+        - dfsAndAcsDisable
+        - hsuInstallationConfirmation
+        - authorizateNow
+        - unregisterAndSuspend
+        - updateResources
+    AntennaTxMode:
+      type: string
+      enum:
+        - none
+        - mimo
+        - diversity
+        - auto
+    AntennaType:
+      type: string
+      enum:
+        - none
+        - single
+        - dual
+        - undefined
+        - triple
+    AntennaConnectionType:
+      type: string
+      enum:
+        - external
+        - integrated
+        - embeddedExternal
+        - embeddedIntegrated
+        - integratedBsa
+    Cbw:
+      type: string
+      enum:
+        - '5'
+        - '7'
+        - '10'
+        - '14'
+        - '20'
+        - '40'
+        - '80'
+        - 'Auto'
+    ResourceType:
+      type: string
+      enum:
+        - none
+        - cir
+        - bestEffort
+        - undefined
+    ServiceCommandParameter:
+      type: string
+      enum:
+        - online
+        - offline
+        - yes
+        - no
+    HsuType:
+      type: string
+      enum:
+        - none
+        - fixed
+        - nomadic
+        - mobile
+        - transportation
+        - residential
+        - ulcFixed
+        - ulcResidential
+    HbsType:
+      type: string
+      enum:
+        - none
+        - carrier
+        - residential
+    EnabledModes:
+        type: string
+        enum:
+          - enabled
+          - disabled
+    QosModes:
+        type: string
+        enum:
+          - none
+          - notSupported
+          - notActive
+          - classVlan
+          - classDiffserv
+    VlanModes:
+      type: string
+      enum:
+        - none
+        - disabled
+        - tag
+        - provider
+    VlanEgressMode:
+      type: string
+      enum:
+        - none
+        - transparent
+        - untag
+        - filter
+        - untagFiltered
+    VlanIngressMode:
+      type: string
+      enum:
+        - none
+        - transparent
+        - tag
+    IpStackModes:
+      type: string
+      enum:
+        - none
+        - ipV4
+        - ipV6
+        - ipV4andV6
+    SnmpSecurityModel:
+      type: string
+      enum:
+        - snmpV1
+        - snmpV3
+    SnmpModes:
+      type: string
+      enum:
+        - snmpV1
+        - snmpV3
+        - snmpV1andV3
+    AuthSnmpModes:
+      type: string
+      enum:
+        - md5
+        - sha1
+    HttpStates:
+      type: string
+      enum:
+        - http
+        - https
+        - httpAndhttps
+    WebModes:
+      type: string
+      enum:
+        - enabled
+        - disabled
+        - mandatoryDisabled
+        - mandatoryEnabled
+    TelnetModes:
+      type: string
+      enum:
+        - enabled
+        - disabled
+        - mandatoryDisabled
+        - mandatoryEnabled
+    AtpcModes:
+      type: string
+      enum:
+        - disabled
+        - static
+        - dynamic
+        - notSupported
+    AtpcStatus:
+      type: string
+      enum:
+        - off
+        - max
+        - min
+        - dynamicAchived
+        - dynamicNotAchived
+    FieldsStates:
+      type: string
+      enum:
+        - forbidden
+        - notSupported
+        - disabledFeature
+    TputModes:
+      type: string
+      enum:
+        - delaySensitivity
+        - throughputOptimized
+    HssStates:
+      type: string
+      enum:
+        - 'notSupported'
+        - 'inu'
+        - 'hsm'
+        - 'hsc-ct'
+        - 'hsc-dt'
+        - 'gps'
+        - 'isu'
+    ToolsOperations:
+      type: string
+      enum:
+        - swu
+        - bulkBackup
+        - restore
+  #params
+  parameters:
+    devicesMacParam:
+      name: macAddresses
+      in: query
+      description: mac adresses of selected devices
+      required: false
+      schema:
+        type: array
+        items:
+          type: string
+      style: form
+      explode: false
+    trapQueryParam:
+      name: trapAddress
+      in: query
+      description: trap destination ip address
+      required: true
+      schema:
+        type: string
+    userQueryParam:
+      name: username
+      in: query
+      description: user name
+      required: true
+      schema:
+        type: string
+    carrierQueryParam:
+      name: carrierId
+      in: query
+      description: Target carrier Id
+      required: false
+      schema:
+        type: integer
+    devicesSerialParam:
+      name: serialNumbers
+      in: query
+      description: serial numbers of selected devices
+      required: false
+      schema:
+        type: array
+        items:
+          type: string
+      style: form
+      explode: false
+    featureParam:
+      name: feature
+      in: query
+      description: requested feature init data
+      required: true
+      schema:
+        $ref: '#/components/schemas/FeatureType'
+    intervalPmParam:
+      name: interval
+      in: query
+      description: requested performance interval
+      required: true
+      schema:
+        type: string
+        enum:
+          - current
+          - 15minutes
+          - day
+    directionPmParam:
+      name: direction
+      in: query
+      description: link direction parameter
+      required: true
+      schema:
+        type: string
+        enum:
+          - uplink
+          - downlink
+    carrierParam:
+      name: carrierId
+      in: path
+      description: Target carrier Id
+      required: true
+      schema:
+        type: integer
+    clientIdParam:
+      name: clientId
+      in: header
+      description: The client id
+      required: true
+      schema:
+        type: string
+        format: uuid
+    hsuIdParam:
+      name: hsuId
+      in: path
+      description: Id of the registared HSU
+      required: true
+      schema:
+        type: integer
+    macParam:
+      name: mac_addr
+      in: path
+      description: MAC addres of the synchronized HSU
+      required: true
+      schema:
+        type: string
+    operationParam:
+      name: operation
+      in: path
+      description: operation requested for launching NMSTools
+      required: true
+      schema:
+        $ref: '#/components/schemas/ToolsOperations'
+    hsuIds:
+      name: hsuIds
+      in: query
+      description: Ids of registered HSU
+      required: true
+      schema:
+        type: array
+        items:
+          type: integer
+    macQueryParam:
+      name: mac_addr
+      in: query
+      description: MAC address of HSU device
+      required: false
+      schema:
+        type: string
+    serialQueryParam:
+      name: serial_number
+      in: query
+      description: Serial number of HSU device (Nomadic)
+      required: false
+      schema:
+        type: string
+    lanQueryParam:
+      name: port
+      in: query
+      description: Lan port interface number (LAN1, LAN2, SFP). default LAN1
+      required: false
+      schema:
+        type: string
+    dateTimeQueryParam:
+      name: date
+      in: query
+      description: current client date time. format "yyyy-mm-ddThh:mm:ssZ". example "1994-11-05T13:15:30Z"
+      required: true
+      schema:
+        type: string
+    configMonitorQueryParam:
+      name: configMonitor
+      in: query
+      description: Configuration monitor attachement to main monitor data
+      required: false
+      schema:
+        $ref: '#/components/schemas/ConfigMonitorTypesModel'
+    eventsPageParam:
+      name: page
+      in: query
+      description: requested page number
+      required: false
+      schema:
+        type: integer
+    eventsCountParam:
+      name: count
+      in: query
+      description: count of events per page
+      required: false
+      schema:
+        type: integer  
+  responses:
+    BadRequest:
+      description: Bad Request
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    NotFound:
+      description: The specified resource was not found
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          examples:
+            error:
+              value:
+                code: 1003
+                userMessage: Sorry, the requested resource does not exist
+                moreInfo: 
+                      url: http://test-rws.com/api/v1/errors/12345
+    Unauthorized:
+      description: Unauthorized
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          examples:
+            error:
+              value:
+                code: 1002
+                userMessage: Invalid user token
+    InternalServerError:
+      description: Internal Server Error
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+tags:
+  - name: Authentication
+    description: security authentication API
+  - name: Service
+    description: Service configurations
+  - name: Monitor
+  - name: HBS Configuration 
+    description: HBS Device configurations API
+  - name: HSU Configuration 
+    description: HSU Device configurations API
+  - name: Common Configuration 
+    description: Common Device configurations API
+  - name: HBS General
+  - name: Meta
+  - name: Operations
+  

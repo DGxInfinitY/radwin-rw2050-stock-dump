@@ -1,0 +1,9 @@
+Package: luci-lib-nixio
+Version: git-f8d4c2de8-1
+Depends: libc, luci-lib-core
+Source: qca/feeds/luci/contrib/package/luci
+Section: luci
+Maintainer: LuCI Development Team <luci@lists.subsignal.org>
+Architecture: ipq806x
+Installed-Size: 29071
+Description:  NIXIO POSIX library

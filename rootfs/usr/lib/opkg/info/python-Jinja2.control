@@ -1,0 +1,8 @@
+Package: python-Jinja2
+Version: 2.8-1
+Depends: libc, python, python-setuptools
+Source: package/utils/python-Jinja2
+Section: language-python
+Architecture: ipq806x
+Installed-Size: 261157
+Description:  Jinja2 is a template engine written in pure Python. It provides a Django inspired non-XML syntax but supports inline expressions and an optional sandboxed environment.

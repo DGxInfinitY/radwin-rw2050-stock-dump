@@ -1,0 +1,11 @@
+Package: iio-utils
+Version: 0.16-1
+Depends: libc, libiio, librt, libpthread
+Source: package/libs/libiio
+License: LGPL-2.1
+LicenseFiles: COPYING.txt
+Section: utils
+Maintainer: Michael Heimpold <mhei@heimpold.de>
+Architecture: ipq806x
+Installed-Size: 19396
+Description:  Command line tools for IIO devices.

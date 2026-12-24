@@ -1,0 +1,6 @@
+{
+  "hsuLinkState":      { "object": 36608, "attr": 1172, "index": 0, "deviceModes": ["HSU_LOCAL"], "SwCapabilities": [], "name": "hsuLinkState"},
+  "actualConnectMode": { "object": 36608, "attr": 1551, "index": 0, "deviceModes": ["HSU_LOCAL"], "SwCapabilities": [], "name": "actualConnectMode" },
+  "cookie":            { "object": 8960,  "attr": 875,  "index": 0, "deviceModes": ["HSU_LOCAL"], "SwCapabilities": [], "name": "cookie"},
+  "swCapabilities" :   { "object": 2560,  "attr": 1898, "index": 0, "deviceModes": ["HSU_LOCAL"], "SwCapabilities": [], "name": "swCapabilities"}
+} 

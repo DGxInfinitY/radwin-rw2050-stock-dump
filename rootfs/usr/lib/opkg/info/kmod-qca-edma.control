@@ -1,0 +1,8 @@
+Package: kmod-qca-edma
+Version: 3.14.43-1
+Depends: kernel (=3.14.43-1-daafb31db719c2a6aebe1e757c7c737d)
+Source: package/kernel/qca-edma
+Section: kernel
+Architecture: ipq806x
+Installed-Size: 20147
+Description:  Kernel modules for IPQ40xx integrated ethernet adapater.

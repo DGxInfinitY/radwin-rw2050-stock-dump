@@ -1,0 +1,23 @@
+{
+  "hsuId":                             { "object": 36608, "attr": 1173, "index": 0, "deviceModes": ["HSU_LOCAL"], "SwCapabilities": [], "name": "hsuId"},
+  "macAddress":                        { "object": 2560,  "attr": 196,  "index": 0, "deviceModes": ["HSU_LOCAL"], "SwCapabilities": [], "name": "macAddress"},
+  "hsuLinkState":                      { "object": 36608, "attr": 1172, "index": 0, "deviceModes": ["HSU_LOCAL"], "SwCapabilities": [], "name": "hsuLinkState"},
+  "hsuAirState":                       { "object": 36608, "attr": 1171, "index": 0, "deviceModes": ["HSU_LOCAL"], "SwCapabilities": [], "name": "hsuAirState"},
+  "hsuServiceType":                    { "object": 36864, "attr": 1384, "index": 0, "deviceModes": ["HSU_LOCAL"], "SwCapabilities": [], "name": "hsuServiceType"},
+  "azimutBeamwidth":                   { "object": 36864, "attr": 1916, "index": 0, "deviceModes": ["HSU_LOCAL"], "SwCapabilities": [], "name": "azimutBeamwidth"},
+  "elevationBeamwidth":                { "object": 36864, "attr": 1918, "index": 0, "deviceModes": ["HSU_LOCAL"], "SwCapabilities": [], "name": "elevationBeamwidth"},
+  "attachedAntennaIndication":         { "object": 36864, "attr": 1936, "index": 0, "deviceModes": ["HSU_LOCAL"], "SwCapabilities": [], "name": "attachedAntennaIndication"},
+  "aggregateCapacity":                 { "object": 36352, "attr": 1500, "index": 0, "deviceModes": ["HSU_LOCAL"], "SwCapabilities": [], "name": "aggregateCapacity"},
+  "antennaConnectionType":             { "object": 36864, "attr": 1237, "index": 0, "deviceModes": ["HSU_LOCAL"], "SwCapabilities": [], "name": "antennaConnectionType"},
+  "radiusInstallConfirmationRequired": { "object": 36608, "attr": 1841, "index": 0, "deviceModes": ["HSU_LOCAL"], "SwCapabilities": [], "name": "radiusInstallConfirmationRequired"},
+  "antennaGain":                       { "object": 36864, "attr": 918,  "index": 0, "deviceModes": ["HSU_LOCAL"], "SwCapabilities": [], "name": "antennaGain"},
+  "sectorId":                          { "object": 36608, "attr": 1253, "index": 0, "deviceModes": ["HSU_LOCAL"], "SwCapabilities": [], "name": "sectorId"},
+  "currentBand":                       { "object": 36608, "attr": 988,  "index": 1, "deviceModes": ["HSU_LOCAL"], "SwCapabilities": [], "name": "currentBand"},
+  "minAntennaGain":                    { "object": 36864, "attr": 921,  "index": 0, "deviceModes": ["HSU_LOCAL"], "SwCapabilities": [], "name": "minAntennaGain"},
+  "maxAntennaGain":                    { "object": 36864, "attr": 920,  "index": 0, "deviceModes": ["HSU_LOCAL"], "SwCapabilities": [], "name": "maxAntennaGain"},
+  "cableLoss":                         { "object": 36864, "attr": 919,  "index": 0, "deviceModes": ["HSU_LOCAL"], "SwCapabilities": [], "name": "cableLoss"},
+  "isGyroMounted":                     { "object": 2560,  "attr": 2508, "index": 0, "deviceModes": ["HSU_LOCAL"], "SwCapabilities": [], "name": "isGyroMounted" },
+  "isSUSelfRegisteredMode":            { "object": 36352,  "attr": 2550, "index": 0, "deviceModes": ["HSU_LOCAL"], "SwCapabilities": [], "name": "SuInitiatedRegistrationAvailable" }
+}
+
+

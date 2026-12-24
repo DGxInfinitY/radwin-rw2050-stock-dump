@@ -1,0 +1,8 @@
+Package: python-Flask-RESTful
+Version: 0.3.7-1
+Depends: libc, python, python-setuptools
+Source: package/utils/python-Flask-RESTful
+Section: language-python
+Architecture: ipq806x
+Installed-Size: 20445
+Description:  python-Flask-RESTful

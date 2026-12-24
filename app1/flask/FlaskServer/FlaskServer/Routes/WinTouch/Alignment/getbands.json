@@ -1,0 +1,25 @@
+{ 
+    "currentBandDesc": { "object": 36608, "attr": 988, "index": 0, "deviceModes": ["HSU_LOCAL"] , "SwCapabilities": [], "name": "currentBandDesc"}, 
+    "currentBandId":   { "object": 39936, "attr": 993, "index": 0, "deviceModes": ["HSU_LOCAL"] , "SwCapabilities": [], "name": "currentBandId"},
+    "currentCbw":      { "object": 36864, "attr": 803, "index": 0, "deviceModes": ["HSU_LOCAL"] , "SwCapabilities": [], "name": "currentCbw"},
+    "minFreq":         { "object": 36864, "attr": 659, "index": 0, "deviceModes": ["HSU_LOCAL"] , "SwCapabilities": [], "name": "minFreq"},
+    "maxFreq":         { "object": 36864, "attr": 662, "index": 0, "deviceModes": ["HSU_LOCAL"] , "SwCapabilities": [], "name": "maxFreq"},
+    "bandsList": [
+      {
+        "bandId":            { "object": 39936, "attr": 987,  "index": 1, "deviceModes": ["HSU_LOCAL"] , "SwCapabilities": [], "name": "bandId"},
+        "bandDescription":   { "object": 39936, "attr": 1304, "index": 1, "deviceModes": ["HSU_LOCAL"] , "SwCapabilities": [], "name": "bandDescription"},
+        "bandMinFreq":       { "object": 39936, "attr": 1440, "index": 1, "deviceModes": ["HSU_LOCAL"] , "SwCapabilities": [], "name": "bandMinFreq"},
+        "bandMaxFreq":       { "object": 39936, "attr": 1441, "index": 1, "deviceModes": ["HSU_LOCAL"] , "SwCapabilities": [], "name": "bandMaxFreq"},
+        "bandResolution":    { "object": 39936, "attr": 1446, "index": 1, "deviceModes": ["HSU_LOCAL"] , "SwCapabilities": [], "name": "bandResolution"},
+        "channelBW5Freq":    { "object": 39936, "attr": 1434, "index": 1, "deviceModes": ["HSU_LOCAL"] , "SwCapabilities": [], "name": "channelBW5Freq"},
+        "channelBW7Freq":    { "object": 39936, "attr": 1872, "index": 1, "deviceModes": ["HSU_LOCAL"] , "SwCapabilities": [], "name": "channelBW7Freq"},
+        "channelBW10Freq":   { "object": 39936, "attr": 1435, "index": 1, "deviceModes": ["HSU_LOCAL"] , "SwCapabilities": [], "name": "channelBW10Freq"},
+        "channelBW14Freq":   { "object": 39936, "attr": 1873, "index": 1, "deviceModes": ["HSU_LOCAL"] , "SwCapabilities": [], "name": "channelBW14Freq"},
+        "channelBW20Freq":   { "object": 39936, "attr": 1436, "index": 1, "deviceModes": ["HSU_LOCAL"] , "SwCapabilities": [], "name": "channelBW20Freq"},
+        "channelBW40Freq":   { "object": 39936, "attr": 1437, "index": 1, "deviceModes": ["HSU_LOCAL"] , "SwCapabilities": [], "name": "channelBW40Freq"},
+        "channelBW80Freq":   { "object": 39936, "attr": 1677, "index": 1, "deviceModes": ["HSU_LOCAL"] , "SwCapabilities": [], "name": "channelBW80Freq"},
+        "allowableChannels": { "object": 39936, "attr": 1443, "index": 1, "deviceModes": ["HSU_LOCAL"] , "SwCapabilities": [], "name": "allowableChannels"},
+        "frequencyBandId":   { "object": 39936, "attr": 1059, "index": 1, "deviceModes": ["HSU_LOCAL"] , "SwCapabilities": [], "name": "frequencyBandId"}
+      }
+    ]
+}

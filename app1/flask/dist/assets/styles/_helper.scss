@@ -1,0 +1,350 @@
+//----- Margin Classes-----//
+
+// Margin variables
+$class-margin-top-slug: mt !default;
+$class-margin-bottom-slug: mb !default;
+$class-margin-left-slug: ml !default;
+$class-margin-right-slug: mr !default;
+$rem-slug: rem !default;
+$percentage-slug: percent !default;
+$percentage-char: '%' !default;
+
+
+// Padding variables
+$class-padding-top-slug: pt !default;
+$class-padding-bottom-slug: pb !default;
+$class-padding-left-slug: pl !default;
+$class-padding-right-slug: pr !default;
+// Margin-top : rem
+
+
+// Margin & Padding : rem
+// syntax : mt-55-rem = margin-top:5.5rem;
+//@for $i from 0.1 through 10.0 {
+$i: 0.1;
+$max: 10.0;
+@while $i < $max {
+  // Margin-top : rem
+  .#{$class-margin-top-slug}-#{round($i*10)}-#{$rem-slug} {
+    margin-top: $i#{$rem-slug}
+  }
+
+  // Margin-bottom : rem
+  .#{$class-margin-bottom-slug}-#{round($i*10)}-#{$rem-slug} {
+    margin-bottom: $i#{$rem-slug}
+  }
+
+  // Margin-left : rem
+  .#{$class-margin-left-slug}-#{round($i*10)}-#{$rem-slug} {
+    margin-left: $i#{$rem-slug}
+  }
+
+  // Margin-right : rem
+  .#{$class-margin-right-slug}-#{round($i*10)}-#{$rem-slug} {
+    margin-right: $i#{$rem-slug}
+  }
+  // Padding-top : rem
+  .#{$class-padding-top-slug}-#{round($i*10)}-#{$rem-slug} {
+    padding-top: $i#{$rem-slug}
+  }
+
+  // Padding-bottom : rem
+  .#{$class-padding-bottom-slug}-#{round($i*10)}-#{$rem-slug} {
+    padding-bottom: $i#{$rem-slug}
+  }
+
+  // Padding-left : rem
+  .#{$class-padding-left-slug}-#{round($i*10)}-#{$rem-slug} {
+    padding-left: $i#{$rem-slug}
+  }
+
+  // Padding-right : rem
+  .#{$class-padding-right-slug}-#{round($i*10)}-#{$rem-slug} {
+    padding-right: $i#{$rem-slug}
+  }
+
+  $i: $i + 0.1;
+}
+
+//// Margin-bottom : rem
+//// syntax : mb-55-rem = margin-bottom:5.5rem;
+//@for $i from 0.1 through 10.0 {
+//  //.#{$class-margin-bottom-slug}-#{$i}-#{$rem-slug} {
+//  //  margin-bottom: $i#{$rem-slug}
+//  //}
+//}
+//
+//// Margin-left : rem
+//// syntax : ml-55-rem = margin-left:5.5rem;
+//@for $i from 0.1 through 10.0 {
+//  //.#{$class-margin-left-slug}-#{$i}-#{$rem-slug} {
+//  //  margin-left: $i#{$rem-slug}
+//  //}
+//}
+//
+//// Margin-right : rem
+//// syntax : mr-55-rem = margin-right:5.5rem;
+//@for $i from 0.1 through 10.0 {
+//  //.#{$class-margin-right-slug}-#{$i}-#{$rem-slug} {
+//  //  margin-right: $i#{$rem-slug}
+//  //}
+//}
+
+// Margin: %
+// syntax : mt-55-percent = margin-top:55%;
+@for $i from 1 through 100 {
+  // Margin-top : %
+  .#{$class-margin-top-slug}-#{$i}-#{$percentage-slug} {
+    margin-top: $i#{$percentage-char}
+  }
+
+  // Margin-bottom : %
+  .#{$class-margin-bottom-slug}-#{$i}-#{$percentage-slug} {
+    margin-bottom: $i#{$percentage-char}
+  }
+
+  // Margin-left : %
+  .#{$class-margin-left-slug}-#{$i}-#{$percentage-slug} {
+    margin-left: $i#{$percentage-char}
+  }
+
+  //Margin-right : %
+  .#{$class-margin-right-slug}-#{$i}-#{$percentage-slug} {
+    margin-right: $i#{$percentage-char}
+  }
+}
+
+//
+//// Margin-bottom : %
+//// syntax : mb-55-percent = margin-bottom:55%;
+//@for $i from 1 through 100 {
+//  //.#{$class-margin-bottom-slug}-#{$i}-#{$percentage-slug} {
+//  //  margin-bottom: $i#{$percentage-char}
+//  //}
+//}
+//
+//// Margin-left : %
+//// syntax : ml-55-percent = margin-left:55%;
+//@for $i from 1 through 100 {
+//  //.#{$class-margin-left-slug}-#{$i}-#{$percentage-slug} {
+//  //  margin-left: $i#{$percentage-char}
+//  //}
+//}
+//
+////Margin-right : %
+//// syntax : mr-55-percent = margin-right:55%;
+//@for $i from 1 through 100 {
+//  //.#{$class-margin-right-slug}-#{$i}-#{$percentage-slug} {
+//  //  margin-right: $i#{$percentage-char}
+//  //}
+//}
+
+//// Padding-top : rem
+//// syntax : pt-55-rem = padding-top:5.5rem;
+//@for $i from 0.1 through 10.0 {
+//  //.#{$class-padding-top-slug}-#{$i}-#{$rem-slug} {
+//  //  padding-top: $i#{$rem-slug}
+//  //}
+//}
+//
+//// Padding-bottom : rem
+//// syntax : pb-55-rem = padding-bottom:5.5rem;
+//@for $i from 0.1 through 10.0 {
+//  //.#{$class-padding-bottom-slug}-#{$i}-#{$rem-slug} {
+//  //  padding-bottom: $i#{$rem-slug}
+//  //}
+//}
+//
+//// Padding-left : rem
+//// syntax : pl-55-rem = padding-left:5.5rem;
+//@for $i from 0.1 through 10.0 {
+//  //.#{$class-padding-left-slug}-#{$i}-#{$rem-slug} {
+//  //  padding-left: $i#{$rem-slug}
+//  //}
+//}
+//
+//
+//// Padding-right : rem
+//// syntax : pr-55-rem = padding-right:5.5rem;
+//@for $i from 0.1 through 10.0 {
+//  //.#{$class-padding-right-slug}-#{$i}-#{$rem-slug} {
+//  //  padding-right: $i#{$rem-slug}
+//  //}
+//}
+
+.pointer {
+  cursor: pointer;
+}
+
+.align-center {
+  align-items: center;
+}
+
+.hover {
+  transition: opacity .2s ease-in-out;
+
+  &:hover {
+    opacity: .8
+  }
+}
+
+.float-right {
+  float: right;
+}
+
+.float-left {
+  float: left;
+}
+
+.relative {
+  position: relative;
+}
+
+.visible {
+  //overflow: visible !important;
+}
+
+.bold {
+  font-weight: bold;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.no-info-accordion-block {
+  padding: 5% 4%;
+  position: absolute;
+}
+
+.errors-container {
+  margin-top: -1rem;
+
+  .error {
+
+  }
+}
+
+.flex {
+  display: flex !important;
+}
+
+.z-index-2 {
+  z-index: 2 !important;
+}
+
+//mixins
+.disabled-btn {
+  pointer-events: none;
+  cursor: none;
+  opacity: 0.8;
+}
+
+
+.app-progress-bar {
+  display: flex;
+  width: 100%;
+  min-width: 40%;
+  height: .3rem;
+  margin-top: .1rem;
+
+  &.thick-progress-bar {
+    height: .6rem;
+  }
+
+  .capacity {
+    position: relative;
+    width: 100%;
+
+    .green {
+      height: 100%;
+      background-color: #68bd0b;
+      border-top-left-radius: .7rem;
+      border-bottom-left-radius: .7rem;
+      position: absolute;
+      z-index: 1;
+      transition: 0.3s all;
+    }
+
+    .gray {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background-color: #d8d8d8;
+      border-radius: 1rem;
+    }
+  }
+}
+
+.read-only-mode {
+  filter: opacity(50%);
+  pointer-events: none;
+  z-index: 10;
+  cursor: not-allowed;
+}
+
+.read-only-mode-module-dialog-wrapper {
+  //opacity: 0.7;
+  pointer-events: none;
+  //z-index: 10;
+  cursor: not-allowed;
+
+  &::before {
+    content: '';
+    background-color: white;
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    opacity: 0.3;
+    z-index: 10;
+  }
+
+  //box-shadow:  rgba(255, 255, 255, 0.7) 0 0 0 100.0rem inset;
+}
+
+.enabled-on-read-only-mode {
+  pointer-events: auto;
+  opacity: 1;
+  z-index: 11;
+  //cursor: auto;
+}
+
+.white-space-pre {
+  white-space: pre;
+}
+
+.dfs-list-icon {
+  margin-left: 1rem;
+  margin-right: -3.0rem;
+}
+
+.info-error {
+  color: #006f83;
+}
+
+.no-wrap {
+  white-space: nowrap;
+}
+
+.info-block {
+  word-break: break-all;
+}
+
+.main-widget-ellipsis {
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.is-disabled-cursor {
+  cursor: auto!important;
+}
+
+[hidden] {
+  visibility: hidden!important;
+}
+
+.pointer{
+  cursor: pointer;
+}

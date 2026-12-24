@@ -1,0 +1,10 @@
+Package: pm-utils
+Version: 1.4.1-1
+Depends: libc, flock
+Source: package/utils/pm-utils
+Section: utils
+Architecture: ipq806x
+Installed-Size: 10071
+Description:  Power Managment Utilities is a small collection of scripts to
+ suspend/hibernate system that can be used to run user supplied
+ scripts on suspend and resume

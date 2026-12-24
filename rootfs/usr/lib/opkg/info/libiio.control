@@ -1,0 +1,20 @@
+Package: libiio
+Version: 0.16-1
+Depends: libc, zlib, librt, libpthread
+Source: package/libs/libiio
+License: LGPL-2.1
+LicenseFiles: COPYING.txt
+Section: libs
+Maintainer: Michael Heimpold <mhei@heimpold.de>
+Architecture: ipq806x
+Installed-Size: 20863
+Description:  libiio is used to interface to the Linux Industrial Input/Output (IIO) Subsystem.
+ The Linux IIO subsystem is intended to provide support for devices that in some
+ sense are analog to digital or digital to analog converters (ADCs, DACs). This
+ includes, but is not limited to ADCs, Accelerometers, Gyros, IMUs, Capacitance
+ to Digital Converters (CDCs), Pressure Sensors, Color, Light and Proximity Sensors,
+ Temperature Sensors, Magnetometers, DACs, DDS (Direct Digital Synthesis),
+ PLLs (Phase Locked Loops), Variable/Programmable Gain Amplifiers (VGA, PGA),
+ and RF transceivers. You can use libiio natively on an embedded Linux
+ target (local mode), or use libiio to communicate remotely to that same target
+ from a host Linux, Windows or MAC over USB or Ethernet or Serial.

@@ -1,0 +1,10 @@
+#!/home/jenkins/workspace/manifest_build/sdks/dakota/qsdk/staging_dir/target-arm_cortex-a7_uClibc-0.9.33.2_eabi/usr/bin/hostpython
+# EASY-INSTALL-ENTRY-SCRIPT: 'setuptools==20.7.0','console_scripts','easy_install'
+__requires__ = 'setuptools==20.7.0'
+import sys
+from pkg_resources import load_entry_point
+
+if __name__ == '__main__':
+    sys.exit(
+        load_entry_point('setuptools==20.7.0', 'console_scripts', 'easy_install')()
+    )

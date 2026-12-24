@@ -1,0 +1,8 @@
+Package: python-cryptography
+Version: 2.0.3-1
+Depends: libc, python, python-setuptools
+Source: package/utils/python-cryptography
+Section: language-python
+Architecture: ipq806x
+Installed-Size: 83287
+Description:  Various helpers to pass trusted data to untrusted environments and back.

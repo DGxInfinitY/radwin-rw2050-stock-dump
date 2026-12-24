@@ -1,0 +1,60 @@
+#!/bin/sh
+
+net_cfg_arg1=$1
+net_cfg_arg2=$2
+net_cfg_args=$#
+
+net_cfg_status=0
+if [ $net_cfg_args -eq 1 ]; then
+	if [ "$1" = "-h" ]; then
+		echo "Usage:"
+		echo "   ./NET_CFG [copy_num] - prints Flash configuration"
+		echo "   copy_num - 0/1 (default is 0)"
+		echo
+		echo "Return Values:"
+		echo "   0 - can read from flash"
+		echo "   1 - can't read from flash"
+		echo "   2 - SUM Corrupted"
+		exit
+	fi
+fi
+
+DIR=$(dirname "$0"); DIR=$(eval "cd \"$DIR\" && pwd")
+. $DIR/FL_UTILS.sh
+
+echo Reading Network Configuration from flash
+
+# in case we had a parametr and it said to check the alternative block
+if [ $net_cfg_args -ge 1 -a $net_cfg_arg1 -eq 1 ]; then
+	read_from_offset=$ART_IP_ALT_START
+else
+	read_from_offset=$ART_IP_MAIN_START
+fi
+
+# Lets get the raw flash into a file
+file_create_from_flash_tr /dev/$ART_MTDBLOCK $read_from_offset $ART_IP_SIZE /tmp/net_cfg.flash
+file_res=$?
+
+if [ $file_res -eq 0 ]; then
+	echo Read succeed
+	
+	# print content of the flash from prepared file
+	# copy the content of flash to user-defined file (if need)
+	if [ $net_cfg_args -eq 2 ]; then
+		file_csum_test /tmp/net_cfg.flash $net_cfg_arg2
+	else
+		file_csum_test /tmp/net_cfg.flash
+	fi
+
+	if [ $? -ne 0 ]; then
+		net_cfg_status=2
+	fi
+	# remove file 
+	rm -rf /tmp/net_cfg.flash
+	
+else
+	echo Can not read data from flash
+	net_cfg_status=1
+fi
+
+return $net_cfg_status

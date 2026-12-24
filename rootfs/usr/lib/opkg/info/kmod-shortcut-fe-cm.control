@@ -1,0 +1,8 @@
+Package: kmod-shortcut-fe-cm
+Version: 3.14.43+g0fde5bf-1
+Depends: kernel (=3.14.43-1-daafb31db719c2a6aebe1e757c7c737d), kmod-ipt-conntrack, kmod-shortcut-fe, kmod-ipv6
+Source: qca/feeds/shortcut-fe/shortcut-fe
+Section: kernel
+Architecture: ipq806x
+Installed-Size: 5605
+Description:  Kernel driver for SFE

@@ -1,0 +1,10 @@
+Package: procd
+Version: 2015-01-25-b6777a45becef915d6a99f01e044ad508bb278c6
+Depends: libc, ubusd, ubus, libjson-script, ubox, libubox
+Source: package/system/procd
+License: GPLv2
+Section: base
+Maintainer: John Crispin <blogic@openwrt.org>
+Architecture: ipq806x
+Installed-Size: 31226
+Description:  OpenWrt system process manager

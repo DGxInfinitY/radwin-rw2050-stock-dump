@@ -1,0 +1,17 @@
+
+config wifi-device 'wifi0'
+	option type 'qcawifi'
+	option hwmode '11ng'
+	option channel '6'
+	option txpower '15'
+	option disabled '0'
+
+config wifi-iface
+	option device 'wifi0'
+	option network 'wan'
+	option mode 'ap'
+	option encryption 'psk2+ccmp'
+	option key 'wireless'
+	option isolate '1'
+	option ssid 'R-P21160IC00Y00121'
+

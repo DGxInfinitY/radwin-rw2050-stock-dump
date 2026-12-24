@@ -1,0 +1,69 @@
+{
+  "pre-bands": 
+  {
+    "numOfSubBands":            { "object": 39936, "attr": 990,  "index": 0, "deviceModes": ["HSU_ALL"], "SwCapabilities": [], "name": "numOfSubBands"},
+    "currentfrequencyBandId":   { "object": 36608, "attr": 958,  "index": 0, "deviceModes": ["HSU_ALL"], "SwCapabilities": [], "name": "currentfrequencyBandId"}  
+  },
+  "bands": 
+  {
+    "bandsData": 
+    [
+      {
+        "subBandIndex":             { "object": 39936, "attr": 996,  "index": 0, "deviceModes": ["HSU_ALL"], "SwCapabilities": [], "name": "subBandIndex"},
+        "subBandfrequencyBandId":   { "object": 39936, "attr": 1059, "index": 0, "deviceModes": ["HSU_ALL"], "SwCapabilities": [], "name": "subBandfrequencyBandId"},
+        "subBandDescription":       { "object": 39936, "attr": 1304, "index": 0, "deviceModes": ["HSU_ALL"], "SwCapabilities": [], "name": "subBandDescription"},
+        "subBandId":                { "object": 39936, "attr": 987,  "index": 0, "deviceModes": ["HSU_ALL"], "SwCapabilities": [], "name": "subBandId"},
+        "subBandDfsState":          { "object": 39936, "attr": 1448, "index": 0, "deviceModes": ["HSU_ALL"], "SwCapabilities": [], "name": "subBandDfsState"},
+        "subBandFreqResolution":    { "object": 39936, "attr": 1446, "index": 0, "deviceModes": ["HSU_ALL"], "SwCapabilities": [], "name": "subBandFreqResolution"}, 
+        "subBandEnabled":           { "object": 39936, "attr": 991,  "index": 0, "deviceModes": ["HSU_ALL"], "SwCapabilities": [], "name": "subBandEnabled"} 
+      }
+    ]
+  },
+  "current-band": 	   
+  {
+    "minFreq": 		         { "object": 39936, "attr": 1440, "index": 0, "deviceModes": ["HSU_ALL"], "SwCapabilities": [], "name": "subBandMinFreq"},
+    "maxFreq": 		         { "object": 39936, "attr": 1441, "index": 0, "deviceModes": ["HSU_ALL"], "SwCapabilities": [], "name": "subBandMaxFreq"},
+    "resolution": 	       { "object": 39936, "attr": 1446, "index": 0, "deviceModes": ["HSU_ALL"], "SwCapabilities": [], "name": "subBandResolution"},
+    "sectorChannelBW": 	   { "object": 36608, "attr": 1298, "index": 0, "deviceModes": ["HSU_ALL"], "SwCapabilities": [], "name": "sectorChannelBW"},
+    "channelAdminState5":  { "object": 39936, "attr": 1434, "index": 0, "deviceModes": ["HSU_ALL"], "SwCapabilities": [], "name": "channelAdminState5"},
+    "channelAdminState10": { "object": 39936, "attr": 1435, "index": 0, "deviceModes": ["HSU_ALL"], "SwCapabilities": [], "name": "channelAdminState10"},
+    "channelAdminState20": { "object": 39936, "attr": 1436, "index": 0, "deviceModes": ["HSU_ALL"], "SwCapabilities": [], "name": "channelAdminState20"},
+    "channelAdminState40": { "object": 39936, "attr": 1437, "index": 0, "deviceModes": ["HSU_ALL"], "SwCapabilities": [], "name": "channelAdminState40"},
+    "channelAdminState80": { "object": 39936, "attr": 1677, "index": 0, "deviceModes": ["HSU_ALL"], "SwCapabilities": [], "name": "channelAdminState80"},
+    "channelAdminState7":  { "object": 39936, "attr": 1872, "index": 0, "deviceModes": ["HSU_ALL"], "SwCapabilities": [], "name": "channelAdminState7"},
+    "channelAdminState14": { "object": 39936, "attr": 1873, "index": 0, "deviceModes": ["HSU_ALL"], "SwCapabilities": [], "name": "channelAdminState14"}
+  },
+  "alarms-local-hsu": 
+  {
+    "alarmsData":
+    [
+      {
+        "rawDateTime":  { "object": 9728, "attr": 762, "index": 0, "deviceModes": ["HSU_ALL"], "SwCapabilities": [], "name": "rawDateTime"},
+        "message":      { "object": 9728, "attr": 763, "index": 0, "deviceModes": ["HSU_ALL"], "SwCapabilities": [], "name": "message"},
+        "severity":     { "object": 9728, "attr": 757, "index": 0, "deviceModes": ["HSU_ALL"], "SwCapabilities": [], "name": "severity"},
+        "interface":    { "object": 9728, "attr": 759, "index": 0, "deviceModes": ["HSU_ALL"], "SwCapabilities": [], "name": "interface"}
+      }  
+    ],
+    "upTime":      { "object": 8960, "attr": 535, "index": 0, "deviceModes": ["ALL"], "SwCapabilities": [], "name": "upTime" }
+  },
+  "events": 
+  {
+    "eventsData": 
+    [
+      {
+        "index":       { "object": 9728, "attr": 1008, "index": 0, "deviceModes": ["ALL"], "SwCapabilities": [], "name": "dateTime"},
+        "rawDateTime": { "object": 9728, "attr": 1009, "index": 0, "deviceModes": ["ALL"], "SwCapabilities": [], "name": "dateTime"},
+        "message":     { "object": 9728, "attr": 1010, "index": 0, "deviceModes": ["ALL"], "SwCapabilities": [], "name": "message"},
+        "severity":    { "object": 9728, "attr": 1011, "index": 0, "deviceModes": ["ALL"], "SwCapabilities": [], "name": "severity"},
+        "interface":   { "object": 9728, "attr": 1012, "index": 0, "deviceModes": ["ALL"], "SwCapabilities": [], "name": "interface"}
+      }
+    ],
+    "upTime": { "object": 8960, "attr": 535, "index": 0, "deviceModes": ["ALL"] , "SwCapabilities": [] }
+  },
+  "change-communities": 
+  {
+    "readCommunity":      { "object": 8960, "attr": 649, "index": 0, "deviceModes": ["ALL"] , "SwCapabilities": [], "name": "readCommunity"},
+    "readWriteCommunity": { "object": 8960, "attr": 650, "index": 0, "deviceModes": ["ALL"] , "SwCapabilities": [], "name": "readWriteCommunity"},
+    "trapCommunity":      { "object": 8960, "attr": 651, "index": 0, "deviceModes": ["ALL"] , "SwCapabilities": [], "name": "trapCommunity"}    
+  } 
+}

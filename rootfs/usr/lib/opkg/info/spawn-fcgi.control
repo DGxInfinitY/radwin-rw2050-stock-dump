@@ -1,0 +1,8 @@
+Package: spawn-fcgi
+Version: 1.6.3-1
+Depends: libc
+Source: qca/feeds/oldpackages/net/spawn-fcgi
+Section: net
+Architecture: ipq806x
+Installed-Size: 5554
+Description:  spawn-fcgi is used to spawn fastcgi applications

@@ -1,0 +1,10 @@
+Package: python-openssl
+Version: 2.7.3-2
+Depends: libc, python-mini, libopenssl
+Source: qca/feeds/oldpackages/lang/python
+License: PSF
+LicenseFiles: LICENSE Modules/_ctypes/libffi_msvc/LICENSE Modules/_ctypes/darwin/LICENSE Modules/_ctypes/libffi/LICENSE Modules/_ctypes/libffi_osx/LICENSE Tools/pybench/LICENSE
+Section: lang
+Architecture: ipq806x
+Installed-Size: 11076
+Description:  Python support for OpenSSL

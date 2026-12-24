@@ -1,0 +1,9 @@
+Package: map-t
+Version: 1
+Depends: libc, map, kmod-nat46
+Source: feeds/routing/nat46
+Section: net
+Maintainer: Steven Barth <cyrus@openwrt.org>
+Architecture: ipq806x
+Installed-Size: 106
+Description:  MAP-T configuration support

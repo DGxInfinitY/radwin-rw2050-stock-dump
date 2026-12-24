@@ -1,0 +1,8 @@
+Package: kmod-qca-nss-macsec
+Version: 3.14.43+g1a40c67-1
+Depends: kernel (=3.14.43-1-daafb31db719c2a6aebe1e757c7c737d), kmod-qca-nss-drv, libpthread, libc
+Source: package/kernel/qca-nss-macsec
+Section: kernel
+Architecture: ipq806x
+Installed-Size: 61090
+Description:  Kernel driver for NSS macsec

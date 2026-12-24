@@ -1,0 +1,54 @@
+@font-face {
+  font-family: 'app-icons';
+  src: url('./assets/radar-fonts/icomoon.eot?uemcfy');
+  src: url('./assets/radar-fonts/icomoon.eot?uemcfy#iefix') format('embedded-opentype'),
+  url('./assets/radar-fonts/icomoon.ttf?uemcfy') format('truetype'),
+  url('./assets/radar-fonts/icomoon.woff?uemcfy') format('woff'),
+  url('./assets/radar-fonts/icomoon.svg?uemcfy#icomoon') format('svg');
+  font-weight: normal;
+  font-style: normal;
+}
+
+[class^="icon-"], [class*=" icon-"] {
+  /* use !important to prevent issues with browser extensions that change fonts */
+  font-family: 'app-icons' !important;
+  speak: none;
+  font-style: normal;
+  font-weight: normal;
+  font-variant: normal;
+  text-transform: none;
+  line-height: 1;
+
+
+  /* Better Font Rendering =========== */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.icon-no-radar .path1:before {
+  content: "\e900";
+  color: rgb(36, 36, 36);
+}
+
+.icon-no-radar .path2:before {
+  content: "\e901";
+  margin-left: -1.2998046875em;
+  color: rgb(0, 0, 0);
+}
+
+.icon-wifi .path1:before {
+  content: "\e902";
+  color: rgb(0, 0, 0);
+}
+
+.icon-wifi .path2:before {
+  content: "\e903";
+  margin-left: -1.3076171875em;
+  color: rgb(255, 209, 44);
+}
+
+.icon-wifi .path3:before {
+  content: "\e904";
+  margin-left: -1.3076171875em;
+  color: rgb(0, 0, 0);
+}

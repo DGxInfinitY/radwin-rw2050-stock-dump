@@ -1,0 +1,3 @@
+/etc/init.d/dhcrelay4
+/etc/init.d/dhcrelay6
+/usr/sbin/dhcrelay

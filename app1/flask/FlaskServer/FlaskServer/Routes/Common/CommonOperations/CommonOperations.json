@@ -1,0 +1,9 @@
+{
+  "spectrum-survey-static":
+    {
+      "height":       { "object": 36608, "attr": 2346, "index": 0,                        "deviceModes": ["HBS_TVWS", "HSU_TVWS"], "name": "height"},
+      "antennaGain":  { "object": 36864, "attr": 918,  "index": 0, "attrType": "CARRIER", "deviceModes": ["ALL"],                  "name": "antennaGain"},
+      "cableLoss":    { "object": 36864, "attr": 919,  "index": 0, "attrType": "CARRIER", "deviceModes": ["ALL"],                  "name": "cableLoss"},
+      "azimuth":      { "object": 36608, "attr": 1392, "index": 0,                        "deviceModes": ["ALL"],                  "name": "azimuth"}
+    }
+}

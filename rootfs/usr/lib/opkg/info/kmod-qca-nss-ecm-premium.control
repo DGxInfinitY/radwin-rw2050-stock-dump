@@ -1,0 +1,8 @@
+Package: kmod-qca-nss-ecm-premium
+Version: 3.14.43+g32b6d9d-1
+Depends: kernel (=3.14.43-1-daafb31db719c2a6aebe1e757c7c737d), kmod-qca-nss-drv, iptables-mod-extra, kmod-ipt-conntrack, kmod-ipv6, kmod-shortcut-fe-drv, kmod-l2tp, kmod-pppol2tp, kmod-bonding, kmod-pptp, kmod-qca-hyfi-bridge
+Source: package/kernel/qca-nss-ecm
+Section: kernel
+Architecture: ipq806x
+Installed-Size: 163423
+Description:  QCA NSS Enhanced Connection Manager (ECM) (with premium features)

@@ -1,0 +1,103 @@
+
+config interface 'loopback'
+	option ifname 'lo'
+	option proto 'static'
+	option ipaddr '127.0.0.1'
+	option netmask '255.0.0.0'
+
+config globals 'globals'
+	option ula_prefix 'auto'
+
+config interface 'lan'
+	option type 'bridge'
+	option ifname 'eth0 rdwair0'
+	option macaddr '00:15:67:91:c7:0b'
+
+config interface 'wan'
+	option ifname 'eth1'
+	option type 'bridge'
+	option proto 'static'
+	option netmask '255.255.255.0'
+	option ip6assign '60'
+	option ipaddr '192.168.1.1'
+	option disabled '0'
+
+config switch
+	option name 'switch0'
+	option reset '1'
+	option enable_vlan '1'
+
+config switch_ext
+	option device 'switch0'
+	option name 'QosPtMode'
+	option port_id '1'
+	option mode 'dscp'
+	option status 'enable'
+
+config switch_ext
+	option device 'switch0'
+	option name 'QosPtMode'
+	option port_id '2'
+	option mode 'dscp'
+	option status 'enable'
+
+config switch_ext
+	option device 'switch0'
+	option name 'QosPtMode'
+	option port_id '3'
+	option mode 'dscp'
+	option status 'enable'
+
+config switch_ext
+	option device 'switch0'
+	option name 'QosPtMode'
+	option port_id '4'
+	option mode 'dscp'
+	option status 'enable'
+
+config switch_ext
+	option device 'switch0'
+	option name 'QosPtMode'
+	option port_id '5'
+	option mode 'dscp'
+	option status 'enable'
+
+config switch_ext
+	option device 'switch0'
+	option name 'RatePortPolicer'
+	option port_id '5'
+	option combine_enable 'no'
+	option byte_based 'no'
+	option couple_flag 'no'
+	option color_aware 'no'
+	option deficit_flag 'yes'
+	option c_bucket_enable 'yes'
+	option cir '8000'
+	option cbs '1000'
+	option c_rate_flag '0xfe'
+	option c_meter_interval '1ms'
+	option e_bucket_enable 'yes'
+	option eir '1000'
+	option ebs '1000'
+	option e_rate_flag '0xfe'
+	option e_meter_interval '1ms'
+
+config interface 'mng_addr'
+	option proto 'static'
+	option netmask '255.255.255.0'
+	option ifname '@lan'
+	option ip6assign '60'
+	option ip6addr '::b/64'
+	option ip6gw '::a'
+	option ipaddr '192.168.100.81'
+	option gateway '192.168.100.1'
+
+config interface 'mng_vlan'
+	option ifname '@lan.1000'
+	option auto '0'
+
+config switch_vlan
+	option device 'switch0'
+	option vlan '1'
+	option ports '0t 5'
+

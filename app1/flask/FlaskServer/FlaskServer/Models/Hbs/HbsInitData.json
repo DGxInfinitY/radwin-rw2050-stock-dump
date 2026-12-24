@@ -1,0 +1,24 @@
+{
+    "radius-service-categories":
+    {
+        "entries":
+        [
+            {
+                "categoryIndex":     { "object": 36352, "attr": 1808, "index": 0, "deviceModes": ["HBS_SECTOR", "HBS_TVWS"], "SwCapabilities": [], "name": "categoryIndex"},
+                "categoryName":      { "object": 36352, "attr": 1809, "index": 0, "deviceModes": ["HBS_SECTOR", "HBS_TVWS"], "SwCapabilities": [], "name": "categoryName"}
+            } 
+        ]
+    },
+    "auth-data":
+    {
+        "userAuthenticationMode":   { "object": 50176, "attr": 2006, "index": 0, "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "userAuthenticationMode"},
+        "authenticationWhiteList":
+        [
+            {
+                "ipAddress":    { "object": 50176, "attr": 1993, "index": 1, "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "authenticationWhiteList"},
+                "subnetMask":   { "object": 50176, "attr": 1994, "index": 1, "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "subnetMask"}
+            }
+        ]
+    }
+   
+}

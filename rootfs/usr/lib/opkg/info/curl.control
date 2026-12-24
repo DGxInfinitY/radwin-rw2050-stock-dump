@@ -1,0 +1,11 @@
+Package: curl
+Version: 7.60.0-3
+Depends: libc, libcurl
+Source: qca/feeds/oldpackages/libs/curl
+License: MIT
+LicenseFiles: COPYING
+Section: net
+Maintainer: Imre Kaloz <kaloz@openwrt.org>
+Architecture: ipq806x
+Installed-Size: 52296
+Description:  A client-side URL transfer utility

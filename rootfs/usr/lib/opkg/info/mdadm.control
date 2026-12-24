@@ -1,0 +1,9 @@
+Package: mdadm
+Version: 3.2.5-1
+Depends: libc
+Source: package/utils/mdadm
+Section: utils
+Maintainer: Felix Fietkau <nbd@openwrt.org>
+Architecture: ipq806x
+Installed-Size: 128674
+Description:  A tool for managing Linux Software RAID arrays.

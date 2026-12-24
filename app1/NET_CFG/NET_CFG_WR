@@ -1,0 +1,80 @@
+#!/bin/sh
+
+status=1
+help_print() {
+	echo "Usage:"
+	echo "   ./NET_CFG_WR <file> - write row config file to both copies"
+	echo "   file - file name of the text data file"
+	echo " 	 return value "
+	echo "	 0 on success 1 on failure"
+	echo "Note: for more details of file format see internal servers"
+
+	exit
+}
+
+if [ $# -eq 1 ]; then
+	if [ "$1" = "-h" ]; then
+		help_print
+	fi
+fi
+
+if [ $# -eq 0 ]; then
+	help_print
+fi
+
+DIR=$(dirname "$0"); DIR=$(eval "cd \"$DIR\" && pwd")
+
+. $DIR/FL_UTILS.sh
+
+# Write the information in the specified file into the 2 Blocks in flash 
+# with the chesum
+file_write_to_flash_tr /dev/$ART_MTDBLOCK $ART_IP_MAIN_START $1
+result1=$?
+file_write_to_flash_tr /dev/$ART_MTDBLOCK $ART_IP_ALT_START $1
+result2=$?
+
+if [ $result1 -ne 0 -o $result2 -ne 0 ]; then
+	echo ">>> Error writing to flash. Block[1] res: $result1 Block[2] res: $result2"
+
+else
+	# Now we would like to ensure that we wrote the information correctly 
+	# by getting it.
+
+	# Read information from FLASH into specified files (raw)
+	file_create_from_flash_tr /dev/$ART_MTDBLOCK $ART_IP_MAIN_START $ART_IP_SIZE /tmp/fl_read_ip1.txt
+	file_create_from_flash_tr /dev/$ART_MTDBLOCK $ART_IP_ALT_START $ART_IP_SIZE /tmp/fl_read_ip2.txt
+
+	# Retrieve the saved text information and check the information integrity
+	# Copy only the text information to specified files (without the checksum line)
+	file_csum_test /tmp/fl_read_ip1.txt /tmp/csum_read_ip1.txt
+	file_csum_test /tmp/fl_read_ip2.txt /tmp/csum_read_ip2.txt
+
+	# Calculate the Checksums of the retrieved info and original file burned
+	local file1_csum=`md5sum /tmp/csum_read_ip1.txt | cut -d ' ' -f1`
+	local file2_csum=`md5sum /tmp/csum_read_ip1.txt | cut -d ' ' -f1`
+	local OrgFile_csum=`md5sum $1 | cut -d ' ' -f1`
+	
+	# They should all match otherwise report an error
+	if [ "$file1_csum" != "$file2_csum" -o "$file1_csum" != "$OrgFile_csum" ]; then
+		status=1
+		echo ">>> Error in testing checksums:"
+		echo ">>> Csum original: $OrgFile_csum"
+		echo ">>> Csum Bank[1]: $file1_csum"
+		echo ">>> Csum Bank[2]: $file2_csum"
+	else
+		status=0
+	fi
+
+fi 
+
+rm -rf /tmp/fl_read_ip*
+rm -rf /tmp/csum_read_ip*
+
+return $status
+
+
+
+
+
+
+

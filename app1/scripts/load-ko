@@ -1,0 +1,206 @@
+
+config_gpios()
+{
+	is_gps_revision
+	if [ $? -ne 0 ]; then
+		# Serial GPIOs for Wifi
+		devmem 0x1008000 32 0x0000020C
+		devmem 0x1009000 32 0x0000020C
+	else
+		# Set GPS
+		devmem 0x1017000 32 0x200
+		devmem 0x1017004 32 0x0
+		devmem 0x1017004 32 0x2
+	fi
+
+	# Integrated antenna switching
+	devmem 0x1034000 32 0x200 
+	devmem 0x1034004 32  0 
+
+	devmem 0x1036000 32 0x200 
+	devmem 0x1036004 32  2 
+
+	# Set DCA (digital attenuator) to 0 attenuation
+	# done in application and not for TVWS
+	#devmem 0x103D000 32 0x200 
+	#devmem 0x1044000 32 0x200 
+	#devmem 0x103D004 32  0 
+	#devmem 0x1044004 32  0 
+
+	# SPI GPIOS
+	# CLK
+	devmem 0x0102c000 32 0x200
+	# ENX
+	devmem 0x0102d000 32 0x200
+	# DATA
+	devmem 0x0102e000 32 0x200
+}
+
+config_lattice_fpga_hw()
+{
+	echo "Adding Lattice FPGA kernel support"
+	FPGA_BIN_FILE=/flashVolume/flashDisk/HighLink/Bin/ODU_lattice.rbf
+	if [ ! -f ${FPGA_BIN_FILE} ]; then
+		mkdir -p `dirname ${FPGA_BIN_FILE}`
+		rm ${FPGA_BIN_FILE}
+		ln -s /app/firmware/fpga/ODU_lattice.rbf ${FPGA_BIN_FILE}
+		sync
+		sleep 1
+	fi
+	insmod /app/odu-ko/rdw_qpic_lcd.ko
+	echo "Loading Fpga"
+	/app/firmware/fpga/load-fpga ${FPGA_BIN_FILE}
+	insmod /app/odu-ko/rdw-fpga.ko
+}
+
+get_fpga_revision()
+{
+    HW_cap=`uci get vendor.hw_rev.HW_Cap`
+    HW_cap=$((HW_cap)) 2> /dev/null
+    if [ $? -ne 0 ]; then
+        return 1
+    fi	    
+    FPGA_ID=$(( (HW_cap & 0x18000) >> 15))
+    return $((FPGA_ID))
+}
+
+config_common_hw()
+{
+	cd /app/
+	# Put Rx/Tx Interrupt accross NRT Cores
+	echo '0' > /proc/irq/97/smp_affinity_list 
+	echo '0' > /proc/irq/98/smp_affinity_list 
+	echo '0' > /proc/irq/99/smp_affinity_list 
+	echo '0' > /proc/irq/100/smp_affinity_list 
+	echo '0' > /proc/irq/101/smp_affinity_list 
+	echo '0' > /proc/irq/102/smp_affinity_list 
+	echo '0' > /proc/irq/103/smp_affinity_list 
+	echo '0' > /proc/irq/104/smp_affinity_list 
+	echo '0' > /proc/irq/105/smp_affinity_list 
+	echo '0' > /proc/irq/106/smp_affinity_list 
+	echo '0' > /proc/irq/107/smp_affinity_list 
+	echo '0' > /proc/irq/108/smp_affinity_list 
+	echo '0' > /proc/irq/109/smp_affinity_list 
+	echo '0' > /proc/irq/110/smp_affinity_list 
+	echo '0' > /proc/irq/111/smp_affinity_list 
+	echo '0' > /proc/irq/112/smp_affinity_list 
+	echo '3' > /proc/irq/113/smp_affinity_list 
+	echo '3' > /proc/irq/114/smp_affinity_list 
+	echo '3' > /proc/irq/115/smp_affinity_list 
+	echo '0' > /proc/irq/272/smp_affinity_list 
+	echo '0' > /proc/irq/274/smp_affinity_list 
+	echo '0' > /proc/irq/276/smp_affinity_list 
+	echo '0' > /proc/irq/278/smp_affinity_list 
+	insmod odu-ko/rdw_membuf.ko
+	#insmod odu-ko/ethr_drv.ko
+	insmod odu-ko/ethr_drv.ko ethr_mtu=2048
+	insmod odu-ko/rt_timer.ko
+
+    config_gpios
+
+	#Put the Serial interrupt on core #3
+	echo 8 > /proc/irq/139/smp_affinity
+
+	#create tap0 interface
+	tap="tap0" 
+	tunctl
+
+	ifconfig eth0 mtu 2048
+	ifconfig $tap 0.0.0.0 promisc up 
+	ubus call network reload
+
+	insmod odu-ko/rt_ath10k.ko uart_print=1
+	insmod odu-ko/nrt_gyro.ko
+	mknod /dev/gyro_dev c 233 0
+	insmod odu-ko/rt_inter_mit.ko VersionNumber=2 TimerCore=2
+	insmod odu-ko/ptp_ts_collector.ko StatisticsMode=1 TimerCore=3 PtpWindowWidth=1
+
+	# Check if interface is created and added to bridge
+	if_var1=$(brctl show br-lan | grep $tap | sed 's/^[ \t]*//')
+	if_var2=$(ifconfig | grep $tap | cut -d ' ' -f1)
+	if_var3=$(lsmod | grep ethr_drv | cut -d ' ' -f1 | grep ethr_drv)
+
+	if [ $if_var3 ] && ([ -z $if_var1 ] || [ -z $if_var2 ]); then
+	   # Air interface is not in bridge reconfigure network
+	   echo "Interface was not added to bridge at network reload. Retrying..." > /tmp/startup.txt
+	   logger -t load-ko -p user.warning "Interface was not added to bridge at network reload. Retrying..."
+	   ifconfig $tap 0.0.0.0 promisc up
+	   ubus call network reload 
+
+	   # Wait to complete network reload
+	   sleep 1
+
+	   # check again
+	   if_var1=$(brctl show br-lan | grep $tap | sed 's/^[ \t]*//')
+
+	   if [ -z $if_var1 ]; then
+	      echo "Interface is not added to bridge by network reload. Adding manually..." >> /tmp/startup.txt
+	      logger -t load-ko -p user.warning "Interface is not added to bridge by network reload. Adding manually..."
+	      ifconfig $tap 0.0.0.0 promisc up
+	      brctl addif br-lan $tap
+	   fi         
+	fi
+	sleep 2
+	ifconfig br-lan mtu 1500
+	
+	# Check if HW support lattice fpga
+	get_fpga_revision  
+	if [ $? -eq 2 ]; then
+		config_lattice_fpga_hw
+	fi
+	
+}
+
+is_gps_revision()
+{
+    HW_cap=`uci get vendor.hw_rev.HW_Cap`
+    HW_cap=$((HW_cap)) 2> /dev/null
+    if [ $? -ne 0 ]; then
+        return 1
+    fi	    
+    GPS_Exist=$(( (HW_cap & 0x400) >> 10))
+    if [ $((GPS_Exist)) == 1 ]; then
+        return 0
+    else
+        return 1
+    fi
+}
+
+config_tvws_hw()
+{
+    #return iiod after development phase
+	#/etc/init.d/iiod disable 2> /dev/null	
+	get_fpga_revision
+	if [ $? -ne 1 ]; then
+		echo "Not TVWS device, not adding modules"
+		return
+	fi
+
+	echo "Adding TVWS modules"
+	FPGA_BIN_FILE=/flashVolume/flashDisk/HighLink/Bin/ODU_altera.rbf
+	if [ ! -f ${FPGA_BIN_FILE} ]; then
+		mkdir -p `dirname ${FPGA_BIN_FILE}`
+		rm ${FPGA_BIN_FILE}
+		ln -s /app/firmware/fpga/ODU_altera.rbf ${FPGA_BIN_FILE}
+		sync
+		sleep 1
+	fi
+	insmod /app/odu-ko/rdw_qpic_lcd.ko
+	echo "Loading Fpga"
+	/app/firmware/fpga/load-fpga ${FPGA_BIN_FILE}
+	insmod /app/odu-ko/rdw-fpga.ko
+	insmod /app/odu-ko/rdw-spi.ko
+	insmod /app/odu-ko/ad9361_drv.ko
+	
+    #remove iiod after development phase
+	/etc/init.d/iiod restart 2> /dev/null	
+}
+
+main()
+{
+	config_common_hw
+
+	config_tvws_hw
+}
+
+main $@

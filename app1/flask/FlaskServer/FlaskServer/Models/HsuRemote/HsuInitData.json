@@ -1,0 +1,16 @@
+{
+    "sysObjectId":       { "object": 8960,  "attr": 534,  "index": 0, "deviceModes": ["HSU_REMOTE"], "SwCapabilities": [], "name": "sysObjectId"},
+    "agentMajorVersion": { "object": 9728,  "attr": 691,  "index": 0, "deviceModes": ["HSU_REMOTE"], "SwCapabilities": [], "name": "agentMajorVersion"},
+    "agentMinorVersion": { "object": 9728,  "attr": 692,  "index": 0, "deviceModes": ["HSU_REMOTE"], "SwCapabilities": [], "name": "agentMinorVersion"},
+    "numOfLanPorts":     { "object": 36352, "attr": 718,  "index": 0, "deviceModes": ["HSU_REMOTE"], "SwCapabilities": [], "name": "numOfLanPorts"},
+    "swVersion":         { "object": 2560,  "attr": 194,  "index": 0, "deviceModes": ["HSU_REMOTE"], "SwCapabilities": [], "name": "swVersion"},
+    "gpsStatus":         { "object": 40960, "attr": 1581, "index": 0, "deviceModes": ["HSU_REMOTE"], "SwCapabilities": [], "name": "gpsStatus"},
+    "hsuType":           { "object": 36864, "attr": 1384, "index": 0, "deviceModes": ["HSU_REMOTE"], "SwCapabilities": [], "name": "hsuType"},
+    "hsuLevel":          { "object": 36864, "attr": 1385, "index": 0, "deviceModes": ["HSU_REMOTE"], "SwCapabilities": [], "name": "hsuLevel"},
+    "ipParamsConfig":    { "object": 2560,  "attr": 874,  "index": 0, "deviceModes": ["HSU_REMOTE"], "SwCapabilities": [], "name": "ipParamsConfig"},
+    "linkMode":          { "object": 2560,  "attr": 1528, "index": 0, "deviceModes": ["HSU_REMOTE"], "SwCapabilities": [], "name": "linkMode" },
+    "productName":       { "object": 36608, "attr": 870 , "index": 0, "deviceModes": ["HSU_REMOTE"], "SwCapabilities": [], "name": "productName" },
+    "ipStack":           { "object": 2560,  "attr": 1611, "index": 0, "deviceModes": ["HSU_REMOTE"], "SwCapabilities": [], "name": "ipStack"},
+    "upTime":            { "object": 8960,  "attr": 535,  "index": 0, "deviceModes": ["HSU_REMOTE"], "SwCapabilities": [], "name": "upTime"},
+    "actualConnectMode": { "object": 36608, "attr": 1551, "index": 0, "deviceModes": ["HSU_REMOTE"], "SwCapabilities": [], "name": "actualConnectMode"}
+} 

@@ -1,0 +1,15 @@
+#!/bin/ash
+
+LOGIN_OPT=--login
+
+if [[ -n "${SSH_CONNECTION}" ]] ; then
+    if [[ -f /var/run/sservice.blocked ]] ; then
+        exit 1
+    fi
+    if [[ -z "${SSH_TTY}" ]] ; then
+        LOGIN_OPT=
+    fi
+fi
+
+exec /bin/ash ${LOGIN_OPT} "$@"
+

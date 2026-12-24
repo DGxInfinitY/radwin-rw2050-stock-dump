@@ -1,0 +1,14 @@
+Package: libnetsnmp
+Version: 5.4.2.1-5
+Depends: libc, libelf1, libopenssl
+Source: qca/feeds/oldpackages/net/net-snmp
+Section: libs
+Architecture: ipq806x
+Installed-Size: 331627
+Description:  Simple Network Management Protocol (SNMP) is a widely used protocol for
+ monitoring the health and welfare of network equipment (eg. routers),
+ computer equipment and even devices like UPSs. Net-SNMP is a suite of
+ applications used to implement SNMP v1, SNMP v2c and SNMP v3 using both
+ IPv4 and IPv6.
+ .
+ This package contains shared libraries, needed by other programs.

@@ -1,0 +1,33 @@
+$hover-color : #EFEFEF;
+$light-hover-color :#e7fbfb;
+$transition : background-color .2s ease-in-out;
+.form-additional ,
+.filter-container ,
+.sub-navigator-item ,
+.form-additional
+{
+  transition: $transition;
+  &:hover{
+    background-color:$hover-color;
+  }
+}
+.header-btn{
+  cursor: pointer!important;
+  transition: $transition;
+  &:hover{
+    background-color:$light-hover-color;
+  }
+}
+.not-hover{
+  &:hover{
+    background-color: inherit;
+  }
+}
+
+.column-filter-container{
+  .filter-container{
+    &:hover{
+      background-color: inherit;
+    }
+  }
+}

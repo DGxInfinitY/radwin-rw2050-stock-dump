@@ -1,0 +1,119 @@
+filters:
+  flows_filter:
+    (): radwin_logging.radwin_logging_filters.FlowsFilter
+    active_flows_list: []
+formatters:
+  brief: {format: '%(message)s'}
+  precise: {datefmt: '%Y-%m-%d %H:%M:%S', format: '%(asctime)s %(levelname)-8s %(name)-8s
+      : %(message)s'}
+handlers:
+  console:
+    class: logging.StreamHandler
+    filters: [flows_filter]
+    formatter: precise
+    level: DEBUG
+    stream: ext://sys.stdout
+  local_file:
+    backupCount: 1
+    class: logging.handlers.RotatingFileHandler
+    delay: 1
+    filename: /tmp/services.log
+    filters: [flows_filter]
+    formatter: precise
+    level: DEBUG
+    maxBytes: 500000
+  socket:
+    class: logging.handlers.SocketHandler
+    filters: [flows_filter]
+    host: localhost
+    level: DEBUG
+    port: 9992
+  itho_trace:
+    class: logging.handlers.RotatingFileHandler
+    filename: /tmp/rdw-itho-trace.log
+    formatter: precise
+    delay: 1
+    maxBytes: 100000
+    backupCount: 1
+    level: DEBUG
+  flask_logs:
+    class: logging.handlers.RotatingFileHandler
+    filename: /tmp/FlaskLogger.log
+    formatter: precise
+    delay: 1
+    maxBytes: 500000
+    backupCount: 1
+    level: ERROR
+  database_monitor:
+    class: logging.handlers.RotatingFileHandler
+    formatter: precise
+    filename: /tmp/rdw-paws-db.log
+    delay: 1
+    maxBytes: 100000
+    backupCount: 1
+    level: DEBUG
+  algorithm_monitor:
+    class: logging.handlers.RotatingFileHandler
+    formatter: precise
+    filename: /tmp/rdw-paws-alg.log
+    delay: 1
+    maxBytes: 100000
+    backupCount: 1
+    level: DEBUG
+  odu_monitor:
+    class: logging.handlers.RotatingFileHandler
+    formatter: precise
+    filename: /tmp/rdw-paws-odu.log
+    delay: 1
+    maxBytes: 100000
+    backupCount: 1
+    level: DEBUG
+  service_monitor:
+    class: logging.handlers.RotatingFileHandler
+    formatter: precise
+    filename: /tmp/rdw-paws-service.log
+    delay: 1
+    maxBytes: 100000
+    backupCount: 1
+    level: DEBUG
+incremental: false
+loggers:
+  management_service:
+    handlers: [local_file, socket]
+    level: INFO
+  rdw-itho.service:
+    handlers: [local_file, socket]
+    level: INFO
+  rdw.itho.odu.trace:
+    handlers: [local_file, socket, itho_trace]
+    level: INFO
+  rdw.itho.odu.stats:
+    handlers: [local_file, socket]
+    level: INFO
+  FlaskLogger:
+    handlers: [local_file, socket, flask_logs]
+    level: INFO
+  rdw.paws:
+    level: INFO
+    handlers: [console, local_file, socket]
+  rdw.paws.db.requests:
+    handlers: [database_monitor]
+  rdw.paws.db.responses:
+    handlers: [database_monitor]
+  rdw.paws.odu.attr:
+    handlers: [odu_monitor]
+  rdw.paws.algorithm:
+    handlers: [algorithm_monitor]
+  rdw.paws.service.monitor:
+    handlers: [service_monitor]
+  load-balancing:
+    handlers: [local_file, socket]
+    level: INFO
+  rdw.redundancy_service:
+    handlers: [local_file, socket]
+    level: INFO
+  rdw.redundancy_service_trace:
+    handlers: [local_file, socket]
+    level: INFO
+n: 1
+version: 1

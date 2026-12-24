@@ -1,0 +1,15 @@
+#!/bin/sh
+
+clear
+
+# find MTDBLOCK device holding ART
+mtdblock=$(cat /proc/mtd | grep 0:ART | cut -d ":" -f1 | sed s/mtd/mtdblock/)
+
+echo Reading HW Revision from flash
+dd if=/dev/$mtdblock bs=32 count=1792 skip=6400 2> /dev/null | tr -d '\377' > /tmp/hw_rev_flash
+if [ $? -eq 0 ]; then
+	./print_hw_rev /tmp/hw_rev_flash
+	rm /tmp/hw_rev_flash
+else
+	echo Can not read data from flash
+fi

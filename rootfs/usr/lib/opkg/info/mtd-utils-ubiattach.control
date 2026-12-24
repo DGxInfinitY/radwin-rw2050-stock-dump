@@ -1,0 +1,8 @@
+Package: mtd-utils-ubiattach
+Version: 1.5.0-2
+Depends: libc, mtd-utils
+Source: qca/feeds/oldpackages/utils/mtd-utils
+Section: utils
+Architecture: ipq806x
+Installed-Size: 7438
+Description:  ubiattach package from mtd-utils

@@ -1,0 +1,11 @@
+Package: iiod
+Version: 0.16-1
+Depends: libc, libiio
+Source: package/libs/libiio
+License: LGPL-2.1
+LicenseFiles: COPYING.txt
+Section: net
+Maintainer: Michael Heimpold <mhei@heimpold.de>
+Architecture: ipq806x
+Installed-Size: 18155
+Description:  Daemon to access IIO devices via network.

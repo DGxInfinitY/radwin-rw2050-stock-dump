@@ -1,0 +1,8 @@
+Package: kmod-shortcut-fe-drv
+Version: 3.14.43+g0fde5bf-1
+Depends: kernel (=3.14.43-1-daafb31db719c2a6aebe1e757c7c737d), kmod-shortcut-fe
+Source: qca/feeds/shortcut-fe/simulated-driver
+Section: kernel
+Architecture: ipq806x
+Installed-Size: 6029
+Description:  Simulated sfe driver for ECM

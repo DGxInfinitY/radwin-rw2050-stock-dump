@@ -1,0 +1,174 @@
+#!/bin/sh /etc/rc.common
+
+START=20
+STOP=90
+
+USE_PROCD=1
+
+init_switch() {
+	setup_switch() { return 0; }
+
+	include /lib/network
+	setup_switch
+	# Lets put the extra commands - radwin
+	config_load network
+	local reserve_vid=`uci show network.@switch_vlan[0].vlan | awk -F"=" '{print $2}' | sed "s/'//g"` 
+	echo $reserve_vid > /proc/sys/net/edma/default_lan_tag 
+	echo $reserve_vid > /proc/sys/net/edma/default_wan_tag 
+	# end
+}
+
+# Handle IP Configuration synchronization in case of SWU and Restore with Preserve IP flag
+update_ip_config() {
+        do_swu=`fw_printenv rdw_do_swu | sed -e 's/^.*rdw_do_swu=//' -e 's/ .*$//'`
+        rdw_flags=`cat /proc/cmdline | sed -e 's/^.*rdw_flags=//' -e 's/ .*$//'`
+      	echo "update ip config - do_swu = $do_swu , rdw_flags = $rdw_flags"
+        if [ $do_swu -eq 1 ]; then
+                if [[ $(( $rdw_flags & 1 )) -eq 0 ]]; then
+                        echo "Updating IP configuration from FLASH -> UCI"
+                        /app/NET_CFG/NET_CFG_START
+                else
+                        echo "Preserving IP by copying UCI -> FLASH"
+                        /app/NET_CFG/NET_CFG_FL_UPD
+                fi
+        fi
+}
+
+start_service() {
+	update_ip_config
+	init_switch
+
+	procd_open_instance
+	procd_set_param command /sbin/netifd
+	procd_set_param respawn
+	procd_set_param watch network.interface
+#	[ -e /proc/sys/kernel/core_pattern ] && {
+#		procd_set_param limits core="unlimited"
+#		echo '/tmp/%e.%p.%s.%t.core' > /proc/sys/kernel/core_pattern
+#	}
+	procd_close_instance
+
+}
+
+reload_service() {
+	init_switch
+	ubus call network reload
+}
+
+stop_service() {
+	/sbin/wifi down
+}
+
+service_running() {
+	ubus -t 30 wait_for network.interface
+}
+
+validate_atm_bridge_section()
+{
+	uci_validate_section network "atm-bridge" "${1}" \
+		'unit:uinteger:0' \
+		'vci:range(32, 65535):35' \
+		'vpi:range(0, 255):8' \
+		'atmdev:uinteger:0' \
+		'encaps:or("llc", "vc"):llc' \
+		'payload:or("bridged", "routed"):bridged'
+}
+
+validate_route_section()
+{
+	uci_validate_section network route "${1}" \
+		'interface:string' \
+		'target:cidr4' \
+		'netmask:netmask4' \
+		'gateway:ip4addr' \
+		'metric:uinteger' \
+		'mtu:uinteger' \
+		'table:or(range(0,65535),string)'
+}
+
+validate_route6_section()
+{
+	uci_validate_section network route6 "${1}" \
+		'interface:string' \
+		'target:cidr6' \
+		'gateway:ip6addr' \
+		'metric:uinteger' \
+		'mtu:uinteger' \
+		'table:or(range(0,65535),string)'
+}
+
+validate_rule_section()
+{
+	uci_validate_section network rule "${1}" \
+		'in:string' \
+		'out:string' \
+		'src:cidr4' \
+		'dest:cidr4' \
+		'tos:range(0,31)' \
+		'mark:string' \
+		'invert:bool' \
+		'lookup:or(range(0,65535),string)' \
+		'goto:range(0,65535)' \
+		'action:or("prohibit", "unreachable", "blackhole", "throw")'
+}
+
+validate_rule6_section()
+{
+	uci_validate_section network rule6 "${1}" \
+		'in:string' \
+		'out:string' \
+		'src:cidr6' \
+		'dest:cidr6' \
+		'tos:range(0,31)' \
+		'mark:string' \
+		'invert:bool' \
+		'lookup:or(range(0,65535),string)' \
+		'goto:range(0,65535)' \
+		'action:or("prohibit", "unreachable", "blackhole", "throw")'
+}
+
+validate_switch_section()
+{
+	uci_validate_section network switch "${1}" \
+		'name:string' \
+		'enable:bool' \
+		'enable_vlan:bool' \
+		'reset:bool'
+}
+
+validate_switch_vlan()
+{
+	uci_validate_section network switch_vlan "${1}" \
+		'device:string' \
+		'vlan:uinteger' \
+		'ports:list(ports)'
+}
+
+service_triggers()
+{
+	procd_add_reload_trigger network
+
+	procd_open_validate
+	validate_atm_bridge_section
+	validate_route_section
+	validate_route6_section
+	validate_rule_section
+	validate_rule6_section
+	validate_switch_section
+	validate_switch_vlan
+	procd_close_validate
+}
+
+restart() {
+	ifdown -a
+	sleep 1
+	trap '' TERM
+	stop "$@"
+	start "$@"
+}
+
+shutdown() {
+	ifdown -a
+	sleep 1
+	stop
+}

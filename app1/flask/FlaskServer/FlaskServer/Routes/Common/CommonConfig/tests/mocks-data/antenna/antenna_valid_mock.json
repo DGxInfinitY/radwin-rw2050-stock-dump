@@ -1,0 +1,67 @@
+{
+  "antennaConnectionType": "external",
+  "antennaGain": 120,
+  "antennaType": "dual",
+  "antennaTypeOptions": [
+    "dual"
+  ],
+  "azimuth": 0,
+  "beamwidth": 900,
+  "cableLoss": 0,
+  "currentTxPower": 22,
+  "fccEirpLimitation": 0,
+  "fieldsVerification": {
+    "antennaConnectionType": {
+      "disabledList": [],
+      "state": "disabledFeature",
+      "userMessage": {
+        "id": 5,
+        "key": "disabledFeature",
+        "text": "Feature Disabled"
+      }
+    },
+    "antennaGain": {
+      "disabledList": [],
+      "state": "forbidden",
+      "userMessage": {
+        "id": 7,
+        "key": "noPermissions",
+        "text": "You have no permission to change this field"
+      }
+    },
+    "antennaType": {
+      "disabledList": [],
+      "state": "notSupported",
+      "userMessage": {
+        "id": 3,
+        "key": "featureNotSupportedInProduct",
+        "text": "Feature not supported in this product"
+      }
+    },
+    "cableLoss": {
+      "disabledList": [],
+      "state": "forbidden",
+      "userMessage": {
+        "id": 7,
+        "key": "noPermissions",
+        "text": "You have no permission to change this field"
+      }
+    },
+    "maxEirp": {
+      "disabledList": [],
+      "state": "disabledFeature",
+      "userMessage": {
+        "id": 8,
+        "key": "ChangeFieldNotAllowed",
+        "text": "Change field not allowed"
+      }
+    }
+  },
+  "maxAntennaGain": 120,
+  "maxEirp": 37,
+  "minAntennaGain": 50,
+  "totalTxPower": 25,
+  "txPower": 22,
+  "txPowerMax": 22,
+  "txPowerMin": 0
+}

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="56" height="73" viewBox="0 0 56 73">
+    <defs>
+        <filter id="a" width="250%" height="195.7%" x="-95%" y="-43.6%" filterUnits="objectBoundingBox">
+            <feOffset dx="-6" dy="2" in="SourceAlpha" result="shadowOffsetOuter1"/>
+            <feGaussianBlur in="shadowOffsetOuter1" result="shadowBlurOuter1" stdDeviation="6.5"/>
+            <feColorMatrix in="shadowBlurOuter1" result="shadowMatrixOuter1" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.117895154 0"/>
+            <feMerge>
+                <feMergeNode in="shadowMatrixOuter1"/>
+                <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+        </filter>
+    </defs>
+    <g fill="none" fill-rule="evenodd" filter="url(#a)" transform="translate(19 11)">
+        <path fill="#F8F8F8" d="M2 0h28v47H2a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2z"/>
+        <path fill="#6A6A76" fill-rule="nonzero" d="M13.375 20.956v-.662c.208-.088.458-.176.75-.265a8.121 8.121 0 0 1 1-.22c.333-.088.708-.133 1.042-.177.333-.044.666-.088.916-.088l.334.22-1.709 8.604h1.334v.706c-.167.132-.375.22-.584.352-.208.089-.458.221-.708.31-.25.088-.5.132-.75.176-.25.044-.5.088-.708.088-.5 0-.792-.088-1-.309-.167-.176-.292-.397-.292-.617 0-.265 0-.53.042-.795.041-.264.083-.529.166-.838l1.292-6.22-1.125-.265zm1.583-4.5c0-.441.125-.794.417-1.059A1.576 1.576 0 0 1 16.458 15c.459 0 .875.132 1.125.397.292.265.417.618.417 1.059 0 .441-.125.75-.417 1.015-.291.264-.666.397-1.125.397-.458 0-.791-.133-1.083-.397-.292-.265-.417-.618-.417-1.015z"/>
+    </g>
+</svg>

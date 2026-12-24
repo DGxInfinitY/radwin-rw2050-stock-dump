@@ -1,0 +1,10 @@
+Package: libpcre
+Version: 8.11-2
+Depends: libc
+Source: qca/feeds/oldpackages/libs/pcre
+License: BSD-3c
+LicenseFiles: LICENCE
+Section: libs
+Architecture: ipq806x
+Installed-Size: 70265
+Description:  A Perl Compatible Regular Expression library

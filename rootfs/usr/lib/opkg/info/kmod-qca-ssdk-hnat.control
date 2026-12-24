@@ -1,0 +1,9 @@
+Package: kmod-qca-ssdk-hnat
+Version: 3.14.43+gb548da7-1
+Depends: kernel (=3.14.43-1-daafb31db719c2a6aebe1e757c7c737d), kmod-ipt-extra, kmod-ipt-filter, kmod-ipv6, kmod-shortcut-fe, kmod-qca-rfs, kmod-ppp
+Provides: qca-ssdk
+Source: package/kernel/qca-ssdk
+Section: kernel
+Architecture: ipq806x
+Installed-Size: 354302
+Description:  Kernel driver for QCA SSDK (hnat)

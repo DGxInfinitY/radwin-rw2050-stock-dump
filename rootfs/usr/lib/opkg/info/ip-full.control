@@ -1,0 +1,8 @@
+Package: ip-full
+Version: 3.11.0-1
+Depends: libc, libnl-tiny
+Source: package/network/utils/iproute2
+Section: net
+Architecture: ipq806x
+Installed-Size: 103202
+Description:  Routing control utility (Full)

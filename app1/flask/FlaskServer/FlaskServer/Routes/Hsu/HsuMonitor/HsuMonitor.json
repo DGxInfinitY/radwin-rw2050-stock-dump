@@ -1,0 +1,3 @@
+{
+    "HsuMonitor":     { "object": 53760, "attr": 2472, "index": 0, "deviceModes": ["HSU_LOCAL"], "SwCapabilities": [], "name": "HsuMonitor" }
+}

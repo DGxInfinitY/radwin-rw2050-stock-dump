@@ -1,0 +1,8 @@
+Package: python-itsdangerous
+Version: 0.24-1
+Depends: libc, python, python-setuptools
+Source: package/utils/python-itsdangerous
+Section: language-python
+Architecture: ipq806x
+Installed-Size: 9239
+Description:  Various helpers to pass trusted data to untrusted environments and back.

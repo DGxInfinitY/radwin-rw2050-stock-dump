@@ -1,0 +1,8 @@
+Package: kmod-qca-rfs
+Version: 3.14.43+gae9bd46-1
+Depends: kernel (=3.14.43-1-daafb31db719c2a6aebe1e757c7c737d), kmod-ipt-conntrack
+Source: package/kernel/qca-rfs
+Section: kernel
+Architecture: ipq806x
+Installed-Size: 16981
+Description:  Kernel module for QCA Receiving Flow Steering

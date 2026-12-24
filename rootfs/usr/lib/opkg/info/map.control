@@ -1,0 +1,12 @@
+Package: map
+Version: 3-2
+Depends: libc, kmod-ipv6, kmod-ip6-tunnel, libubox, libubus, iptables-mod-conntrack-extra
+Source: package/network/ipv6/map
+Section: net
+Maintainer: Steven Barth <steven@midlink.org>
+Architecture: ipq806x
+Installed-Size: 6395
+Description:  Provides support for MAP-E (draft-ietf-softwire-map) and
+ Lightweight 4over6 (draft-ietf-softwire-lw4over6) in /etc/config/network.
+ Refer to http://wiki.openwrt.org/doc/uci/network for
+ configuration details.

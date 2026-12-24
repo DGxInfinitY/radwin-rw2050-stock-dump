@@ -1,0 +1,10 @@
+Package: rstp
+Version: 2011-10-11-434d24bae108dbb21461a13a4abcf014afa8b029
+Depends: libc, kmod-qca-ssdk-hnat
+Source: qca/feeds/networking/rstp
+License: GPLv2
+Section: net
+Maintainer: Stephen Hemminger <shemminger@vyatta.com>
+Architecture: ipq806x
+Installed-Size: 42003
+Description:  Rapid Spanning Tree Protocol implement

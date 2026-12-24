@@ -1,0 +1,5 @@
+{
+  "actualConnectMode":      {"object": 36608, "attr": 1551, "index": 0, "deviceModes": ["HSU_ALL", "HBS"] , "SwCapabilities": [], "name": "actualConnectMode" },
+  "hbsServiceMaxNumOfHSUs": {"object": 36608, "attr": 1382, "index": 0, "deviceModes": ["HSU_ALL", "HBS"] , "SwCapabilities": [], "name": "hbsServiceMaxNumOfHSUs"},
+  "swCapabilities" :        {"object": 2560,  "attr": 1898, "index": 0, "deviceModes": ["HSU_ALL", "HBS"] , "SwCapabilities": [], "name": "swCapabilities"}
+}

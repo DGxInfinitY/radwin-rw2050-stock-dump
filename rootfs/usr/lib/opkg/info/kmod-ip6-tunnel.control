@@ -1,0 +1,10 @@
+Package: kmod-ip6-tunnel
+Version: 3.14.43-1
+Depends: kernel (=3.14.43-1-daafb31db719c2a6aebe1e757c7c737d), kmod-ipv6, kmod-iptunnel6
+Source: package/kernel/linux
+License: GPLv2
+Section: kernel
+Status: unknown hold not-installed
+Architecture: ipq806x
+Installed-Size: 11420
+Description:  Kernel modules for IPv6-in-IPv6 and IPv4-in-IPv6 tunnelling

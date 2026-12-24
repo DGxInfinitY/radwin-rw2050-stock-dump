@@ -1,0 +1,9 @@
+Package: ddns-scripts
+Version: 1.0.0-22
+Depends: libc
+Source: qca/feeds/oldpackages/net/ddns-scripts
+Section: net
+Architecture: all
+Installed-Size: 7078
+Description:  A highly configurable set of scripts for doing
+ dynamic dns updates

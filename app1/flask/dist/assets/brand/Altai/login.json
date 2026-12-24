@@ -1,0 +1,50 @@
+{
+  "BS": {
+    "header": "Device Manager",
+    "logo": true
+  },
+  "BS-SINGLE-CARRIER": {
+    "header": "Device Manager",
+    "logo": true
+  },
+  "TVWS-BS": {
+    "header": "Device Manager",
+    "logo": true
+  },
+  "TVWS-SU": {
+    "header": "Device Manager",
+    "logo": true
+  },
+  "SU": {
+    "header": "Device Manager",
+    "logo": true
+  },
+  "P2P-BS": {
+    "header": "Device Manager",
+    "logo": true
+  },
+  "P2P-SU": {
+    "header": "Device Manager",
+    "logo": true
+  },
+  "BS-MULTI-SECTOR": {
+    "header": "Device Manager",
+    "logo": true
+  },
+  "TVWS-BS-UNIVERSAL": {
+    "header": "Device Manager",
+    "logo": true
+  },
+  "TVWS-SU-UNIVERSAL": {
+    "header": "Device Manager",
+    "logo": true
+  },
+  "TBS": {
+    "header": "Device Manager",
+    "logo": true
+  },
+  "TMU": {
+    "header": "Device Manager",
+    "logo": true
+  }
+}

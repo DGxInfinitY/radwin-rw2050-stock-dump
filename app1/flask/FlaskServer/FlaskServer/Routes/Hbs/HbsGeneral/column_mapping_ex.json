@@ -1,0 +1,386 @@
+[
+          {
+            "columnId": 1,
+            "columnName": "Selection",
+            "apiName": "state.isSelected",
+            "required": true,
+            "orderIndex": 1,
+            "sortable": false,
+            "sortType": ""
+          },
+          {
+            "columnId": 2,
+            "columnName": "Name",
+            "apiName": "data.name",
+            "required": true,
+            "orderIndex": 2,
+            "sortable": true,
+            "sortType": "text",
+            "isLarge": true
+          },
+          {
+            "columnId": 3,
+            "columnName": "IP Address",
+            "apiName": "data.ipAddress",
+            "required": true,
+            "orderIndex": 3,
+            "sortable": true,
+            "sortType": "ipaddress"
+          },
+          {
+            "columnId": 4,
+            "columnName": "IPv6 Address",
+            "apiName": "data.ipV6Address",
+            "required": false,
+            "orderIndex": 4,
+            "sortable": false,
+            "sortType": ""
+          },
+          {
+            "columnId": 5,
+            "columnName": "Status",
+            "apiName": "data.state",
+            "required": true,
+            "orderIndex": 5,
+            "sortable": false,
+            "sortType": "",
+            "isLarge": true
+          },
+          {
+            "columnId": 6,
+            "columnName": "Location",
+            "apiName": "data.location",
+            "required": false,
+            "orderIndex": 6,
+            "sortable": true,
+            "sortType": "text",
+            "isLarge": true
+          },
+          {
+            "columnId": 7,
+            "columnName": "RSS HBS [dBm]",
+            "apiName": "data.rss.rssUl",
+            "required": false,
+            "orderIndex": 7,
+            "sortable": true,
+            "sortType": "number"
+          },
+          {
+            "columnId": 8,
+            "columnName": "RSS HSU [dBm]",
+            "apiName": "data.rss.rssDl",
+            "required": false,
+            "orderIndex": 8,
+            "sortable": true,
+            "sortType": "number"
+          },
+          {
+            "columnId": 9,
+            "columnName": "RSS HBS Ant1 [dBm]",
+            "apiName": "data.rssChain1.rssUl",
+            "required": false,
+            "orderIndex": 9,
+            "sortable": true,
+            "sortType": "number"
+          },
+          {
+            "columnId": 10,
+            "columnName": "RSS HSU Ant1 [dBm]",
+            "apiName": "data.rssChain1.rssDl",
+            "required": false,
+            "orderIndex": 10,
+            "sortable": true,
+            "sortType": "number"
+          },
+          {
+            "columnId": 11,
+            "columnName": "RSS HBS Ant2 [dBm]",
+            "apiName": "data.rssChain2.rssUl",
+            "required": false,
+            "orderIndex": 11,
+            "sortable": true,
+            "sortType": "number"
+          },
+          {
+            "columnId": 12,
+            "columnName": "RSS HSU Ant2 [dBm]",
+            "apiName": "data.rssChain2.rssDl",
+            "required": false,
+            "orderIndex": 12,
+            "sortable": true,
+            "sortType": "number"
+          },
+          {
+            "columnId": 13,
+            "columnName": "Tput DL [Mbps]",
+            "apiName": "data.throughput.throughputDl",
+            "required": false,
+            "orderIndex": 13,
+            "sortable": true,
+            "sortType": "number"
+          },
+          {
+            "columnId": 14,
+            "columnName": "Tput UL [Mbps]",
+            "apiName": "data.throughput.throughputUl",
+            "required": false,
+            "orderIndex": 14,
+            "sortable": true,
+            "sortType": "number"
+          },
+          {
+            "columnId": 15,
+            "columnName": "Peak Tput DL [Mbps]",
+            "apiName": "data.throughput.peakThroughputDl",
+            "required": false,
+            "orderIndex": 15,
+            "sortable": true,
+            "sortType": "number"
+          },
+          {
+            "columnId": 16,
+            "columnName": "Peak Tput UL [Mbps]",
+            "apiName": "data.throughput.peakThroughputUl",
+            "required": false,
+            "orderIndex": 16,
+            "sortable": true,
+            "sortType": "number"
+          },
+          {
+            "columnId": 17,
+            "columnName": "Eth Rx Rate [Mbps]",
+            "apiName": "data.trafficAggregate.rxRateMbpsLan",
+            "required": false,
+            "orderIndex": 17,
+            "sortable": true,
+            "sortType": "number"
+          },
+          {
+            "columnId": 18,
+            "columnName": "Eth Tx Rate [Mbps]",
+            "apiName": "data.trafficAggregate.txRateMbpsLan",
+            "required": false,
+            "orderIndex": 18,
+            "sortable": true,
+            "sortType": "number"
+          },
+          {
+            "columnId": 19,
+            "columnName": "Eth Rx Rate [Fps]",
+            "apiName": "data.trafficAggregate.rxRateFpsLan",
+            "required": false,
+            "orderIndex": 19,
+            "sortable": true,
+            "sortType": "number"
+          },
+          {
+            "columnId": 20,
+            "columnName": "Eth Tx Rate [Fps]",
+            "apiName": "data.trafficAggregate.txRateFpsLan",
+            "required": false,
+            "orderIndex": 20,
+            "sortable": true,
+            "sortType": "number"
+          },
+          {
+            "columnId": 21,
+            "columnName": "Lan1 Rx Rate [Mbps]",
+            "apiName": "data.trafficLan1.rxRateMbpsLan",
+            "required": false,
+            "orderIndex": 21,
+            "sortable": true,
+            "sortType": "number"
+          },
+          {
+            "columnId": 22,
+            "columnName": "Lan1 Tx Rate [Mbps]",
+            "apiName": "data.trafficLan1.txRateMbpsLan",
+            "required": false,
+            "orderIndex": 22,
+            "sortable": true,
+            "sortType": "number"
+          },
+          {
+            "columnId": 23,
+            "columnName": "Lan1 Rx Rate [Fps]",
+            "apiName": "data.trafficLan1.rxRateFpsLan",
+            "required": false,
+            "orderIndex": 23,
+            "sortable": true,
+            "sortType": "number"
+          },
+          {
+            "columnId": 24,
+            "columnName": "Lan1 Tx Rate [Fps]",
+            "apiName": "data.trafficLan1.txRateFpsLan",
+            "required": false,
+            "orderIndex": 24,
+            "sortable": true,
+            "sortType": "number"
+          },
+          {
+            "columnId": 25,
+            "columnName": "Lan2 Rx Rate [Mbps]",
+            "apiName": "data.trafficLan2.rxRateMbpsLan",
+            "required": false,
+            "orderIndex": 25,
+            "sortable": true,
+            "sortType": "number"
+          },
+          {
+            "columnId": 26,
+            "columnName": "Lan2 Tx Rate [Mbps]",
+            "apiName": "data.trafficLan2.txRateMbpsLan",
+            "required": false,
+            "orderIndex": 26,
+            "sortable": true,
+            "sortType": "number"
+          },
+          {
+            "columnId": 27,
+            "columnName": "Lan2 Rx Rate [Fps]",
+            "apiName": "data.trafficLan2.rxRateFpsLan",
+            "required": false,
+            "orderIndex": 27,
+            "sortable": true,
+            "sortType": "number"
+          },
+          {
+            "columnId": 28,
+            "columnName": "Lan2 Tx Rate [Fps]",
+            "apiName": "data.trafficLan2.txRateFpsLan",
+            "required": false,
+            "orderIndex": 28,
+            "sortable": true,
+            "sortType": "number"
+          },
+          {
+            "columnId": 29,
+            "columnName": "Range [km]",
+            "apiName": "data.range",
+            "required": false,
+            "orderIndex": 29,
+            "sortable": true,
+            "sortType": "number"
+          },
+          {
+            "columnId": 30,
+            "columnName": "Resources DL [%]",
+            "apiName": "data.resourcesDl",
+            "required": false,
+            "orderIndex": 30,
+            "sortable": true,
+            "sortType": "number"
+          },
+          {
+            "columnId": 31,
+            "columnName": "Resources UL [%]",
+            "apiName": "data.resourcesUl",
+            "required": false,
+            "orderIndex": 31,
+            "sortable": true,
+            "sortType": "number"
+          },
+          {
+            "columnId": 32,
+            "columnName": "Aggregate Capacity [Mbps]",
+            "apiName": "data.aggregateCapacity",
+            "required": false,
+            "orderIndex": 32,
+            "sortable": true,
+            "sortType": "number"
+          },
+          {
+            "columnId": 33,
+            "columnName": "Rate HBS",
+            "apiName": "data.rateDl",
+            "required": false,
+            "orderIndex": 33,
+            "sortable": true,
+            "sortType": "text",
+            "isLarge": true
+          },
+          {
+            "columnId": 34,
+            "columnName": "Rate HSU",
+            "apiName": "data.rateUl",
+            "required": false,
+            "orderIndex": 34,
+            "sortable": true,
+            "sortType": "text",
+            "isLarge": true
+          },
+          {
+            "columnId": 35,
+            "columnName": "ATPC Status",
+            "apiName": "data.atpcStatus",
+            "required": false,
+            "orderIndex": 35,
+            "sortable": true,
+            "sortType": "text"
+          },
+          {
+            "columnId": 36,
+            "columnName": "Service Category",
+            "apiName": "data.serviceCategory",
+            "required": false,
+            "orderIndex": 36,
+            "sortable": true,
+            "sortType": "text"
+          },
+          {
+            "columnId": 37,
+            "columnName": "Serial Number",
+            "apiName": "data.serialNumber",
+            "required": false,
+            "orderIndex": 37,
+            "sortable": true,
+            "sortType": "text",
+            "isLarge": true
+          },
+          {
+            "columnId": 38,
+            "columnName": "Multicast Groups",
+            "apiName": "data.igmpMg",
+            "required": false,
+            "orderIndex": 38,
+            "sortable": true,
+            "sortType": "number"
+          },
+          {
+            "columnId": 39,
+            "columnName": "MAC Address",
+            "apiName": "data.macAddress",
+            "required": false,
+            "orderIndex": 39,
+            "sortable": true,
+            "sortType": "text"
+          },
+          {
+            "columnId": 40,
+            "columnName": "SW Version",
+            "apiName": "data.swVersion",
+            "required": false,
+            "orderIndex": 40,
+            "sortable": true,
+            "sortType": "text"
+          },
+          {
+            "columnId": 41,
+            "columnName": "Carrier",
+            "apiName": "data.carrierId",
+            "required": true,
+            "orderIndex": 41,
+            "sortable": true,
+            "sortType": "number"
+          },
+          {
+            "columnId": 42,
+            "columnName": "Resource Type",
+            "apiName": "data.resourceType",
+            "required": false,
+            "orderIndex": 42,
+            "sortable": true,
+            "sortType": "text"
+          }
+        ]

@@ -1,0 +1,106 @@
+// Screen Sizes
+$size-mobile-portrait: 599px;
+$size-mobile-landscape: 899px;
+$size-tablet-landscape-up: 900px;
+$size-desktop-up: 1200px;
+$size-big-desktop-up: 1800px;
+
+// Mixins for support media queries globally.
+
+@mixin for-screen-size($screen-size) {
+  @if $screen-size == mobile-portrait {
+    @media (max-width: $size-mobile-portrait) {
+      @content;
+    }
+  } @else if $screen-size == mobile-landscape {
+    @media (max-width: $size-mobile-landscape) {
+      @content;
+    }
+  } @else if $screen-size == tablet-landscape-up {
+    @media (min-width: $size-tablet-landscape-up) {
+      @content;
+    }
+  } @else if $screen-size == desktop-up {
+    @media (min-width: $size-desktop-up) {
+      @content;
+    }
+  } @else if $screen-size == big-desktop-up {
+    @media (min-width: $size-big-desktop-up) {
+      @content;
+    }
+  }
+}
+
+// Global usage of multiple screen size mixin
+html {
+  @include for-screen-size(mobile-portrait) {
+    font-size: 3px;
+  }
+  @include for-screen-size(mobile-landscape) {
+    font-size: 7px;
+  }
+  @include for-screen-size(tablet-landscape-up) {
+    font-size: 9px;
+  }
+  @include for-screen-size(desktop-up) {
+    font-size: 10px;
+  }
+  //@include for-screen-size(big-desktop-up) {
+  //  font-size: 12px;
+  //}
+}
+
+.large-icon {
+  //@include for-screen-size(mobile-landscape) {
+  [class^="icon-"], [class*="icon-"] {
+    max-height: 4rem;
+    //}
+  }
+}
+
+@mixin mobile-btn-text-size {
+  @include for-screen-size(mobile-landscape) {
+    button {
+      font-size: 1.4rem !important;
+    }
+  }
+}
+
+@include for-screen-size(mobile-landscape) {
+  [class^="mat-"], [class*="mat-"] {
+    font-size: 1.6rem !important;
+  }
+}
+
+@include for-screen-size(mobile-landscape) {
+  .indicator {
+    top: 7.1rem;
+  }
+  .ps{
+    overflow: auto!important;
+  }
+}
+
+
+//// Forcing landscape view
+//@media only screen and (orientation:portrait){
+//  html {
+//    height: 100vw;
+//    width: 100vh;
+//    -webkit-transform: rotate(90deg);
+//    -moz-transform: rotate(90deg);
+//    -o-transform: rotate(90deg);
+//    -ms-transform: rotate(90deg);
+//    transform: rotate(90deg);
+//  }
+//}
+//@media only screen and (orientation:landscape){
+//  html {
+//    -webkit-transform: rotate(0deg);
+//    -moz-transform: rotate(0deg);
+//    -o-transform: rotate(0deg);
+//    -ms-transform: rotate(0deg);
+//    transform: rotate(0deg);
+//  }
+//}
+

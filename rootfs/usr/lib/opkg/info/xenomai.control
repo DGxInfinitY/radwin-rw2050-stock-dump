@@ -1,0 +1,12 @@
+Package: xenomai
+Version: 3.0.2-1
+Depends: libc, libpthread, librt
+Source: package/system/xenomai
+Section: libs
+Maintainer: Alex Plits <alex_plits@radwin.com>
+Architecture: ipq806x
+Installed-Size: 516279
+Description:  Xenomai is a versatile Free Software framework for implementing
+ and migrating real-time applications, based on standard APIs or
+ accurate emulation of proprietary RTOS interfaces, such as
+ VxWorks® and pSOS®.

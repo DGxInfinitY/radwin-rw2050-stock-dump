@@ -1,0 +1,6 @@
+{
+  "sop-details": 
+  {
+    "maxAllowedEirpPerChannel": { "object": 41216, "attr": 2386, "index": 0, "deviceModes": ["HBS_SECTOR"], "SwCapabilities": [], "name": "maxAllowedEirpPerChannel"}
+  }
+}

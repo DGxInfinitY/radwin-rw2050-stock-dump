@@ -1,0 +1,11 @@
+Package: iperf3
+Version: 3.1.7-1
+Depends: libc, uclibcxx
+Source: package/network/utils/iperf3
+Section: net
+Maintainer: Felix Fietkau <nbd@openwrt.org>
+Architecture: ipq806x
+Installed-Size: 37576
+Description:  Iperf is a modern alternative for measuring TCP and UDP bandwidth
+ performance, allowing the tuning of various parameters and
+ characteristics.

@@ -1,0 +1,7 @@
+LOCATION: /home/jenkins/workspace/manifest_build/sdks/dakota/qsdk
+HOST: a3408ca54569
+REMOTE: ssh://git@bitbucket:7999/odu/qca-qsdk.git
+BRANCH: master
+HASH: 223060ff6a46
+Developer: 
+LAST TAG: 0.1.8

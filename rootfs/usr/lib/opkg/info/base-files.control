@@ -1,0 +1,8 @@
+Package: base-files
+Version: 151-r43761
+Depends: libc, netifd, procd
+Source: package/base-files
+Section: base
+Architecture: ipq806x
+Installed-Size: 36421
+Description:  This package contains a base filesystem and system scripts for OpenWrt.

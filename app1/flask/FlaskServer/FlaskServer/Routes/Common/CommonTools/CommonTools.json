@@ -1,0 +1,12 @@
+{
+  "loggerInventory":
+  {
+    "serial_number": { "object": 2560,  "attr": 964,  "index": 0, "deviceModes": ["ALL"], "SwCapabilities": [], "name": "serial"},
+    "sw_version":  { "object": 2560,  "attr": 194,  "index": 0, "deviceModes": ["ALL"], "SwCapabilities": [], "name": "swVersion"},
+    "swCapabilities" :  { "object": 2560,  "attr": 1898, "index": 0, "deviceModes": ["ALL"], "SwCapabilities": [], "name": "SwCapabilities" }
+  },
+  "GetDevicePlatform":
+  {
+    "swCapabilities" :  { "object": 2560,  "attr": 1898, "index": 0, "deviceModes": ["ALL"], "SwCapabilities": [], "name": "SwCapabilities" }
+  }
+}

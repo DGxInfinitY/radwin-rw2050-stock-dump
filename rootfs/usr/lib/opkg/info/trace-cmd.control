@@ -1,0 +1,8 @@
+Package: trace-cmd
+Version: v2.2.1-1
+Depends: libc
+Source: package/devel/trace-cmd
+Section: devel
+Architecture: ipq806x
+Installed-Size: 83289
+Description:  Linux trace command line utility

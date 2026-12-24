@@ -1,0 +1,60 @@
+{
+    "radio": 
+    {
+        "frequency":               { "object": 36864, "attr": 679,  "index": 0, "attrType": "CARRIER", "deviceModes": ["HSU_ALL"], "SwCapabilities": [], "name": "frequency"},
+        "highResolutionFrequency": { "object": 36864, "attr": 588,  "index": 0, "attrType": "CARRIER", "deviceModes": ["HSU_ALL"], "SwCapabilities": [], "name": "highResolutionFrequency"},
+        "channelBw":               { "object": 36864, "attr": 803,  "index": 0, "attrType": "NONE", "deviceModes": ["HSU_ALL"], "SwCapabilities": [], "name": "channelBw"},
+        "allowableChannels":       { "object": 36864, "attr": 664,  "index": 0, "attrType": "CARRIER", "deviceModes": ["HSU_ALL"], "SwCapabilities": [], "name": "allowableChannels"},
+        "channelAdminState5":      { "object": 39936, "attr": 1434, "index": 0, "attrType": "COMBO", "deviceModes": ["HSU_ALL"], "SwCapabilities": [], "name": "channelAdminState5"},
+        "channelAdminState10":     { "object": 39936, "attr": 1435, "index": 0, "attrType": "COMBO", "deviceModes": ["HSU_ALL"], "SwCapabilities": [], "name": "channelAdminState10"},
+        "channelAdminState20":     { "object": 39936, "attr": 1436, "index": 0, "attrType": "COMBO", "deviceModes": ["HSU_ALL"], "SwCapabilities": [], "name": "channelAdminState20"},
+        "channelAdminState40":     { "object": 39936, "attr": 1437, "index": 0, "attrType": "COMBO", "deviceModes": ["HSU_ALL"], "SwCapabilities": [], "name": "channelAdminState40"},
+        "channelAdminState80":     { "object": 39936, "attr": 1677, "index": 0, "attrType": "COMBO", "deviceModes": ["HSU_ALL"], "SwCapabilities": [], "name": "channelAdminState80"},
+        "channelAdminState7":      { "object": 39936, "attr": 1872, "index": 0, "attrType": "COMBO", "deviceModes": ["HSU_ALL"], "SwCapabilities": [], "name": "channelAdminState7"},
+        "channelAdminState14":     { "object": 39936, "attr": 1873, "index": 0, "attrType": "COMBO", "deviceModes": ["HSU_ALL"], "SwCapabilities": [], "name": "channelAdminState14"},
+        "minFreq":                 { "object": 36864, "attr": 659,  "index": 0, "attrType": "COMBO", "deviceModes": ["HSU_ALL"], "SwCapabilities": [], "name": "minFreq"},
+        "maxFreq":                 { "object": 36864, "attr": 662,  "index": 0, "attrType": "COMBO", "deviceModes": ["HSU_ALL"], "SwCapabilities": [], "name": "maxFreq"},
+        "resolution":              { "object": 36864, "attr": 663,  "index": 0, "attrType": "COMBO", "deviceModes": ["HSU_ALL"], "SwCapabilities": [], "name": "resolution"},
+        "sectorId":                { "object": 36608, "attr": 1253, "index": 0, "attrType": "CARRIER", "deviceModes": ["HSU_ALL"], "SwCapabilities": [], "name": "sectorId"},
+        "dfsState":                { "object": 39936, "attr": 1448, "index": 0, "attrType": "COMBO", "deviceModes": ["HSU_ALL"], "SwCapabilities": [], "name": "dfsState"},
+        "availableCbw":            { "object": 39936, "attr": 1438, "index": 0, "attrType": "COMBO", "deviceModes": ["HSU_ALL"], "SwCapabilities": [], "name": "availableCbw"},
+        "cbwTable":
+        [
+          {
+            "minRatioForAllCbw":  { "object": 43264, "attr": 1314, "index": 0, "deviceModes": ["HSU_ALL"], "SwCapabilities": [], "name": "minRatioForAllCbw"},
+            "maxRatioForAllCbw":  { "object": 43264, "attr": 1315, "index": 0, "deviceModes": ["HSU_ALL"], "SwCapabilities": [], "name": "maxRatioForAllCbw"}
+          }
+        ],
+        "frequencyShortList":     { "object": 36864, "attr": 2176, "index": 0, "deviceModes": ["HSU_ALL"], "SwCapabilities": ["FreqShortList"], "name": "freqShortList"}
+    },
+    "radio-tvws": 
+    {
+      "channelBw":                { "object": 36864, "attr": 803,  "index": 0, "deviceModes": ["HSU_ALL"], "SwCapabilities": [], "name": "channelBw"},
+      "sectorId":                 { "object": 36608, "attr": 1253, "index": 0, "deviceModes": ["HSU_TVWS"], "SwCapabilities": [], "name": "dfsState"},
+      "operatingChannel":         { "object": 36864, "attr": 679,  "index": 0, "deviceModes": ["HSU_TVWS"], "SwCapabilities": [], "name": "operatingChannel1"},
+      "selectedMaxTvChannels":    { "object": 36864, "attr": 2362, "index": 0, "deviceModes": ["HSU_TVWS"], "SwCapabilities": [], "name": "selectedMaxTvChannels"},
+      "allowableChannels":        { "object": 36864, "attr": 664,  "index": 0, "deviceModes": ["HSU_TVWS"], "SwCapabilities": [], "name": "allowableChannels"},
+      "occupiedChannels":         { "object": 36608, "attr": 2379, "index": 0, "deviceModes": ["HSU_TVWS"], "SwCapabilities": [], "name": "occupiedChannels"},
+      "minTvChannelIndex":        { "object": 36864, "attr": 2375, "index": 0, "deviceModes": ["HSU_TVWS"], "SwCapabilities": [], "name": "minTvChannelIndex"},
+      "minChannelFreq":           { "object": 39936, "attr": 1440, "index": 0, "deviceModes": ["HSU_TVWS"], "SwCapabilities": [], "name": "minChannelFreq"},
+      "maxAllowedEirpPerChannel": { "object": 36864, "attr": 2371, "index": 0, "deviceModes": ["HSU_TVWS"], "SwCapabilities": [], "name": "maxAllowedEirpPerChannel"},
+      "availableCbw":             { "object": 39936, "attr": 1438, "index": 0, "deviceModes": ["HSU_TVWS"], "SwCapabilities": [], "name": "availableCbw"}
+    },
+    "nomadic": 
+    {
+      "deviceType":       { "object": 36864, "attr": 1384, "index": 0, "deviceModes": ["HSU_ALL"], "SwCapabilities": [], "name": "deviceType"},
+      "deviceLevel":      { "object": 36864, "attr": 1385, "index": 0, "deviceModes": ["HSU_ALL"], "SwCapabilities": [], "name": "deviceLevel"},
+      "buzzerMode":       { "object": 36608, "attr": 642,  "index": 0, "deviceModes": ["HSU_ALL"], "SwCapabilities": [], "name": "buzzerMode"},    
+      "sectorId":         { "object": 36608, "attr": 1253, "index": 0, "deviceModes": ["HSU_ALL"], "SwCapabilities": [], "name": "sectorId"},    
+      "thresholdForScan": { "object": 36864, "attr": 1202, "index": 0, "deviceModes": ["HSU_ALL"], "SwCapabilities": [], "name": "thresholdForScan"}    
+    },
+    "ethernet-advanced":
+    {
+        "protocolFilterPppoe":    { "object": 41216, "attr": 2180, "index": 0 , "deviceModes": ["HBS_ALL"], "SwCapabilities": ["ProtocolFiltering"], "name": "protocolFilterPppoe"},
+        "protocolFilterDhcp":     { "object": 41216, "attr": 2181, "index": 0 , "deviceModes": ["HBS_ALL"], "SwCapabilities": ["ProtocolFiltering"], "name": "protocolFilterDhcp"}
+    },
+    "radius-dot-x":
+    {
+      "radiusDotXMode": { "object": 50944, "attr": 2105, "index": 0, "deviceModes": ["HBS_SECTOR", "HBS_TVWS"], "SwCapabilities": ["RadiusAuthenticationDotX"], "name": "radiusDotXMode"}
+    }
+}

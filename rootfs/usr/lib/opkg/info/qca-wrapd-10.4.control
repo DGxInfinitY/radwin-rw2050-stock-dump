@@ -1,0 +1,9 @@
+Package: qca-wrapd-10.4
+Version: g223060ff6a46-dirty-1
+Depends: libc, qca-hostap-10.4
+Source: qca/feeds/qca_10_4/net/qca-wrapd-10.4
+Section: QCA
+Maintainer: Qualcomm Atheros
+Architecture: ipq806x
+Installed-Size: 25095
+Description:  User Space application to support QWRAP feature

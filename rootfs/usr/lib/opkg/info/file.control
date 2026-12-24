@@ -1,0 +1,10 @@
+Package: file
+Version: 5.11-1
+Depends: libc, libmagic
+Source: qca/feeds/oldpackages/libs/file
+License: BSD-2c
+LicenseFiles: COPYING
+Section: utils
+Architecture: ipq806x
+Installed-Size: 100470
+Description:  utility

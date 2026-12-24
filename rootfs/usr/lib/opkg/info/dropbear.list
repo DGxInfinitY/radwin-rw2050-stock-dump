@@ -1,0 +1,10 @@
+/lib/preinit/99_10_failsafe_dropbear
+/usr/bin/dbclient
+/etc/dropbear/dropbear_ed25519_host_key
+/usr/bin/scp
+/etc/dropbear/dropbear_rsa_host_key
+/etc/init.d/dropbear
+/usr/bin/dropbearkey
+/etc/config/dropbear
+/usr/sbin/dropbear
+/usr/bin/ssh

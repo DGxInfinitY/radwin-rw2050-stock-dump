@@ -1,0 +1,296 @@
+{
+  "network": 
+  {
+    "ipStack":          { "object": 2560, "attr": 1611, "index": 0, "deviceModes": ["ALL"], "SwCapabilities": ["IpV6"], "name": "ipStack"},
+    "ipParamsConfig":   { "object": 2560, "attr": 874,  "index": 0, "deviceModes": ["ALL"], "SwCapabilities": [],       "name": "ipParamsConfig"},
+    "ipV6ParamsConfig": { "object": 2560, "attr": 1613, "index": 0, "deviceModes": ["ALL"], "SwCapabilities": ["IpV6"], "name": "ipV6ParamsConfig"},
+    "dnsIpAddress":     { "object": 2560, "attr": 2374, "index": 0, "deviceModes": ["ALL"], "SwCapabilities": [],       "name": "dnsIpAddress"}
+  },
+  "protocols":
+  {
+    "telnet":                    { "object": 8960, "attr": 1146, "index": 0, "deviceModes": ["ALL"], "SwCapabilities": [],              "name": "telnet"},
+    "webMode":                   { "object": 8960, "attr": 1292, "index": 0, "deviceModes": ["ALL"], "SwCapabilities": [],              "name": "webMode"},
+    "snmpMode":                  { "object": 8960, "attr": 1543, "index": 0, "deviceModes": ["ALL"], "SwCapabilities": ["SnmpV3"],      "name": "snmpMode"},
+    "ssh":                       { "object": 8960, "attr": 1708, "index": 0, "deviceModes": ["ALL"], "SwCapabilities": ["SSH"],         "name": "ssh"},
+    "authSnmpMode":              { "object": 8960, "attr": 2195, "index": 0, "deviceModes": ["ALL"], "SwCapabilities": ["SnmpV3SHA1"],  "name": "authSnmpMode"},
+    "securityMode":              { "object": 2560, "attr": 1986, "index": 0, "deviceModes": ["ALL"], "SwCapabilities": ["Security"],    "name": "securityMode"},
+    "strictHttps":               { "object": 2560, "attr": 2372, "index": 0, "deviceModes": ["ALL"], "SwCapabilities": ["StrictHttps"], "name": "strictHttps"},
+    "privacyMode":               { "object": 8960, "attr": 2373, "index": 0, "deviceModes": ["ALL"], "SwCapabilities": ["PrivacyMode"], "name": "privacyMode"},
+    "radiusAuthenticationMode":  { "object": 50176, "attr": 2006, "index": 0, "deviceModes": ["ALL"], "SwCapabilities": ["RadiusAuthentication"], "name": "radiusAuthenticationMode"}
+  },
+  "vlan":
+  {
+    "vlanId":       { "object": 36352, "attr": 890, "index": 0 , "deviceModes": ["ALL"], "SwCapabilities": [], "name": "vlanId"},
+    "vlanPriority": { "object": 36352, "attr": 891, "index": 0 , "deviceModes": ["ALL"], "SwCapabilities": [], "name": "vlanPriority"}
+  },
+  "security":
+  {
+    "mode": { "object": 2560, "attr": 1986,  "index": 0 , "deviceModes": ["ALL"], "SwCapabilities": [], "name": "mode"}
+  },
+  "users":
+  [
+    {
+      "index":          { "object": 8960, "attr": 1598, "index": 0, "attrType": "COMBO", "deviceModes": ["ALL"], "SwCapabilities": [], "name": "index"},
+      "username":       { "object": 8960, "attr": 1599, "index": 0, "attrType": "COMBO", "deviceModes": ["ALL"], "SwCapabilities": [], "name": "username"},
+      "password":       { "object": 8960, "attr": 1600, "index": 0, "attrType": "COMBO", "deviceModes": ["ALL"], "SwCapabilities": [], "name": "password"},
+      "profile":        { "object": 8960, "attr": 1607, "index": 0, "attrType": "COMBO", "deviceModes": ["ALL"], "SwCapabilities": [], "name": "profile"},
+      "lastAccessTime": { "object": 8960, "attr": 1602, "index": 0, "attrType": "COMBO", "deviceModes": ["ALL"], "SwCapabilities": [], "name": "lastAccessTime"}
+    }
+  ],
+  "antenna-hbs": 
+  {
+    "antennaConnectionType": { "object": 36864, "attr": 1237, "index": 0, "attrType": "COMBO",   "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "antennaConnectionType"},
+    "antennaType":           { "object": 36864, "attr": 903,  "index": 0, "attrType": "COMBO",   "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "antennaType"},
+    "txPower":               { "object": 36864, "attr": 590,  "index": 0, "attrType": "CARRIER", "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "txPower"},
+    "txPowerMin":            { "object": 39936, "attr": 2256, "index": 0, "attrType": "COMBO",   "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "txPowerMin"},
+    "txPowerMax":            { "object": 39936, "attr": 2257, "index": 0, "attrType": "COMBO",   "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "txPowerMax"},
+    "currentTxPower":        { "object": 36864, "attr": 645,  "index": 0, "attrType": "CARRIER", "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "currentTxPower"},
+    "totalTxPower":          { "object": 36864, "attr": 967,  "index": 0, "attrType": "CARRIER", "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "totalTxPower"},
+    "antennaGain":           { "object": 36864, "attr": 918,  "index": 0, "attrType": "CARRIER", "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "antennaGain"},
+    "minAntennaGain":        { "object": 36864, "attr": 921,  "index": 0, "attrType": "CARRIER", "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "minAntennaGain"},
+    "maxAntennaGain":        { "object": 36864, "attr": 920,  "index": 0, "attrType": "CARRIER", "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "maxAntennaGain"},
+    "cableLoss":             { "object": 36864, "attr": 919,  "index": 0, "attrType": "NONE",    "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "cableLoss"},
+    "maxEirp":               { "object": 36864, "attr": 1402, "index": 0, "attrType": "CARRIER", "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "maxEirp"},
+    "beamwidth":             { "object": 36608, "attr": 1393, "index": 0, "attrType": "NONE",    "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "beamwidth"},
+    "azimuth":               { "object": 36608, "attr": 1392, "index": 0, "attrType": "COMBO",   "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "azimuth"},  
+    "frequencyBandId":       { "object": 39936, "attr": 1059, "index": 0, "attrType": "COMBO",   "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "frequencyBandId"},
+    "CPLDVersion":           { "object": 46336, "attr": 2496, "index": 0, "attrType": "CARRIER",  "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "CPLDVersion"},
+    "HWVersion":             { "object": 46336, "attr": 2497, "index": 0, "attrType": "CARRIER", "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "HWVersion"}
+  },
+  "antenna-multi-sector":
+  {
+    "txPower":               { "object": 36864, "attr": 590,  "index": 0, "attrType": "CARRIER", "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "txPower"},
+    "txPowerMin":            { "object": 39936, "attr": 2256, "index": 0, "attrType": "COMBO",   "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "txPowerMin"},
+    "txPowerMax":            { "object": 39936, "attr": 2257, "index": 0, "attrType": "COMBO",   "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "txPowerMax"},
+    "currentTxPower":        { "object": 36864, "attr": 645,  "index": 0, "attrType": "CARRIER", "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "currentTxPower"},
+    "totalTxPower":          { "object": 36864, "attr": 967,  "index": 0, "attrType": "CARRIER", "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "totalTxPower"},
+    "minAntennaGain":        { "object": 36864, "attr": 921,  "index": 0, "attrType": "CARRIER", "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "minAntennaGain"},
+    "maxAntennaGain":        { "object": 36864, "attr": 920,  "index": 0, "attrType": "CARRIER", "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "maxAntennaGain"},
+    "maxEirp":               { "object": 36864, "attr": 1402, "index": 0, "attrType": "CARRIER", "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "maxEirp"},
+    "frequencyBandId":       { "object": 39936, "attr": 1059, "index": 0, "attrType": "COMBO",   "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "frequencyBandId"},
+    "CPLDVersion":           { "object": 46336, "attr": 2496, "index": 0, "attrType": "CARRIER",  "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "CPLDVersion"},
+    "HWVersion":             { "object": 46336, "attr": 2497, "index": 0, "attrType": "CARRIER", "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "HWVersion"},
+    "antennaGain":           { "object": 36864, "attr": 918,  "index": 0, "attrType": "CARRIER", "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "antennaGain"},
+    "cableLoss":             { "object": 36864, "attr": 919,  "index": 0, "attrType": "CARRIER",    "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "cableLoss"},
+    "beamwidth":             { "object": 36608, "attr": 1393, "index": 0, "attrType": "CARRIER",    "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "beamwidth"},
+    "antennaData": [
+      {
+        "antennaType":      { "object": 36864, "attr": 2443, "index": 0, "attrType": "NONE",   "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "AntennaFormFactorPerAntenna"},
+        "name":             { "object": 36864, "attr": 2398, "index": 0, "attrType": "NONE",   "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "name"},
+        "azimuth":          { "object": 36608, "attr": 2400, "index": 0, "attrType": "NONE",   "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "azimuth"},
+        "portModeV":        { "object": 36864, "attr": 2402, "index": 0, "attrType": "NONE",   "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "portModeV"},
+        "portModeH":        { "object": 36864, "attr": 2404, "index": 0, "attrType": "NONE",   "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "portModeH"},
+        "gain":             { "object": 36864, "attr": 2409, "index": 0, "attrType": "NONE",   "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "gain"},
+        "cableLoss2":       { "object": 36864, "attr": 2411, "index": 0, "attrType": "NONE",   "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "cableLoss2"},
+        "beamwidth2":       { "object": 36608, "attr": 2413, "index": 0, "attrType": "NONE",   "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "beamwidth2"},
+        "AntennaDetectionH":{ "object": 36864, "attr": 2420, "index": 0, "attrType": "NONE",   "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "AntennaDetectionH"},
+        "AntennaDetectionV":{ "object": 36864, "attr": 2414, "index": 0, "attrType": "NONE",   "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "AntennaDetectionH"}
+      }
+    ]
+  },
+  "antenna-hsu": 
+  {
+    "antennaConnectionType":     { "object": 36864, "attr": 1237, "index": 0,   "deviceModes": ["HSU_ALL", "HBS_PTP"],  "SwCapabilities": [],           "name": "antennaConnectionType"},
+    "antennaType":               { "object": 36864, "attr": 903,  "index": 0,   "deviceModes": ["HSU_ALL", "HBS_PTP"],  "SwCapabilities": [],           "name": "antennaType"},
+    "txPower":                   { "object": 36864, "attr": 590,  "index": 0,   "deviceModes": ["HSU_ALL", "HBS_PTP"],  "SwCapabilities": [],           "name": "txPower"},
+    "txPowerMin":                { "object": 36864, "attr": 797,  "index": 0,   "deviceModes": ["HSU_ALL", "HBS_PTP"],  "SwCapabilities": [],           "name": "txPowerMin"},
+    "txPowerMax":                { "object": 36864, "attr": 800,  "index": 200, "deviceModes": ["HSU_ALL", "HBS_PTP"],  "SwCapabilities": [],           "name": "txPowerMax"},
+    "currentTxPower":            { "object": 36864, "attr": 645,  "index": 0,   "deviceModes": ["HSU_ALL", "HBS_PTP"],  "SwCapabilities": [],           "name": "currentTxPower"},
+    "totalTxPower":              { "object": 36864, "attr": 967,  "index": 0,   "deviceModes": ["HSU_ALL", "HBS_PTP"],  "SwCapabilities": [],           "name": "totalTxPower"},
+    "antennaGain":               { "object": 36864, "attr": 918,  "index": 0,   "deviceModes": ["HSU_ALL", "HBS_PTP"],  "SwCapabilities": [],           "name": "antennaGain"},
+    "minAntennaGain":            { "object": 36864, "attr": 921,  "index": 0,   "deviceModes": ["HSU_ALL", "HBS_PTP"],  "SwCapabilities": [],           "name": "minAntennaGain"},
+    "maxAntennaGain":            { "object": 36864, "attr": 920,  "index": 0,   "deviceModes": ["HSU_ALL", "HBS_PTP"],  "SwCapabilities": [],           "name": "maxAntennaGain"},
+    "cableLoss":                 { "object": 36864, "attr": 919,  "index": 0,   "deviceModes": ["HSU_ALL", "HBS_PTP"],  "SwCapabilities": [],           "name": "cableLoss"},
+    "maxEirp":                   { "object": 36864, "attr": 1402, "index": 0,   "deviceModes": ["HSU_ALL", "HBS_PTP"],  "SwCapabilities": [],           "name": "maxEirp"},
+    "attachedAntennaIndication": { "object": 36864, "attr": 1936, "index": 0,   "deviceModes": ["HSU_ALL", "HBS_PTP"],  "SwCapabilities": ["LinuxSwu"], "name": "attachedAntennaIndication"},
+    "beamwidth":                 { "object": 36608, "attr": 1393, "index": 0,   "deviceModes": ["HBS_PTP"],             "SwCapabilities": [],           "name": "beamwidth"},
+    "azimuth":                   { "object": 36608, "attr": 1392, "index": 0,   "deviceModes": ["HBS_PTP"],             "SwCapabilities": [],           "name": "azimuth"},
+    "frequencyBandId":           { "object": 39936, "attr": 1059, "index": 0,   "deviceModes": ["HBS_PTP"],             "SwCapabilities": [],           "name": "frequencyBandId"}
+  }, 
+  "system": 
+  {
+    "name":             { "object": 8960,  "attr": 537,  "index": 0, "deviceModes": ["ALL"], "SwCapabilities": [], "name": "name"},
+    "location":         { "object": 8960,  "attr": 538,  "index": 0, "deviceModes": ["ALL"], "SwCapabilities": [], "name": "location"},
+    "sectorId":         { "object": 36608, "attr": 1253, "index": 0, "deviceModes": ["ALL"], "SwCapabilities": [], "name": "sectorId"},
+    "sysObjectId":      { "object": 8960,  "attr": 534,  "index": 0, "deviceModes": ["ALL"], "SwCapabilities": [], "name": "sysObjectId"},
+    "sysDescriptionId": { "object": 8960,  "attr": 644,  "index": 0, "deviceModes": ["ALL"], "SwCapabilities": [], "name": "sysDescriptionId"},
+    "sysContact":       { "object": 8960,  "attr": 536,  "index": 0, "deviceModes": ["ALL"], "SwCapabilities": [], "name": "sysContact"},
+    "sysUptime":        { "object": 8960,  "attr": 535,  "index": 0, "deviceModes": ["ALL"], "SwCapabilities": [], "name": "sysUptime"},
+    "customerId":       { "object": 36608,  "attr": 2515,  "index": 0, "deviceModes": ["HSU_ALL"], "SwCapabilities": [], "name": "customerId"}
+
+  },
+  "systemUnsyncHsu": 
+  {
+    "name":            { "object": 41216, "attr": 1160, "index": 0, "attrType": "HSU", "deviceModes": ["HSU_REMOTE"],  "SwCapabilities": [], "name": "name"},
+    "location":        { "object": 41216, "attr": 1163, "index": 0, "attrType": "HSU", "deviceModes": ["HSU_REMOTE"],  "SwCapabilities": [], "name": "location"},
+    "customerId":      { "object": 36608,  "attr": 2515,  "index": 0, "deviceModes": ["HSU_ALL"], "SwCapabilities": [], "name": "customerId"}
+  },
+  "coordinates": 
+  {
+    "latitude":           { "object": 40960, "attr": 1109, "index": 0, "deviceModes": ["ALL"],                  "SwCapabilities": [], "name": "latitude"},
+    "longitude":          { "object": 40960, "attr": 1111, "index": 0, "deviceModes": ["ALL"],                  "SwCapabilities": [], "name": "longitude"},
+    "location":           { "object": 36608, "attr": 1391, "index": 0, "deviceModes": ["ALL"],                  "SwCapabilities": [], "name": "location"},
+    "height":             { "object": 36608, "attr": 2346, "index": 0, "deviceModes": ["HBS_TVWS", "HSU_TVWS"], "SwCapabilities": [], "name": "height"},
+    "heightUncertainty":  { "object": 36608, "attr": 2396, "index": 0, "deviceModes": ["HBS_TVWS", "HSU_TVWS"], "SwCapabilities": [], "name": "heightUncertainty"},
+    "gpsUncertainty":     { "object": 40960, "attr": 2345, "index": 0, "deviceModes": ["HBS_TVWS", "HSU_TVWS"], "SwCapabilities": [], "name": "gpsUncertainty"},
+    "gpsAntennaType":     { "object": 36864, "attr": 1845, "index": 0, "deviceModes": ["HBS_ALL"],              "SwCapabilities": [], "name": "gpsAntennaType"},
+    "altitude":           { "object": 40960, "attr": 1147, "index": 0, "deviceModes": ["ALL"], "SwCapabilities": [], "name": "altitude" },
+    "numOfSatellites":    { "object": 40960, "attr": 1113, "index": 0, "deviceModes": ["ALL"], "SwCapabilities": [], "name": "numOfSatellites" },
+    "status":             { "object": 40960, "attr": 1581, "index": 0, "deviceModes": ["ALL"], "SwCapabilities": [], "name": "status" }
+  },
+  "trap_destinations": 
+  {
+    "traps": 
+    [
+      { 
+        "hostIndex":     { "object": 8960, "attr": 1544, "index": 0, "deviceModes": ["ALL"], "SwCapabilities": [], "name": "hostIndex"},
+        "hostIp":        { "object": 8960, "attr": 743,  "index": 0, "deviceModes": ["ALL"], "SwCapabilities": [], "name": "hostIp"},
+        "hostIpV6":      { "object": 8960, "attr": 1629, "index": 0, "deviceModes": ["ALL"], "SwCapabilities": [], "name": "hostIpV6"},
+        "hostPort":      { "object": 8960, "attr": 744,  "index": 0, "deviceModes": ["ALL"], "SwCapabilities": [], "name": "hostPort"},
+        "securityModel": { "object": 8960, "attr": 1540, "index": 0, "deviceModes": ["ALL"], "SwCapabilities": [], "name": "securityModel"},
+        "username":      { "object": 8960, "attr": 1541, "index": 0, "deviceModes": ["ALL"], "SwCapabilities": [], "name": "username"},
+        "password":      { "object": 8960, "attr": 1542, "index": 0, "deviceModes": ["ALL"], "SwCapabilities": [], "name": "password"}
+      }
+    ]
+  },
+  "inventory": 
+  {
+    "productName":        { "object": 36608, "attr": 870,  "index": 0, "deviceModes": ["ALL"],                  "SwCapabilities": [], "name": "productName"},
+    "swVersion":          { "object": 2560,  "attr": 194,  "index": 0, "deviceModes": ["ALL"],                  "SwCapabilities": [], "name": "swVersion"},
+    "hwVersion":          { "object": 2560,  "attr": 195,  "index": 0, "deviceModes": ["ALL"],                  "SwCapabilities": [], "name": "hwVersion"},
+    "radioVersion":       { "object": 2560,  "attr": 1842, "index": 0, "deviceModes": ["ALL"],                  "SwCapabilities": [], "name": "radioVersion"},
+    "macAddress":         { "object": 2560 , "attr": 196,  "index": 0, "deviceModes": ["ALL"],                  "SwCapabilities": [], "name": "macAddress"},
+    "serial":             { "object": 2560,  "attr": 964,  "index": 0, "deviceModes": ["ALL"],                  "SwCapabilities": [], "name": "serial"},
+    "aggregateCapacity":  { "object": 36352, "attr": 1500, "index": 0, "deviceModes": ["ALL"],                  "SwCapabilities": [], "name": "aggregateCapacity"},
+    "temperature":        { "object": 2560,  "attr": 646,  "index": 0, "deviceModes": ["ALL"],                  "SwCapabilities": [], "name": "temperature"},
+    "upTime":             { "object": 8960,  "attr": 535,  "index": 0, "deviceModes": ["ALL"],                  "SwCapabilities": [], "name": "upTime"},
+    "powerConsumption":   { "object": 2560,  "attr": 1664, "index": 0, "deviceModes": ["HBS_ALL"],              "SwCapabilities": [], "name": "powerConsumption"},
+    "TvwsRulesetParams":  { "object": 36608, "attr": 2344, "index": 0, "deviceModes": ["HBS_TVWS", "HSU_TVWS"], "SwCapabilities": [], "name": "TvwsRulesetParams"},
+    "aesEncryption":      { "object": 36608, "attr": 1552, "index": 0, "deviceModes": ["ALL"], "SwCapabilities": [], "name": "aesEncryption"},
+    "dyingGasp":          { "object": 2560,  "attr": 2495, "index": 0, "deviceModes": ["ALL"], "SwCapabilities": [], "name": "dyingGasp"},
+    "HWModel":            { "object": 2560,  "attr": 2522, "index": 0, "deviceModes": ["ALL"], "SwCapabilities": [], "name": "HWModel"}
+  },
+  "pre-bands": 
+  {
+    "CompressedBands":          { "object": 39936, "attr": 2090, "index": 1, "attrType": "CARRIER", "deviceModes": ["HBS_ALL"],              "SwCapabilities": [], "name": "CompressedBands"},
+    "numOfSubBands":            { "object": 39936, "attr": 990,  "index": 0, "attrType": "NONE",    "deviceModes": ["HSU_LOCAL", "HBS_ALL"], "SwCapabilities": [], "name": "numOfSubBands"},
+    "allowableChannels":        { "object": 36864, "attr": 664,  "index": 0, "attrType": "CARRIER", "deviceModes": ["HBS_ALL"],              "SwCapabilities": [], "name": "allowableChannels"}, 
+    "frequency":                { "object": 36864, "attr": 679,  "index": 0, "attrType": "CARRIER", "deviceModes": ["HBS_ALL"],              "SwCapabilities": [], "name": "frequency"},
+    "highResolutionFrequency":  { "object": 36864, "attr": 588,  "index": 0, "attrType": "CARRIER", "deviceModes": ["HBS_ALL"],              "SwCapabilities": [], "name": "highResolutionFrequency"},
+    "channelBw":                { "object": 36864, "attr": 803,  "index": 0, "attrType": "CARRIER", "deviceModes": ["HBS_ALL"],              "SwCapabilities": [], "name": "channelBw"},
+    "currentRatio":             { "object": 43264, "attr": 1285, "index": 0, "attrType": "NONE",    "deviceModes": ["HBS_ALL"],              "SwCapabilities": [], "name": "currentRatio"},
+    "cbwTable": 
+    [
+      {
+        "minRatioForAllCbw":    { "object": 43264, "attr": 1314, "index": 0,"deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "minRatioForAllCbw"},
+        "maxRatioForAllCbw":    { "object": 43264, "attr": 1315, "index": 0,"deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "maxRatioForAllCbw"}
+      }
+    ],
+    "currentfrequencyBandId":   { "object": 36608, "attr": 958,  "index": 0, "deviceModes": ["HSU_LOCAL"], "SwCapabilities": [], "name": "currentfrequencyBandId"}  
+  },
+  "bands": 
+  {
+    "bandsData": 
+    [
+      {
+        "subBandIndex":             { "object": 39936, "attr": 996,  "index": 0, "deviceModes": ["HSU_LOCAL", "HBS_ALL"], "SwCapabilities": [], "name": "subBandIndex"},
+        "subBandfrequencyBandId":   { "object": 39936, "attr": 1059, "index": 0, "deviceModes": ["HSU_LOCAL", "HBS_ALL"], "SwCapabilities": [], "name": "subBandfrequencyBandId"},
+        "subBandDescription":       { "object": 39936, "attr": 1304, "index": 0, "deviceModes": ["HSU_LOCAL", "HBS_ALL"], "SwCapabilities": [], "name": "subBandDescription"},
+        "subBandId":                { "object": 39936, "attr": 987,  "index": 0, "deviceModes": ["HSU_LOCAL", "HBS_ALL"], "SwCapabilities": [], "name": "subBandId"},
+        "subBandChannelBandwidth":  { "object": 39936, "attr": 1439, "index": 0, "deviceModes": ["HBS_ALL"],              "SwCapabilities": [], "name": "subBandChannelBandwidth"},
+        "subBandInstallFreq":       { "object": 39936, "attr": 989,  "index": 0, "deviceModes": ["HBS_ALL"],              "SwCapabilities": [], "name": "subBandInstallFreq"},
+        "SubBandAllowableChannels": { "object": 39936, "attr": 1443, "index": 0, "deviceModes": ["HBS_ALL"],              "SwCapabilities": [], "name": "SubBandAllowableChannels"},
+        "subBandDfsState":          { "object": 39936, "attr": 1448, "index": 0, "deviceModes": ["HSU_LOCAL", "HBS_ALL"], "SwCapabilities": [], "name": "subBandDfsState"},
+        "subBandFreqResolution":    { "object": 39936, "attr": 1446, "index": 0, "deviceModes": ["HSU_LOCAL"],                          "SwCapabilities": [], "name": "subBandFreqResolution"}, 
+        "subBandEnabled":           { "object": 39936, "attr": 991,  "index": 0, "deviceModes": ["HSU_LOCAL"],                          "SwCapabilities": [], "name": "subBandEnabled"} 
+      }
+    ]
+  },
+  "current-band": 	   
+  {
+    "minFreq": 		         { "object": 39936, "attr": 1440, "index": 0, "attrType": "COMBO",   "deviceModes": ["HSU_LOCAL", "HBS_ALL"], "SwCapabilities": [], "name": "subBandMinFreq"},
+    "maxFreq": 		         { "object": 39936, "attr": 1441, "index": 0, "attrType": "COMBO",   "deviceModes": ["HSU_LOCAL", "HBS_ALL"], "SwCapabilities": [], "name": "subBandMaxFreq"},
+    "resolution": 	       { "object": 39936, "attr": 1446, "index": 0, "attrType": "COMBO",   "deviceModes": ["HSU_LOCAL", "HBS_ALL"], "SwCapabilities": [], "name": "subBandResolution"},
+    "sectorChannelBW": 	   { "object": 36608, "attr": 1298, "index": 0, "attrType": "CARRIER", "deviceModes": ["HSU_LOCAL", "HBS_ALL"], "SwCapabilities": [], "name": "sectorChannelBW"},
+    "channelAdminState5":  { "object": 39936, "attr": 1434, "index": 0, "attrType": "COMBO",   "deviceModes": ["HSU_LOCAL", "HBS_ALL"], "SwCapabilities": [], "name": "channelAdminState5"},
+    "channelAdminState10": { "object": 39936, "attr": 1435, "index": 0, "attrType": "COMBO",   "deviceModes": ["HSU_LOCAL", "HBS_ALL"], "SwCapabilities": [], "name": "channelAdminState10"},
+    "channelAdminState20": { "object": 39936, "attr": 1436, "index": 0, "attrType": "COMBO",   "deviceModes": ["HSU_LOCAL", "HBS_ALL"], "SwCapabilities": [], "name": "channelAdminState20"},
+    "channelAdminState40": { "object": 39936, "attr": 1437, "index": 0, "attrType": "COMBO",   "deviceModes": ["HSU_LOCAL", "HBS_ALL"], "SwCapabilities": [], "name": "channelAdminState40"},
+    "channelAdminState80": { "object": 39936, "attr": 1677, "index": 0, "attrType": "COMBO",   "deviceModes": ["HSU_LOCAL", "HBS_ALL"], "SwCapabilities": [], "name": "channelAdminState80"},
+    "channelAdminState7":  { "object": 39936, "attr": 1872, "index": 0, "attrType": "COMBO",   "deviceModes": ["HSU_LOCAL", "HBS_ALL"], "SwCapabilities": [], "name": "channelAdminState7"},
+    "channelAdminState14": { "object": 39936, "attr": 1873, "index": 0, "attrType": "COMBO",   "deviceModes": ["HSU_LOCAL", "HBS_ALL"], "SwCapabilities": [], "name": "channelAdminState14"}
+  },
+  "lan-ports": {
+    "lanPortData": [
+      {
+        "portIndex":        { "object": 36352, "attr": 716, "index": 0, "deviceModes": ["ALL"], "SwCapabilities": [], "name": "portIndex"},
+        "currentPortState": { "object": 36352, "attr": 713, "index": 0, "deviceModes": ["ALL"], "SwCapabilities": [], "name": "currentPortState"},
+        "desiredPortState": { "object": 36352, "attr": 714, "index": 0, "deviceModes": ["ALL"], "SwCapabilities": [], "name": "desiredPortState"},
+        "crcErrors":        { "object": 8960,  "attr": 907, "index": 0, "deviceModes": ["ALL"], "SwCapabilities": [], "name": "crcErrors"},
+        "jumboFrameSize":   { "object": 8960, "attr": 1507, "index": 0, "deviceModes": ["ALL"], "SwCapabilities": [], "name": "jumboFrameSize"}
+      }
+    ],
+    "gbeCapability":   { "object": 2560, "attr": 1236, "index": 0, "deviceModes": ["ALL"], "SwCapabilities": [], "name": "gbeCapability"},
+    "sfpSupported":    { "object": 2560, "attr": 1844, "index": 0, "deviceModes": ["ALL"], "SwCapabilities": [], "name": "sfpSupported"},
+    "mainTrafficPort": { "object": 2560, "attr": 2293, "index": 0, "deviceModes": ["ALL"], "SwCapabilities": [], "name": "mainTrafficPort"}
+  },
+  "ip-forwarding":
+  {
+    "ipForwarding":    { "object": 2560, "attr": 2535, "index": 0, "deviceModes": ["ALL"], "SwCapabilities": ["IPForwarding"], "name": "ipForwarding"}
+
+  },
+  "ntp": 
+  {
+    "ntpIpAddress":   { "object": 39168, "attr": 788,  "index": 0, "deviceModes": ["ALL"], "SwCapabilities": [],       "name": "ntpIpAddress"},
+    "ntpIpV6Address": { "object": 39168, "attr": 1628, "index": 0, "deviceModes": ["ALL"], "SwCapabilities": ["IpV6"], "name": "ntpIpV6Address"},
+    "ntpOffset":      { "object": 39168, "attr": 789,  "index": 0, "deviceModes": ["ALL"], "SwCapabilities": [],       "name": "ntpOffset"},
+    "realDateTime":   { "object": 39168, "attr": 792,  "index": 0, "deviceModes": ["ALL"], "SwCapabilities": [],       "name": "realDateTime"}
+  },
+  "buzzer": 
+  {
+    "mode": { "object": 36608, "attr": 642, "index": 0, "deviceModes": ["ALL"], "SwCapabilities": [], "name": "mode"}    
+  },
+  "wifi": 
+  {
+    "mode":         { "object": 2560,  "attr": 1578, "index": 0, "deviceModes": ["ALL"], "SwCapabilities": [], "name": "mode" },
+    "channel":      { "object": 47360, "attr": 1683, "index": 0, "deviceModes": ["ALL"], "SwCapabilities": [], "name": "channel"},
+    "txPower":      { "object": 47360, "attr": 1685, "index": 0, "deviceModes": ["ALL"], "SwCapabilities": [], "name": "txPower"},
+    "maxTxPower":   { "object": 47360, "attr": 1922, "index": 0, "deviceModes": ["ALL"], "SwCapabilities": [], "name": "maxTxPower"},
+    "ssid":         { "object": 47360, "attr": 1686, "index": 0, "deviceModes": ["ALL"], "SwCapabilities": [], "name": "ssid"},
+    "securityType": { "object": 47360, "attr": 1687, "index": 0, "deviceModes": ["ALL"], "SwCapabilities": [], "name": "securityType"},
+    "password":     { "object": 47360, "attr": 1688, "index": 0, "deviceModes": ["ALL"], "SwCapabilities": [], "name": "password"},
+    "network":      { "object": 47360, "attr": 1689, "index": 0, "deviceModes": ["ALL"], "SwCapabilities": [], "name": "network"},
+    "ipAdress":     { "object": 2560,  "attr": 185,  "index": 0, "deviceModes": ["ALL"], "SwCapabilities": [], "name": "ipAdress"},
+    "subnetMask":   { "object": 2560,  "attr": 186,  "index": 0, "deviceModes": ["ALL"], "SwCapabilities": [], "name": "subnetMask"},
+    "status":       { "object": 47360, "attr": 1693, "index": 0, "deviceModes": ["ALL"], "SwCapabilities": [], "name": "status"},
+    "rssiTable": 
+    [
+      {
+        "rssiAndMac": { "object": 47360, "attr": 1924, "index": 0, "deviceModes": ["ALL"], "SwCapabilities": [], "name": "rssiAndMac"}
+      }
+    ]
+  },
+  "wifi_status": 
+  {
+    "mode":   { "object": 2560,  "attr": 1578, "index": 0 , "deviceModes": ["ALL"], "SwCapabilities": [], "name": "mode"},
+    "status": { "object": 47360, "attr": 1693, "index": 0 , "deviceModes": ["ALL"], "SwCapabilities": [], "name": "status"}
+  },
+   "SecuredSync":
+  {
+    "SecuredSync": { "object": 36864, "attr": 2299, "index": 0, "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "SecuredSync"}
+  },
+   "backhaulSuList":
+  {
+    "backhaulSuList": { "object": 36352, "attr": 2430, "index": 0, "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "suList"}
+  },
+  "redundancy":
+  {
+    "redundancyRole"      : { "object": 36608, "attr": 2437, "index": 0, "attrType": "ALL", "deviceModes": ["ALL"], "SwCapabilities": [], "name": "redundancyRole"},
+    "hbsAirState"         : { "object": 36608, "attr": 1168, "index": 0, "attrType": "HBS", "deviceModes": ["ALL"], "SwCapabilities": [], "name": "hbsAirState"},
+    "failureReason"       : { "object": 36608, "attr": 2448, "index": 0, "attrType": "ALL", "deviceModes": ["ALL"], "SwCapabilities": [], "name": "failureReason"},
+    "peerIp"              : { "object": 36608, "attr": 2435, "index": 0, "attrType": "ALL", "deviceModes": ["ALL"], "SwCapabilities": [], "name": "peerIp"},
+    "cpIp"                : { "object": 36608, "attr": 2441, "index": 0, "attrType": "ALL", "deviceModes": ["ALL"], "SwCapabilities": [], "name": "cpIp"},
+    "hsuAirState"         : { "object": 36608, "attr": 1171, "index": 0, "attrType": "HSU", "deviceModes": ["ALL"], "SwCapabilities": [], "name": "hsuAirState"},
+    "wirelessConnectionTO": { "object": 36608, "attr": 2453, "index": 0, "attrType": "HSU", "deviceModes": ["ALL"], "SwCapabilities": [], "name": "wirelessConnectionTO"}
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "general": 
+  {
+    "gen3Backwards":     { "object": 48384, "attr": 1900, "index": 0, "deviceModes": ["HBS_SECTOR", "HBS_TVWS"], "SwCapabilities": [], "name": "gen3Backwards"},
+    "agingTime":         { "object": 36352, "attr": 1203, "index": 0, "deviceModes": ["HBS_ALL"],                "SwCapabilities": [], "name": "agingTime"}
+  },
+
+  "current-utilization":
+  {
+    "carrierData":
+    [
+        {
+          "totalDl":           { "object": 36608, "attr": 2104, "index": 0, "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "totalDl"},
+          "totalUl":           { "object": 36608, "attr": 2284, "index": 0, "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "totalUl"},
+          "usedDl":            { "object": 36608, "attr": 2102, "index": 0, "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "usedDl"},
+          "usedUl":            { "object": 36608, "attr": 2103, "index": 0, "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "usedUl"}
+        }
+    ]
+  },
+  "carrier-switch-history":
+  {
+    "history1":     { "object": 36608, "attr": 2455, "index": 1, "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "history1"},
+    "history2":     { "object": 36608, "attr": 2455, "index": 2, "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "history2"},
+    "sysuptime":    {"object": 8960, "attr": 535, "index": 0, "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "sysUpTime"},
+    "switchCarrierMode":  { "object": 36352, "attr": 2429, "index": 0, "attrType": "CARRIER", "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "switchCarrier"}
+  }
+}

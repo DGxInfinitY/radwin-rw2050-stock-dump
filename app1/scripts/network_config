@@ -1,0 +1,96 @@
+#!/bin/ash
+
+if grep -q gateway /etc/config/network; then
+        echo Nothing to be done since gateway already configured   
+else
+        uci set network.lan.gateway=10.0.0.1
+        uci commit
+
+fi
+
+uci set network.lan.ifname='eth0 rdwair0'
+
+overwrite=0
+
+# update network configuration for Management VLAN support
+my_proto=$(uci show network.lan.proto | cut -d "'" -f2)
+if [ $my_proto = static ]; then
+	# Save IP Parameters from mng_addr and mng_vlan ifaces if they exist
+	cur_mng_addr=$(uci show network.mng_addr | grep "network.mng_addr=interface" | cut -d "=" -f2)
+	cur_mng_vlan=$(uci show network.mng_vlan | grep "network.mng_vlan=interface" | cut -d "=" -f2)
+	if [[ "$cur_mng_addr" = "interface" && "$cur_mng_vlan" == "interface" ]]; then
+		# echo "Store IP Parameters" > /tmp/debug_config.txt
+		echo "Store IP Parameters"
+		overwrite=1
+		cur_ip=$(uci show network.mng_addr.ipaddr | cut -d "'" -f2)
+		cur_netmask=$(uci show network.mng_addr.netmask | cut -d "'" -f2)
+		cur_ip6=$(uci show network.mng_addr.ip6assign | cut -d "'" -f2)
+		cur_gateway=$(uci show network.mng_addr.gateway | cut -d "'" -f2)
+		cur_ip6=$(uci show network.mng_addr.ip6addr | cut -d "'" -f2)
+		cur_gateway6=$(uci show network.mng_addr.ip6gw | cut -d "'" -f2)
+		cur_ifname=$(uci show network.mng_addr.ifname | cut -d "'" -f2)
+		cur_vlan_ifname=$(uci show network.mng_vlan.ifname | cut -d "'" -f2)
+		cur_vlan_auto=$(uci show network.mng_vlan.auto | cut -d "'" -f2)
+		# echo "Mng Current Params: $cur_ip $cur_netmask $cur_ip6 $cur_gateway $cur_ifname" >> /tmp/debug_config.txt
+	fi
+
+	# store curent lan interface IP parameters
+	my_ip=$(uci show network.lan.ipaddr | cut -d "'" -f2)
+	my_netmask=$(uci show network.lan.netmask | cut -d "'" -f2)
+	my_ip6asign=$(uci show network.lan.ip6assign | cut -d "'" -f2)
+	my_gateway=$(uci show network.lan.gateway | cut -d "'" -f2)
+	my_ip6=$(uci show network.lan.ip6addr | cut -d "'" -f2)
+	my_gateway6=$(uci show network.lan.ip6gw | cut -d "'" -f2)
+	
+	# delete unnecessary parameters
+	uci delete network.lan.proto
+	uci delete network.lan.ipaddr
+	uci delete network.lan.netmask
+	uci delete network.lan.ip6assign
+	uci delete network.lan.gateway
+	uci delete network.lan.ip6addr
+	uci delete network.lan.ip6gw
+	
+	# add mng_addr interface
+	my_iface=$(uci add network interface)
+	uci rename network.$my_iface=mng_addr
+	uci set network.mng_addr.proto=$my_proto
+	uci set network.mng_addr.ipaddr=$my_ip
+	uci set network.mng_addr.netmask=$my_netmask
+	uci set network.mng_addr.ip6assign=$my_ip6assign
+	uci set network.mng_addr.gateway=$my_gateway
+	uci set network.mng_addr.ip6addr=$my_ip6
+	uci set network.mng_addr.ip6gw=$my_gateway6
+	uci set network.mng_addr.ifname=@lan
+
+	# add mng_vlan interface
+	my_iface=$(uci add network interface)
+	uci rename network.$my_iface=mng_vlan
+	uci set network.mng_vlan.ifname='@lan.1000'
+	uci set network.mng_vlan.auto='0'
+	
+	if [ $overwrite -eq 1 ]; then
+		# Overwrite mng parameters from the previously configured
+		# echo "Restore Network IP Params" >> /tmp/debug_config.txt
+		echo "Restore Network IP Params"
+		uci set network.mng_addr.ipaddr=$cur_ip
+		uci set network.mng_addr.netmask=$cur_netmask
+		uci set network.mng_addr.ip6assign=$cur_ip6
+		uci set network.mng_addr.gateway=$cur_gateway
+		uci set network.mng_addr.ip6addr=$cur_ip6
+		uci set network.mng_addr.ip6gw=$cur_gateway6
+		uci set network.mng_addr.ifname=$cur_ifname
+		uci set network.mng_vlan.ifname=$cur_vlan_ifname
+		uci set network.mng_vlan.auto=$cur_vlan_auto
+	fi
+fi
+
+# Switch configuration to allow VLAN
+while uci -q delete network.@switch_vlan[0]; do :; done
+uci add network switch_vlan
+# Reserve VLAN 1 for internal use
+uci set network.@switch_vlan[-1].device='switch0'   
+uci set network.@switch_vlan[-1].vlan='1'
+uci set network.@switch_vlan[-1].ports='0t 5'
+
+uci commit

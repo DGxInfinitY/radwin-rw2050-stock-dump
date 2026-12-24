@@ -1,0 +1,9 @@
+Package: tcpdump
+Version: 4.7.4-4
+Depends: libc, libpcap
+Source: package/network/utils/tcpdump
+Section: net
+Maintainer: Felix Fietkau <nbd@openwrt.org>
+Architecture: ipq806x
+Installed-Size: 306086
+Description:  Network monitoring and data acquisition tool

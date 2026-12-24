@@ -1,0 +1,31 @@
+{
+  "sectorId":                  { "object": 36608, "attr": 1253, "index": 1,   "deviceModes": ["HSU_LOCAL"], "SwCapabilities": [], "name": "sectorId"},
+  "antennaConnectionType":     { "object": 36864, "attr": 1237, "index": 1,   "deviceModes": ["HSU_LOCAL"], "SwCapabilities": [], "name": "antennaConnectionType"},
+  "currentFrequency":          { "object": 36864, "attr": 679,  "index": 1,   "deviceModes": ["HSU_LOCAL"], "SwCapabilities": [], "name": "currentFrequency"},
+  "currentBand":               { "object": 36608, "attr": 988,  "index": 1,   "deviceModes": ["HSU_LOCAL"], "SwCapabilities": [], "name": "currentBand"},
+  "currentCbw":                { "object": 36864, "attr": 803,  "index": 1,   "deviceModes": ["HSU_LOCAL"], "SwCapabilities": [], "name": "currentCbw"},
+  "desiredTxPower":            { "object": 36864, "attr": 590,  "index": 1,   "deviceModes": ["HSU_LOCAL"], "SwCapabilities": [], "name": "desiredTxPower"},
+  "minTxPower":                { "object": 36864, "attr": 797,  "index": 1,   "deviceModes": ["HSU_LOCAL"], "SwCapabilities": [], "name": "minTxPower"},
+  "maxTxPower":                { "object": 36864, "attr": 800,  "index": 200, "deviceModes": ["HSU_LOCAL"], "SwCapabilities": [], "name": "maxTxPower"},
+  "antennaGain":               { "object": 36864, "attr": 918,  "index": 1,   "deviceModes": ["HSU_LOCAL"], "SwCapabilities": [], "name": "antennaGain"},
+  "minAntennaGain":            { "object": 36864, "attr": 921,  "index": 1,   "deviceModes": ["HSU_LOCAL"], "SwCapabilities": [], "name": "minAntennaGain"},
+  "maxAntennaGain":            { "object": 36864, "attr": 920,  "index": 1,   "deviceModes": ["HSU_LOCAL"], "SwCapabilities": [], "name": "maxAntennaGain"},
+  "antennaType":               { "object": 36864, "attr": 903,  "index": 1,   "deviceModes": ["HSU_LOCAL"], "SwCapabilities": [], "name": "antennaType"},
+  "attachedAntennaIndication": { "object": 36864, "attr": 1936, "index": 1,   "deviceModes": ["HSU_LOCAL"], "SwCapabilities": [], "name": "attachedAntennaIndication"},
+  "hsuCompressedMonitor":      { "object": 36608, "attr": 1222, "index": 0,   "deviceModes": ["HSU_LOCAL"], "SwCapabilities": [], "name": "hsuCompressedMonitor"},
+  "range":                     { "object": 36864, "attr": 828,  "index": 0,   "deviceModes": ["HSU_LOCAL"], "SwCapabilities": [], "name": "range"}, 
+  "cableLoss":                 { "object": 36864, "attr": 919,  "index": 1,   "deviceModes": ["HSU_LOCAL"], "SwCapabilities": [], "name": "cableLoss"},
+  "hsuType":                   { "object": 36864, "attr": 1384, "index": 1,   "deviceModes": ["HSU_LOCAL"], "SwCapabilities": [], "name": "hsuType"},
+  "mobilityLevel":             { "object": 36864, "attr": 1385, "index": 1,   "deviceModes": ["HSU_LOCAL"], "SwCapabilities": [], "name": "mobilityLevel"},
+  "geoLocation":               { "object": 36608, "attr": 1391, "index": 0,   "deviceModes": ["HSU_LOCAL"], "SwCapabilities": [], "name": "geoLocation"},
+  "altitude":                  { "object": 40960, "attr": 1147, "index": 0,   "deviceModes": ["HSU_LOCAL"], "SwCapabilities": [], "name": "altitude"},
+  "aggregateCapacity":         { "object": 36352, "attr": 1500, "index": 0,   "deviceModes": ["HSU_LOCAL"], "SwCapabilities": [], "name": "aggregateCapacity"},
+  "options": {
+    "antennaTypeList": [
+      "Dual",
+      "External"
+    ],
+    "cbwList": [] , 
+    "hsuAvailableTypes":[]
+  }
+}

@@ -1,0 +1,4 @@
+/lib/modules/3.14.43/cryptosoft.ko
+/etc/modules.d/09-crypto-ocf
+/lib/modules/3.14.43/cryptodev.ko
+/lib/modules/3.14.43/ocf.ko

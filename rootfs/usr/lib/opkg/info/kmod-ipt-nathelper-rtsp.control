@@ -1,0 +1,9 @@
+Package: kmod-ipt-nathelper-rtsp
+Version: 3.14.43+2.3-1
+Depends: kernel (=3.14.43-1-daafb31db719c2a6aebe1e757c7c737d), kmod-ipt-core, kmod-ipt-conntrack-extra, kmod-ipt-nat
+Source: package/network/utils/xtables-addons
+Section: kernel
+Maintainer: Jo-Philipp Wich <jow@openwrt.org>
+Architecture: ipq806x
+Installed-Size: 7036
+Description:  RTSP Conntrack and NAT netfilter module

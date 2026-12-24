@@ -1,0 +1,35 @@
+#!/bin/sh
+
+DIR="$(dirname $(readlink -f $0))"
+
+cond=running
+while IFS= read -r line; do
+	if [ $cond = running ]; then
+		case "$line" in
+		*=*)
+			echo $line >> /tmp/tmp_rev
+			;;
+		*)
+			md5_crc=${line//[[:alpha:]]/}
+			cond=stop
+		esac
+	fi
+done < $1
+
+if [ ! -f /tmp/tmp_rev ]; then
+    echo ">>> Error: Could not calculate checksum"
+	exit 1
+fi
+
+dirty=`md5sum /tmp/tmp_rev | cut -d ' ' -f1`
+md5_calc=$(uci get vendor.hw_rev.MD5) 
+if [ $md5_calc != $md5_crc ]; then
+	echo Update HW_REV in UCI
+	rm -f /tmp/tmp_rev
+	. $DIR/uci_hw_rev /tmp/hw_rev_flash
+else
+	echo HW_REV in UCI is up to date
+fi
+
+rm -f /tmp/tmp_rev
+

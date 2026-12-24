@@ -1,0 +1,8 @@
+Package: freeradius-client
+Version: ccdff6bcfcced76c0aa355a6ded8b6f2c65a0722
+Depends: libc
+Source: package/libs/freeradius-client
+Section: libs
+Architecture: ipq806x
+Installed-Size: 64676
+Description:  The FreeRADIUS client (without nettle)

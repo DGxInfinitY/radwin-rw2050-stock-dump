@@ -1,0 +1,5 @@
+#!/bin/sh
+
+
+openssl req -new -nodes -key /etc/ssl/certs/privkey.pem -out /tmp/web.csr -subj "/O=ODU/CN=$1"
+openssl req -x509 -days 11499 -key /etc/ssl/certs/privkey.pem -in /tmp/web.csr -out /etc/ssl/certs/cacert.pem

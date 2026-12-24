@@ -1,0 +1,8 @@
+Package: python-idna
+Version: 2.6-1
+Depends: libc, python, python-setuptools
+Source: package/utils/python-idna
+Section: language-python
+Architecture: ipq806x
+Installed-Size: 54129
+Description:  Various helpers to pass trusted data to untrusted environments and back.

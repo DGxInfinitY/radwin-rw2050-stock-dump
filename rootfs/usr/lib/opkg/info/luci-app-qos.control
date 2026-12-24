@@ -1,0 +1,9 @@
+Package: luci-app-qos
+Version: git-f8d4c2de8-1
+Depends: libc, qos-scripts
+Source: qca/feeds/luci/contrib/package/luci
+Section: luci
+Maintainer: LuCI Development Team <luci@lists.subsignal.org>
+Architecture: ipq806x
+Installed-Size: 9835
+Description:  Quality of Service configuration module

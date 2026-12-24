@@ -1,0 +1,14 @@
+{
+    "geoLocation":          {"object": 36608, "attr": 1391, "index": 0, "deviceModes": ["HSU" , "HBS"] , "SwCapabilities": [], "name": "geoLocation"},
+    "confirmInstallation":  {"object": 36608, "attr": 1373, "index": 0, "deviceModes": ["HSU" , "HBS"] , "SwCapabilities": [], "name": "confirmInstallation"},
+    "installationDateTime": {"object": 36352, "attr": 2016, "index": 0, "deviceModes": ["HSU" , "HBS"] , "SwCapabilities": [], "name": "installationDateTime"},
+    "installationSrvType":  {"object": 36352, "attr": 2017, "index": 0, "deviceModes": ["HSU" , "HBS"] , "SwCapabilities": [], "name": "installationSrvType"},
+    "installationBandId":   {"object": 36352, "attr": 2018, "index": 0, "deviceModes": ["HSU" , "HBS"] , "SwCapabilities": [], "name": "installationBandId"},
+    "installationCBW":      {"object": 36352, "attr": 2019, "index": 0, "deviceModes": ["HSU" , "HBS"] , "SwCapabilities": [], "name": "installationCBW"},
+    "installationFreq":     {"object": 36352, "attr": 2020, "index": 0, "deviceModes": ["HSU" , "HBS"] , "SwCapabilities": [], "name": "installationFreq"},
+    "installationUlRss":    {"object": 36352, "attr": 2021, "index": 0, "deviceModes": ["HSU" , "HBS"] , "SwCapabilities": [], "name": "installationUlRss"},
+    "installationDlRss":    {"object": 36352, "attr": 2022, "index": 0, "deviceModes": ["HSU" , "HBS"] , "SwCapabilities": [], "name": "installationDlRss"},
+    "installationUlTput":   {"object": 36352, "attr": 2023, "index": 0, "deviceModes": ["HSU" , "HBS"] , "SwCapabilities": [], "name": "installationUlTput"},
+    "installationDlTput":   {"object": 36352, "attr": 2024, "index": 0, "deviceModes": ["HSU" , "HBS"] , "SwCapabilities": [], "name": "installationDlTput"},
+    "installationGenStr":   {"object": 36352, "attr": 2025, "index": 0, "deviceModes": ["HSU" , "HBS"] , "SwCapabilities": [], "name": "installationGenStr"}
+}

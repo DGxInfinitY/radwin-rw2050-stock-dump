@@ -1,0 +1,8 @@
+
+  {
+    "antennaConnectionType": { "object": 36864, "attr": 1237,"index": 0, "deviceModes": ["HSU" ,"HBS"] , "SwCapabilities": [] },
+    "antennaGain":           { "object": 36864, "attr": 918, "index": 0, "deviceModes": ["HSU" ,"HBS"] , "SwCapabilities": [] },
+    "cableLoss":             { "object": 36864, "attr": 919, "index": 0, "deviceModes": ["HSU" ,"HBS"] , "SwCapabilities": [] }
+  }
+
+

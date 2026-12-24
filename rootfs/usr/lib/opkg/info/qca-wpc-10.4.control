@@ -1,0 +1,9 @@
+Package: qca-wpc-10.4
+Version: g223060ff6a46-dirty-1
+Depends: libc, kmod-qca-wifi-10.4, libpthread
+Source: qca/feeds/qca_10_4/net/qca-wpc-10.4
+Section: QCA
+Maintainer: Qualcomm Atheros
+Architecture: ipq806x
+Installed-Size: 13970
+Description:  QCA Wifi Positioning

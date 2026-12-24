@@ -1,0 +1,8 @@
+Package: kmod-qca-nss-cfi
+Version: 3.14.43+gb463c14-1
+Depends: kernel (=3.14.43-1-daafb31db719c2a6aebe1e757c7c737d), kmod-qca-nss-crypto, kmod-crypto-ocf
+Source: package/kernel/qca-nss-cfi
+Section: kernel
+Architecture: ipq806x
+Installed-Size: 15382
+Description:  Kernel driver for NSS cfi

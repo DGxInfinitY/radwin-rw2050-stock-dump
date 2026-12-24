@@ -1,0 +1,15 @@
+{
+  "macAddress":      { "object": 41216, "attr": 1465, "index": 0, "attrType": "HSU", "deviceModes": ["HBS_ALL"],  "SwCapabilities": [], "name": "macAddress"},
+  "type":            { "object": 41216, "attr": 1394, "index": 0, "attrType": "HSU", "deviceModes": ["HBS_ALL"],  "SwCapabilities": [], "name": "type"},
+  "resourcesType":   { "object": 36608, "attr": 1871, "index": 0, "attrType": "HSU", "deviceModes": ["HBS_ALL"],  "SwCapabilities": [], "name": "resourcesType"},
+  "resourcesDl":     { "object": 36608, "attr": 1853, "index": 0, "attrType": "HSU", "deviceModes": ["HBS_ALL"],  "SwCapabilities": [], "name": "resourcesDl"},
+  "resourcesUl":     { "object": 36608, "attr": 1854, "index": 0, "attrType": "HSU", "deviceModes": ["HBS_ALL"],  "SwCapabilities": [], "name": "resourcesUl"},
+  "serviceCategory": { "object": 41216, "attr": 1849, "index": 0, "attrType": "HSU", "deviceModes": ["HBS_ALL"],  "SwCapabilities": [], "name": "serviceCategory"},
+  "mirUl":           { "object": 41216, "attr": 1165, "index": 0, "attrType": "HSU", "deviceModes": ["HBS_ALL"],  "SwCapabilities": [], "name": "mirUl"},
+  "mirDl":           { "object": 41216, "attr": 1167, "index": 0, "attrType": "HSU", "deviceModes": ["HBS_ALL"],  "SwCapabilities": [], "name": "mirDl"},
+  "sopStatus":       { "object": 41216, "attr": 2378, "index": 0, "attrType": "HSU", "deviceModes": ["HBS_TVWS"], "SwCapabilities": [], "name": "sopStatus"},
+  "level":           { "object": 41216, "attr": 1395, "index": 0, "attrType": "HSU", "deviceModes": ["HBS_ALL"],  "SwCapabilities": [], "name": "level"},
+  "name":            { "object": 41216, "attr": 1160, "index": 0, "attrType": "HSU", "deviceModes": ["HBS_ALL"],  "SwCapabilities": [], "name": "name"},
+  "location":        { "object": 41216, "attr": 1163, "index": 0, "attrType": "HSU", "deviceModes": ["HBS_ALL"],  "SwCapabilities": [], "name": "location"},
+  "carrierId":       { "object": 2560,  "attr": 2267, "index": 0, "attrType": "HSU", "deviceModes": ["HBS_ALL"],  "SwCapabilities": [], "name": "carrierId"}
+}

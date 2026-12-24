@@ -1,0 +1,8 @@
+Package: pigz
+Version: 2.3.4-1
+Depends: libc, zlib, libpthread, libm
+Source: package/utils/pigz
+Section: utils
+Architecture: ipq806x
+Installed-Size: 60549
+Description:  Zlib - multi threaded fast gzip/gunzip

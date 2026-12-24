@@ -1,0 +1,37 @@
+#!/usr/bin/python
+
+import os
+import re
+
+
+def main():
+    if not os.path.isdir("/common/develop"):
+        return
+
+    ecs_replace = dict()
+    if os.path.isfile("/common/develop/force.ini"):
+        for line in open("/common/develop/force.ini", "r"):
+            line = line.strip()
+            m = re.match(r"([^=]+)=(.*)", line)
+            if m:
+                ecs_replace[m.group(1)] = m.group(2)
+    if ecs_replace:
+        for dirpath, dirnames, filenames in os.walk("/flashVolume/flashDisk/HighLink/Config/Odu"):
+            for current_file in filenames:
+                if current_file.endswith(".ini"):
+                    ini_file = os.path.join(dirpath, current_file)
+                    orig_content = open(ini_file, "r").readlines()
+                    updated_content = list(orig_content)
+                    for key, value in ecs_replace.items():
+                        def line_replace(line):
+                            pattern = r"^(\s*{})=[^;]*;".format(key)
+                            replace = r"\1={};".format(value)
+                            return re.sub(pattern, replace, line)
+                        updated_content = list(
+                            map(line_replace, updated_content))
+                    if updated_content != orig_content:
+                        open(ini_file, "w").writelines(updated_content)
+
+
+if __name__ == "__main__":
+    main()

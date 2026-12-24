@@ -1,0 +1,102 @@
+.configuration-main-grid {
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  padding: 0 5%;
+  position: relative;
+  display: grid;
+  //grid-template-rows: auto 10%;
+  grid-template-rows: 90% 10%;
+  // background-color: red;
+  
+
+  // edge
+@supports (-ms-ime-align:auto) {
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  padding: 0 5%;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  .content-wrapper{
+    height: 90%;
+  }
+  .btn-container {
+    height: 10%;
+    display: flex;
+    justify-content: flex-end;
+  }
+  }
+  // IE 11
+  @media all and (-ms-high-contrast: none), (-ms-high-contrast: active){
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+    padding: 0 5%;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    .content-wrapper{
+      height: 90%;
+    }
+    .btn-container {
+      height: 10%;
+      display: flex;
+      justify-content: flex-end;
+    }
+  }
+   // FIREFOX
+  @-moz-document url-prefix(){
+    .content-wrapper{
+      max-width: 39em;
+    }
+    .btn-container {
+    }
+  }
+
+  // SAFARI
+  @media screen and (-webkit-max-device-pixel-ratio:1) and (min-color-index:0) {
+    .content-wrapper{
+      max-width: 39em;
+    }
+    .btn-container {
+    }
+  }
+}
+
+.number-no-steps {
+  input[type=number]::-webkit-inner-spin-button,
+  input[type=number]::-webkit-outer-spin-button {
+    -webkit-appearance: none !important;
+    margin: 0 !important;
+  }
+}
+
+.btn-container {
+  position: relative;
+  display: flex;
+  justify-content: flex-end;
+}
+
+app-header-button{
+  &:disabled{
+    pointer-events: none;
+
+  }
+}
+.close-btn-container{
+  button{
+    pointer-events: all!important; // Allow to click close btn on read only mode.
+  }
+}
+
+caption{
+  button{
+    &.xlsx{
+      visibility: hidden!important;
+    }
+  }
+
+}
+

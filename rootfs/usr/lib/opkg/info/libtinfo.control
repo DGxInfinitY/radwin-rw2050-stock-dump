@@ -1,0 +1,10 @@
+Package: libtinfo
+Version: 5.9-1
+Depends: libc, terminfo
+Source: package/libs/ncurses
+License: FREE
+LicenseFiles: README
+Section: libs
+Architecture: ipq806x
+Installed-Size: 45655
+Description:  Shared low-level terminal handling library

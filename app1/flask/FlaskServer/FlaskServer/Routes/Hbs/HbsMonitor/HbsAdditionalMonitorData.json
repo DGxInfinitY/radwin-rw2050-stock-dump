@@ -1,0 +1,13 @@
+{
+  "hssMonitor": 
+  {
+    "currentState":         { "object": 39680, "attr": 846,  "index": 0,"deviceModes": ["HBS_ALL"], "SwCapabilities": []},
+    "syncStatus":           { "object": 39680, "attr": 849,  "index": 0,"deviceModes": ["HBS_ALL"], "SwCapabilities": []},
+    "externalPulsesStatus": { "object": 39680, "attr": 852,  "index": 0,"deviceModes": ["HBS_ALL"], "SwCapabilities": []},
+    "ethernetSyncStatus":   { "object": 39680, "attr": 1496, "index": 0,"deviceModes": ["HBS_ALL"], "SwCapabilities": []},
+    "hsmIpAddress":         { "object": 39680, "attr": 1505, "index": 0,"deviceModes": ["HBS_ALL"], "SwCapabilities": []},
+    "hsmIpV6Address":       { "object": 39680, "attr": 1631, "index": 0,"deviceModes": ["HBS_ALL"], "SwCapabilities": []},
+    "delayToHsm":           { "object": 39680, "attr": 1506, "index": 0,"deviceModes": ["HBS_ALL"], "SwCapabilities": []},
+    "syncSeconds":          { "object": 39680, "attr": 1524, "index": 0,"deviceModes": ["HBS_ALL"], "SwCapabilities": []}
+  }
+}

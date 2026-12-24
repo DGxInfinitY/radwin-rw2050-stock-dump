@@ -1,0 +1,10 @@
+Package: kmod-pppox
+Version: 3.14.43-1
+Depends: kernel (=3.14.43-1-daafb31db719c2a6aebe1e757c7c737d), kmod-ppp
+Source: package/kernel/linux
+License: GPLv2
+Section: kernel
+Status: unknown hold not-installed
+Architecture: ipq806x
+Installed-Size: 1700
+Description:  Kernel helper module for PPPoE and PPTP support

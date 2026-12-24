@@ -1,0 +1,2 @@
+/etc/modules.d/58-qca-nss-drv-ipsecmgr
+/lib/modules/3.14.43/qca-nss-ipsecmgr.ko

@@ -1,0 +1,11 @@
+Package: strace
+Version: 4.7-1
+Depends: libc
+Source: qca/feeds/oldpackages/utils/strace
+License: BSD-3c
+LicenseFiles: COPYRIGHT
+Section: utils
+Architecture: ipq806x
+Installed-Size: 92477
+Description:  A useful diagnostic, instructional, and debugging tool. Allows you to track what
+ system calls a program makes while it is running.

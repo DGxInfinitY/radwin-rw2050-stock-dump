@@ -1,0 +1,10 @@
+Package: libiwinfo
+Version: 47
+Depends: libc
+Source: package/network/utils/iwinfo
+Section: libs
+Maintainer: Jo-Philipp Wich <xm@subsignal.org>
+Architecture: ipq806x
+Installed-Size: 16169
+Description:  Wireless information library with consistent interface for proprietary Broadcom,
+ madwifi, nl80211 and wext driver interfaces.

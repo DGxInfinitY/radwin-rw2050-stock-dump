@@ -1,0 +1,20 @@
+{
+  "hsuId":                             { "object": 36608, "attr": 1173, "index": 0, "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "hsuId"},
+  "macAddress":                        { "object": 36608, "attr": 1217, "index": 0, "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "macAddress"},
+  "hbsLinkState":                      { "object": 36608, "attr": 1176, "index": 1, "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "hbsLinkState"},
+  "hbsAirState":                       { "object": 36608, "attr": 1168, "index": 0, "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "hbsAirState"},
+  "hbsServiceCategoryType":            { "object": 36352, "attr": 1895, "index": 0, "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "hbsServiceCategoryType"},
+  "azimutBeamwidth":                   { "object": 36864, "attr": 1916, "index": 0, "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "azimutBeamwidth"},
+  "elevationBeamwidth":                { "object": 36864, "attr": 1918, "index": 0, "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "elevationBeamwidth"},
+  "attachedAntennaIndication":         { "object": 36864, "attr": 1936, "index": 0, "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "attachedAntennaIndication"},
+  "aggregateCapacity":                 { "object": 36352, "attr": 1500, "index": 0, "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "aggregateCapacity"},
+  "antennaConnectionType":             { "object": 36864, "attr": 1237, "index": 0, "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "antennaConnectionType"},
+  "radiusInstallConfirmationRequired": { "object": 36608, "attr": 1841, "index": 0, "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "radiusInstallConfirmationRequired"},
+  "antennaGain":                       { "object": 36864, "attr": 918,  "index": 0, "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "antennaGain"},
+  "sectorId":                          { "object": 36608, "attr": 1253, "index": 0, "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "sectorId"},
+  "currentBand":                       { "object": 36608, "attr": 988,  "index": 1, "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "currentBand"},
+  "minAntennaGain":                    { "object": 36864, "attr": 921,  "index": 0, "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "minAntennaGain"},
+  "maxAntennaGain":                    { "object": 36864, "attr": 920,  "index": 0, "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "maxAntennaGain"},
+  "cableLoss":                         { "object": 36864, "attr": 919,  "index": 0, "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "cableLoss"},
+  "isGyroMounted":                     { "object": 2560,  "attr": 2508, "index": 0, "deviceModes": ["HBS_ALL"], "SwCapabilities": [], "name": "isGyroMounted" }
+}

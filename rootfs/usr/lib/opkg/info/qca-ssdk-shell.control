@@ -1,0 +1,8 @@
+Package: qca-ssdk-shell
+Version: gafb5e25-1
+Depends: libc
+Source: package/utils/qca-ssdk-shell
+Section: QCA
+Architecture: ipq806x
+Installed-Size: 104297
+Description:  Shell application for QCA SSDK

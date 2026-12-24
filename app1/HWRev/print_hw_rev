@@ -1,0 +1,35 @@
+#!/bin/sh
+
+cond=running
+while IFS= read -r line; do
+	if [ $cond = running ]; then
+		case "$line" in
+		*=*)
+			echo $line; 
+			echo $line >> /tmp/tmp_rev
+			;;
+		*)
+			md5_crc=${line//[[:alpha:]]/}
+			cond=stop
+		esac
+	fi
+done < $1
+
+#echo
+#cat /tmp/tmp_rev
+#echo
+if [ ! -f /tmp/tmp_rev ]; then
+    echo ">>> Error: Could not calculate checksum"
+	exit 1
+fi
+dirty=`md5sum /tmp/tmp_rev | cut -d ' ' -f1`
+md5_calc=${dirty//[[:alpha:]]/} 
+if [ $md5_calc = $md5_crc ]; then
+	echo ">>> checksum is OK"
+else
+	echo ">>> checksum is corrupted!"
+	echo read $md5_crc
+	echo calc $md5_calc
+fi
+
+rm -f /tmp/tmp_rev
