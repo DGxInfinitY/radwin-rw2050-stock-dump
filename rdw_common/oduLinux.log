@@ -1,0 +1,203 @@
+Thu Sep  1 00:00:11 2005 kern.info kernel: [   51.522106] bin_filename=IPQ4019/hw.1/athwlan.bin swap_filename=/lib/firmware/IPQ4019/hw.1/athwlan.codeswap.bin 
+Thu Sep  1 00:00:11 2005 kern.warn kernel: [   51.532461] ol_transfer_bin_file: Downloading firmware file: IPQ4019/hw.1/athwlan.bin
+Thu Sep  1 00:00:11 2005 kern.warn kernel: [   51.791056] ath9k a000000.wifi: Firmware loaded from user helper succesfully
+Thu Sep  1 00:00:11 2005 kern.info kernel: [   51.797209] ol_transfer_bin_file 3812: downloading file 1, Download data len 352148
+Thu Sep  1 00:00:12 2005 kern.info kernel: [   53.212993] ol_ath_attach() Download FW done. 
+Thu Sep  1 00:00:12 2005 kern.info kernel: [   53.216456] ol_ath_attach() HT Create .
+Thu Sep  1 00:00:12 2005 kern.info kernel: [   53.220230] ol_ath_attach() HIF Claim.
+Thu Sep  1 00:00:12 2005 kern.info kernel: [   53.224307] ol_ath_attach() BMI Done. 
+Thu Sep  1 00:00:12 2005 kern.info kernel: [   53.234593] ol_ath_attach 7160 host_enable 0 nss_nwifi_offload 0
+Thu Sep  1 00:00:12 2005 kern.info kernel: [   53.239576] ol_ath_set_default_tgt_config : AC Minfree buffer allocation through module param (umac.ko)
+Thu Sep  1 00:00:12 2005 kern.info kernel: [   53.249055]  OL_ACBKMinfree : 0
+Thu Sep  1 00:00:12 2005 kern.info kernel: [   53.252074]  OL_ACBEMinfree : 0
+Thu Sep  1 00:00:12 2005 kern.info kernel: [   53.255273]  OL_ACVIMinfree : 0
+Thu Sep  1 00:00:12 2005 kern.info kernel: [   53.258324]  OL_ACVOMinfree : 0
+Thu Sep  1 00:00:12 2005 kern.info kernel: [   53.261577] ol_ath_attach() WMI attached. wmi_handle cf0d0000 
+Thu Sep  1 00:00:12 2005 kern.info kernel: [   53.273681] CE_recv_buf_enqueue 844 Populate last entry 512 for CE 5
+Thu Sep  1 00:00:12 2005 kern.info kernel: [   53.279047] CE_recv_buf_enqueue 853 CE 5 wi 511 dest_ptr 0x8eb47040 nbytes 0 recv_ctxt 0xcf15b300
+Thu Sep  1 00:00:12 2005 kern.warn kernel: [   53.288912] Startup Mode-0 set
+Thu Sep  1 00:00:12 2005 kern.warn kernel: [   53.290944] pdev attach   (null) -1 
+Thu Sep  1 00:00:12 2005 kern.info kernel: [   53.294589] 
+Thu Sep  1 00:00:12 2005 kern.info kernel: [   53.294589] <=== cfg max peer id 544 ====>
+Thu Sep  1 00:00:12 2005 kern.alert kernel: [   53.300303] HTC Service:0x0300 ep:1 TX flow control disabled
+Thu Sep  1 00:00:12 2005 kern.warn kernel: [   53.310245] htt_peer_map_timer_init Enter pdev cebc8000 hrtimer cebcc860
+Thu Sep  1 00:00:12 2005 kern.warn kernel: [   53.316037] 
+Thu Sep  1 00:00:12 2005 kern.warn kernel: [   53.316037]  htt_alloc_peer_map_mem : Alloc Success : host q vaddr d7436000 paddr 97436000
+Thu Sep  1 00:00:12 2005 kern.warn kernel: [   53.325720] 
+Thu Sep  1 00:00:12 2005 kern.warn kernel: [   53.325720]  htt_alloc_peer_map_mem : Flush Interval Configured to 256 pkts
+Thu Sep  1 00:00:12 2005 kern.info kernel: [   53.334224] CE_pkt_dl_len_set CE 4 Pkt download length 64
+Thu Sep  1 00:00:12 2005 kern.info kernel: [   53.339750] ol_txrx_pdev_attach: 2500 tx desc's allocated ; range starts from ce040000
+Thu Sep  1 00:00:12 2005 kern.alert kernel: [   53.348739] HTC Service:0x0100 ep:2 TX flow control disabled
+Thu Sep  1 00:00:12 2005 kern.info kernel: [   53.354814] wmi_service_ready_event_rx:  WMI UNIFIED SERVICE READY event 
+Thu Sep  1 00:00:12 2005 kern.warn kernel: [   53.360674] Firmware_Build_Number:84 
+Thu Sep  1 00:00:12 2005 kern.warn kernel: [   53.364311] num_rf_chain:0x00000001  ht_cap_info:0x0000085b  vht_cap_info:0x339859b2  vht_supp_mcs:0x0000fffe
+Thu Sep  1 00:00:12 2005 kern.warn kernel: [   53.374185] 
+Thu Sep  1 00:00:12 2005 kern.warn kernel: [   53.374185]  RES CFG Support wmi_service_bitmap 9778 
+Thu Sep  1 00:00:12 2005 kern.warn kernel: [   53.381085] 
+Thu Sep  1 00:00:12 2005 kern.warn kernel: [   53.381085]  Sending Ext resource cfg: HOST PLATFORM as 1 and fw_feature_bitmap as 10 to TGT 
+Thu Sep  1 00:00:12 2005 kern.info kernel: [   53.389304] ol_ath_service_ready_event: tt_support: 1
+Thu Sep  1 00:00:12 2005 kern.info kernel: [   53.394426] Peer Caching Enabled ; num_peers = 146, num_active_peers = 52 num_tids = 104, num_vdevs = 17
+Thu Sep  1 00:00:12 2005 kern.info kernel: [   53.404444] idx 1 req 2  num_units 1 num_unit_info 12 unit size 256 actual units 53 
+Thu Sep  1 00:00:12 2005 kern.warn kernel: [   53.411649] ol_ath_alloc_host_mem_chunk req_id 2 idx 0 num_units 53 unit_len 256,
+Thu Sep  1 00:00:12 2005 kern.info kernel: [   53.419079] idx 2 req 3  num_units 1 num_unit_info 12 unit size 1024 actual units 53 
+Thu Sep  1 00:00:12 2005 kern.warn kernel: [   53.427064] ol_ath_alloc_host_mem_chunk req_id 3 idx 1 num_units 53 unit_len 1024,
+Thu Sep  1 00:00:12 2005 kern.info kernel: [   53.434443] idx 3 req 4  num_units 1 num_unit_info 12 unit size 4096 actual units 53 
+Thu Sep  1 00:00:12 2005 kern.warn kernel: [   53.442482] ol_ath_alloc_host_mem_chunk req_id 4 idx 2 num_units 53 unit_len 4096,
+Thu Sep  1 00:00:12 2005 kern.info kernel: [   53.449754] idx 0 req 1  num_units 0 num_unit_info 2 unit size 720 actual units 147 
+Thu Sep  1 00:00:12 2005 kern.warn kernel: [   53.457752] ol_ath_alloc_host_mem_chunk req_id 1 idx 3 num_units 147 unit_len 720,
+Thu Sep  1 00:00:13 2005 kern.info kernel: [   53.465090] idx 4 req 6  num_units 35 num_unit_info 0 unit size 3072 actual units 35 
+Thu Sep  1 00:00:13 2005 kern.warn kernel: [   53.472995] ol_ath_alloc_host_mem_chunk req_id 6 idx 4 num_units 35 unit_len 3072,
+Thu Sep  1 00:00:13 2005 kern.info kernel: [   53.480395] idx 5 req 7  num_units 1 num_unit_info 0 unit size 6144 actual units 1 
+Thu Sep  1 00:00:13 2005 kern.warn kernel: [   53.488109] ol_ath_alloc_host_mem_chunk req_id 7 idx 5 num_units 1 unit_len 6144,
+Thu Sep  1 00:00:13 2005 kern.info kernel: [   53.495574] idx 6 req 5  num_units 0 num_unit_info 2 unit size 1868 actual units 147 
+Thu Sep  1 00:00:13 2005 kern.warn kernel: [   53.503509] ol_ath_alloc_host_mem_chunk req_id 5 idx 6 num_units 73 unit_len 1868,
+Thu Sep  1 00:00:13 2005 kern.warn kernel: [   53.511124] ol_ath_alloc_host_mem_chunk req_id 5 idx 7 num_units 74 unit_len 1868,
+Thu Sep  1 00:00:13 2005 kern.info kernel: [   53.518478] chunk 0 len 13568 requested ,ptr  0x8f0cc000 
+Thu Sep  1 00:00:13 2005 kern.info kernel: [   53.523831] chunk 1 len 54272 requested ,ptr  0x8e030000 
+Thu Sep  1 00:00:13 2005 kern.info kernel: [   53.529180] chunk 2 len 217088 requested ,ptr  0x8e0c0000 
+Thu Sep  1 00:00:13 2005 kern.info kernel: [   53.534688] chunk 3 len 105840 requested ,ptr  0x8e0a0000 
+Thu Sep  1 00:00:13 2005 kern.info kernel: [   53.540110] chunk 4 len 107520 requested ,ptr  0x8e100000 
+Thu Sep  1 00:00:13 2005 kern.info kernel: [   53.545612] chunk 5 len 6144 requested ,ptr  0x9128a000 
+Thu Sep  1 00:00:13 2005 kern.info kernel: [   53.550881] chunk 6 len 136364 requested ,ptr  0x8e140000 
+Thu Sep  1 00:00:13 2005 kern.info kernel: [   53.556382] chunk 7 len 138232 requested ,ptr  0x8e180000 
+Thu Sep  1 00:00:13 2005 kern.warn kernel: [   53.561967] ol_ath_service_ready_event[3817] WAPI MBSSID 2 
+Thu Sep  1 00:00:13 2005 kern.warn kernel: [   53.602785] wmi_ready_event_rx:  WMI UNIFIED READY event 
+Thu Sep  1 00:00:13 2005 kern.info kernel: [   53.607247] ol_ath_connect_htc() WMI is ready
+Thu Sep  1 00:00:13 2005 kern.info kernel: [   53.611601] target uses HTT version 2.2; host uses 2.2
+Thu Sep  1 00:00:13 2005 kern.info kernel: [   53.621954] ol_ath_attach() connect HTC. 
+Thu Sep  1 00:00:13 2005 kern.info kernel: [   53.625005] bypasswmi : 0
+Thu Sep  1 00:00:13 2005 kern.info kernel: [   53.627679] ol_regdmn_start: reg-domain param: regdmn=0, countryName=, wModeSelect=FFFFFFFF, netBand=FFFFFFFF, extendedChanMode=0.
+Thu Sep  1 00:00:13 2005 kern.info kernel: [   53.639366] ol_regdmn_init_channels: !avail mode 0x680c (0x2) flags 0x2150
+Thu Sep  1 00:00:13 2005 kern.info kernel: [   53.646191] ol_regdmn_init_channels: !avail mode 0x680c (0x1) flags 0x140
+Thu Sep  1 00:00:13 2005 kern.info kernel: [   53.652981] ol_regdmn_init_channels: !avail mode 0x680c (0x20) flags 0xd0
+Thu Sep  1 00:00:13 2005 kern.info kernel: [   53.659687] ol_regdmn_init_channels: !avail mode 0x680c (0x40) flags 0x150
+Thu Sep  1 00:00:13 2005 kern.info kernel: [   53.666642] ol_regdmn_init_channels: !avail mode 0x680c (0x1000) flags 0x10100
+Thu Sep  1 00:00:13 2005 kern.info kernel: [   53.673796] ol_regdmn_init_channels: !avail mode 0x680c (0x8000) flags 0x20100
+Thu Sep  1 00:00:13 2005 kern.info kernel: [   53.680948] ol_regdmn_init_channels: !avail mode 0x680c (0x10000) flags 0x40100
+Thu Sep  1 00:00:13 2005 kern.info kernel: [   53.688277] ol_regdmn_init_channels: !avail mode 0x680c (0x20000) flags 0x100100
+Thu Sep  1 00:00:13 2005 kern.info kernel: [   53.695658] ol_regdmn_init_channels: !avail mode 0x680c (0x40000) flags 0x200100
+Thu Sep  1 00:00:13 2005 kern.info kernel: [   53.703031] ol_regdmn_init_channels: !avail mode 0x680c (0x80000) flags 0x400100
+Thu Sep  1 00:00:13 2005 kern.info kernel: [   53.710378] ol_regdmn_init_channels: !avail mode 0x680c (0x100000) flags 0x800100
+Thu Sep  1 00:00:13 2005 kern.info kernel: [   53.717886] ol_regdmn_init_channels: !avail mode 0x680c (0x200000) flags 0x4000100
+Thu Sep  1 00:00:13 2005 kern.info kernel: [   53.725441] ol_regdmn_init_channels: !avail mode 0x680c (0x400000) flags 0x8000100
+Thu Sep  1 00:00:13 2005 kern.debug kernel: [   53.733285] ol_ath_phyerr_attach: called
+Thu Sep  1 00:00:13 2005 kern.info kernel: [   53.733440] OL Resmgr Init-ed
+Thu Sep  1 00:00:13 2005 kern.info kernel: [   53.736056] ieee80211_bsteering_attach: Band steering initialized
+Thu Sep  1 00:00:13 2005 kern.info kernel: [   53.742000] acfg_attach: 6026: Netlink socket created:d10b4000
+Thu Sep  1 00:00:13 2005 kern.debug kernel: [   53.747852] ol_if_spectral_setup
+Thu Sep  1 00:00:13 2005 kern.info kernel: [   53.747913] SPECTRAL : get_capability not registered
+Thu Sep  1 00:00:13 2005 kern.info kernel: [   53.752775] HAL_CAP_PHYDIAG : Capable
+Thu Sep  1 00:00:13 2005 kern.info kernel: [   53.756384] SPECTRAL : Need to fix the capablity check for RADAR (spectral_attach : 237)
+Thu Sep  1 00:00:13 2005 kern.info kernel: [   53.764504] SPECTRAL : get_capability not registered
+Thu Sep  1 00:00:13 2005 kern.info kernel: [   53.769400] HAL_CAP_RADAR   : Capable
+Thu Sep  1 00:00:13 2005 kern.info kernel: [   53.773086] SPECTRAL : Need to fix the capablity check for SPECTRAL
+Thu Sep  1 00:00:13 2005 kern.info kernel: [   53.773086]  (spectral_attach : 242)
+Thu Sep  1 00:00:13 2005 kern.info kernel: [   53.782891] SPECTRAL : get_capability not registered
+Thu Sep  1 00:00:13 2005 kern.info kernel: [   53.787814] HAL_CAP_SPECTRAL_SCAN : Capable
+Thu Sep  1 00:00:13 2005 kern.info kernel: [   53.791964] SPECTRAL : get_tsf64 not registered
+Thu Sep  1 00:00:13 2005 kern.err kernel: [   53.796675] spectral_init_netlink 78 NULL SKB
+Thu Sep  1 00:00:13 2005 kern.info kernel: [   53.800842] Green-AP : Green-AP : Attached
+Thu Sep  1 00:00:13 2005 kern.info kernel: [   53.800842] 
+Thu Sep  1 00:00:13 2005 kern.info kernel: [   53.806434] Green-AP : Attached
+Thu Sep  1 00:00:13 2005 kern.info kernel: [   53.809502] rate power table override is only supported for AR98XX
+Thu Sep  1 00:00:13 2005 kern.warn kernel: [   53.815891] ol_ath_smart_ant_attach: Firmware doest not support Smart Antenna.
+Thu Sep  1 00:00:13 2005 kern.warn kernel: [   53.822941] ol_ath_smart_ant_attach: Hardware doest not support Smart Antenna.
+Thu Sep  1 00:00:13 2005 kern.warn kernel: [   53.830088] ol_ath_attach:7319:Low memory system - netlink socket for wifipos not created
+Thu Sep  1 00:00:13 2005 kern.debug kernel: [   53.838291] ol_if_dfs_setup: called 
+Thu Sep  1 00:00:13 2005 kern.info kernel: [   53.838481] ol_if_dfs_attach: called; ptr=ce1c1984, radar_info=d1285c78
+Thu Sep  1 00:00:13 2005 kern.warn kernel: [   53.844899] dfs_attach: event log enabled by default
+Thu Sep  1 00:00:13 2005 kern.debug kernel: [   53.850915] ol_ath_rtt_meas_report_attach: called
+Thu Sep  1 00:00:13 2005 kern.info kernel: [   53.851307] ol_ath_attach() UMAC attach . 
+Thu Sep  1 00:00:13 2005 kern.info kernel: [   53.854457] 
+Thu Sep  1 00:00:13 2005 kern.info kernel: [   53.854457]  BURSTING enabled by default
+Thu Sep  1 00:00:13 2005 kern.warn kernel: [   53.859998] ol_ath_attach: Set global_ic[1] ..ptr:bfae6268
+Thu Sep  1 00:00:13 2005 kern.info kernel: [   53.865414] osif_wrap_attach:434 osif wrap attached
+Thu Sep  1 00:00:13 2005 kern.info kernel: [   53.870151] osif_wrap_devt_init:395 osif wrap dev table init done
+Thu Sep  1 00:00:13 2005 kern.warn kernel: [   53.876250]  Wrap Attached: Wrap_com =d5eea400 ic->ic_wrap_com=d5eea400 &wrap_com->wc_devt=d5eea400 
+Thu Sep  1 00:00:13 2005 kern.info kernel: [   53.885349] __ol_ath_attach: needed_headroom reservation 60
+Thu Sep  1 00:00:13 2005 kern.warn kernel: [   53.892623] ol_ath_thermal_mitigation_attach: --
+Thu Sep  1 00:00:13 2005 kern.info kernel: [   53.896571] ath_pci:  (Atheros/multi-bss)
+Thu Sep  1 00:00:13 2005 kern.warn kernel: [   53.970402]  pktlog_init: Initializing Pktlog for AR900B, pktlog_hdr_size = 16
+Thu Sep  1 00:00:13 2005 kern.warn kernel: [   54.059573] __sa_init_module 
+Thu Sep  1 00:00:13 2005 kern.warn kernel: [   54.176092] isCountryCodeValid: EEPROM regdomain 0x0
+Thu Sep  1 00:00:13 2005 kern.info kernel: [   54.180091] ol_regdmn_init_channels: !avail mode 0x680c (0x2) flags 0x2150
+Thu Sep  1 00:00:13 2005 kern.info kernel: [   54.187003] ol_regdmn_init_channels: !avail mode 0x680c (0x1) flags 0x140
+Thu Sep  1 00:00:13 2005 kern.info kernel: [   54.193845] ol_regdmn_init_channels: !avail mode 0x680c (0x20) flags 0xd0
+Thu Sep  1 00:00:13 2005 kern.info kernel: [   54.200468] ol_regdmn_init_channels: !avail mode 0x680c (0x40) flags 0x150
+Thu Sep  1 00:00:13 2005 kern.info kernel: [   54.207424] ol_regdmn_init_channels: !avail mode 0x680c (0x1000) flags 0x10100
+Thu Sep  1 00:00:13 2005 kern.info kernel: [   54.214584] ol_regdmn_init_channels: !avail mode 0x680c (0x8000) flags 0x20100
+Thu Sep  1 00:00:13 2005 kern.info kernel: [   54.221731] ol_regdmn_init_channels: !avail mode 0x680c (0x10000) flags 0x40100
+Thu Sep  1 00:00:13 2005 kern.info kernel: [   54.229142] ol_regdmn_init_channels: !avail mode 0x680c (0x20000) flags 0x100100
+Thu Sep  1 00:00:13 2005 kern.info kernel: [   54.236536] ol_regdmn_init_channels: !avail mode 0x680c (0x40000) flags 0x200100
+Thu Sep  1 00:00:13 2005 kern.info kernel: [   54.243840] ol_regdmn_init_channels: !avail mode 0x680c (0x80000) flags 0x400100
+Thu Sep  1 00:00:13 2005 kern.info kernel: [   54.251156] ol_regdmn_init_channels: !avail mode 0x680c (0x100000) flags 0x800100
+Thu Sep  1 00:00:13 2005 kern.info kernel: [   54.258668] ol_regdmn_init_channels: !avail mode 0x680c (0x200000) flags 0x4000100
+Thu Sep  1 00:00:13 2005 kern.info kernel: [   54.266213] ol_regdmn_init_channels: !avail mode 0x680c (0x400000) flags 0x8000100
+Thu Sep  1 00:00:13 2005 kern.warn kernel: [   54.274122] [wifi0] FWLOG: [69797] WAL_DBGID_TX_AC_BUFFER_SET ( 0x3, 0x1e, 0x94c, 0x94c, 0x0 )
+Thu Sep  1 00:00:13 2005 kern.warn kernel: [   54.282356] [wifi0] FWLOG: [69797] WAL_DBGID_TX_AC_BUFFER_SET ( 0x12, 0x1e, 0x94c, 0x94c, 0x0 )
+Thu Sep  1 00:00:13 2005 kern.warn kernel: [   54.290971] [wifi0] FWLOG: [69797] WAL_DBGID_TX_AC_BUFFER_SET ( 0x45, 0x1e, 0x94c, 0x94c, 0x0 )
+Thu Sep  1 00:00:13 2005 kern.warn kernel: [   54.321321] [wifi0] 
+Thu Sep  1 00:00:13 2005 kern.warn kernel: [   54.328419] set TXBF_SND_PERIOD: value 100 wmi_status 0
+Thu Sep  1 00:00:13 2005 kern.warn kernel: [   54.334670] FWLOG: [69797] WAL_DBGID_TX_AC_BUFFER_SET ( 0x67, 0x1e, 0x94c, 0x94c, 0x0 )
+Thu Sep  1 00:00:13 2005 kern.warn kernel: [   54.432853] wmi_unified_vdev_create_send: ID = 0 Type = 1, Subtype = 0 VAP Addr = 00:15:67:80:14:71:
+Thu Sep  1 00:00:13 2005 kern.warn kernel: [   54.441187] ieee80211_vap_setup:387:Low memory system - wifipos disabled
+Thu Sep  1 00:00:13 2005 kern.warn kernel: [   54.448103] __ieee80211_smart_ant_init: Smart Antenna is not supported 
+Thu Sep  1 00:00:13 2005 kern.warn kernel: [   54.454390] Enabling TX checksum bit for the vap ath0 features 4000 
+Thu Sep  1 00:00:13 2005 kern.warn kernel: [   54.460605] Enabling SG bit for the vap ath0 features 4000 
+Thu Sep  1 00:00:13 2005 kern.warn kernel: [   54.466201] Enabling SG bit for the vap ath0 features 4000 
+Thu Sep  1 00:00:14 2005 kern.warn kernel: [   54.471709] Enabling TSO bit for the vap ath0 features 4000 
+Thu Sep  1 00:00:14 2005 kern.warn kernel: [   54.477399] Enabling LRO bit for the vap ath0 features 4000 
+Thu Sep  1 00:00:14 2005 kern.err kernel: [   54.483167] VAP device ath0 created osifp: (ce251cc0) os_if: (ce0bc000)
+Thu Sep  1 00:00:14 2005 kern.warn kernel: [   54.504815] siwfreq
+Thu Sep  1 00:00:14 2005 kern.warn kernel: [   54.505914] Set freq vap 0 stop send + ce0bc000
+Thu Sep  1 00:00:14 2005 kern.warn kernel: [   54.510822] Set freq vap 0 stop send -ce0bc000
+Thu Sep  1 00:00:14 2005 kern.warn kernel: [   54.542398] Set wait done --ce0bc000
+Thu Sep  1 00:00:14 2005 kern.warn kernel: [   54.593921]  
+Thu Sep  1 00:00:14 2005 kern.warn kernel: [   54.593921]  DES SSID SET= 
+Thu Sep  1 00:00:14 2005 kern.warn kernel: [   54.603431]  
+Thu Sep  1 00:00:14 2005 kern.warn kernel: [   54.603431]  DES SSID SET=R-P21160IC00Y00121 
+Thu Sep  1 00:00:14 2005 daemon.notice hostapd: Configuration file: /var/run/hostapd-ath0.conf (phy ath0) --> new PHY
+Thu Sep  1 00:00:14 2005 kern.warn kernel: [   55.302478]  ieee80211_ioctl_siwmode: imr.ifm_active=131712, new mode=3, valid=1 
+Thu Sep  1 00:00:14 2005 kern.warn kernel: [   55.329637]  DEVICE IS DOWN ifname=ath0
+Thu Sep  1 00:00:14 2005 daemon.warn hostapd: ath0: Could not connect to kernel driver
+Thu Sep  1 00:00:14 2005 daemon.err hostapd: Using interface ath0 with hwaddr 00:15:67:80:14:71 and ssid "R-P21160IC00Y00121"
+Thu Sep  1 00:00:14 2005 kern.warn kernel: [   55.336117]  DEVICE IS DOWN ifname=ath0
+Thu Sep  1 00:00:15 2005 kern.warn kernel: [   55.632631] OL vap_start +
+Thu Sep  1 00:00:15 2005 kern.warn kernel: [   55.634359] wmi_unified_vdev_start_send for vap 0 (cf0d0000)
+Thu Sep  1 00:00:15 2005 kern.warn kernel: [   55.640055] OL vap_start -
+Thu Sep  1 00:00:15 2005 kern.warn kernel: [   55.813718] ol_vdev_start_resp_ev for vap 0 (cf0d0000)
+Thu Sep  1 00:00:15 2005 kern.warn kernel: [   55.817879] ol_ath_wmm_update:
+Thu Sep  1 00:00:15 2005 kern.warn kernel: [   55.821086] su bfee 1 mu bfee 0 su bfer 0 mu bfer 0 impl bf 0 sounding dim 0
+Thu Sep  1 00:00:15 2005 kern.warn kernel: [   55.828058] wmi_unified_vdev_up_send for vap 0 (cf0d0000)
+Thu Sep  1 00:00:15 2005 kern.warn kernel: [   55.833348] __ieee80211_smart_ant_init: Smart Antenna is not supported 
+Thu Sep  1 00:00:15 2005 kern.warn kernel: [   55.840723] ol_ath_vap_set_param: Now supported MGMT RATE is 1000(kbps) and rate code: 0x43
+Thu Sep  1 00:00:15 2005 kern.info kernel: [   55.857648] 8021q: adding VLAN 0 to HW filter on device ath0
+Thu Sep  1 00:00:15 2005 daemon.notice hostapd: ath0: interface state UNINITIALIZED->ENABLED
+Thu Sep  1 00:00:15 2005 daemon.notice hostapd: ath0: AP-ENABLED 
+Thu Sep  1 00:00:15 2005 daemon.notice netifd: Network device 'ath0' link is up
+Thu Sep  1 00:00:15 2005 kern.info kernel: [   56.200439] device ath0 entered promiscuous mode
+Thu Sep  1 00:00:15 2005 kern.info kernel: [   56.205102] br-wan: port 2(ath0) entered forwarding state
+Thu Sep  1 00:00:15 2005 kern.info kernel: [   56.209533] br-wan: port 2(ath0) entered forwarding state
+Thu Sep  1 00:00:15 2005 kern.warn kernel: [   56.228095] [wifi0] FWLOG: [71852] WAL_DBGID_SECURITY_ENCR_EN (  )
+Thu Sep  1 00:00:15 2005 kern.warn kernel: [   56.233249] [wifi0] FWLOG: [71852] WAL_DBGID_SECURITY_MCAST_KEY_SET ( 0x1 )
+Thu Sep  1 00:00:15 2005 kern.warn kernel: [   56.240199] [wifi0] FWLOG: [71887] vap-0 VDEV_MGR_VDEV_START ( 0x985, 0x2, 0x0, 0x0 )
+Thu Sep  1 00:00:15 2005 kern.warn kernel: [   56.258386] [wifi0] FWLOG: [71887] WAL channel change freq=2437, mode=5 flags=0 rx_ok=1 tx_ok=1
+Thu Sep  1 00:00:15 2005 kern.warn kernel: [   56.276994] [wifi0] FWLOG: [72086] VDEV_MGR_HP_START_TIME ( 0x0, 0x985, 0x226001 )
+Thu Sep  1 00:00:15 2005 kern.warn kernel: [   56.283533] [wifi0] FWLOG: [72086] RESMGR_OCS_GEN_PERIODIC_NOA ( 0x1 )
+Thu Sep  1 00:00:15 2005 kern.warn kernel: [   56.290055] [wifi0] FWLOG: [72086] RESMGR_OCS_GEN_PERIODIC_NOA ( 0x0 )
+Thu Sep  1 00:00:15 2005 kern.warn kernel: [   56.310469] [wifi0] FWLOG: [72086] VDEV_MGR_AP_TBTT_CONFIG ( 0x0, 0x985, 0x0, 0x0 )
+Thu Sep  1 00:00:16 2005 kern.warn kernel: [   56.599093] Switching to Tx Mode-0
+Thu Sep  1 00:00:17 2005 kern.info kernel: [   58.202339] br-wan: port 2(ath0) entered forwarding state
+Thu Sep  1 00:00:19 2005 daemon.info dnsmasq[2584]: exiting on receipt of SIGTERM
+Thu Sep  1 00:00:19 2005 daemon.info dnsmasq[3033]: started, version 2.73 cachesize 150
+Thu Sep  1 00:00:19 2005 daemon.info dnsmasq[3033]: compile time options: IPv6 GNU-getopt no-DBus no-i18n no-IDN DHCP no-DHCPv6 no-Lua TFTP no-conntrack no-ipset no-auth no-DNSSEC loop-detect inotify
+Thu Sep  1 00:00:19 2005 daemon.info dnsmasq[3033]: DNS service limited to local subnets
+Thu Sep  1 00:00:19 2005 daemon.info dnsmasq-dhcp[3033]: DHCP, IP range 192.168.1.2 -- 192.168.1.254, lease time 1h
+Thu Sep  1 00:00:19 2005 daemon.info dnsmasq[3033]: using local addresses only for domain lan
+Thu Sep  1 00:00:19 2005 daemon.warn dnsmasq[3033]: no servers found in /tmp/resolv.conf.auto, will retry
+Thu Sep  1 00:00:19 2005 daemon.info dnsmasq[3033]: read /etc/hosts - 1 addresses
+Thu Sep  1 00:00:19 2005 daemon.info dnsmasq[3033]: read /tmp/hosts/dhcp - 0 addresses
+Thu Sep  1 00:00:19 2005 daemon.info dnsmasq-dhcp[3033]: read /etc/ethers - 0 addresses
+Thu Sep  1 00:01:27 2005 daemon.info procd: Instance sysntpd::instance1 s in a crash loop 6 crashes, 10 seconds since last crash
+Thu Sep  1 00:01:57 2005 auth.warn login[3054]: invalid password for 'root' on 'console'
+Thu Sep  1 00:02:24 2005 auth.warn login[3055]: invalid password for 'root' on 'console'

@@ -1,0 +1,279 @@
+[DEBUG] [RunCmd] [1295] RunCmd: mkdir -p /tmp/swu/img/ -m 777
+[DEBUG] [RunCmd] [1295] RunCmd: mkdir -p /tmp/swu/backUp/ -m 777
+[DEBUG] [RunCmd] [1295] RunCmd: mkdir -p /tmp/swu/img/ULC/ -m 777
+[DEBUG] [RunCmd] [1295] RunCmd: mkdir -p /tmp/swu/img/cfg/ -m 777
+[DEBUG] [RunCmd] [1295] RunCmd: mkdir -p /tmp/swu/data/cfg/ -m 777
+[DEBUG] [RunCmd] [1295] RunCmd: mkdir -p /tmp/swu/log/ -m 777
+[DEBUG] [RunCmd] [1295] RunCmd: mkdir -p /tmp/swu/img/hooks/ -m 777
+[DEBUG] [RunCmd] [1295] RunCmd: fw_printenv rdw_kernel > /tmp/swu/data/tmp.txt
+[DEBUG] [GetUbootEnv] [955] Env: rdw_kernel, Val: kernel
+[DEBUG] [RunCmd] [1295] RunCmd: fw_printenv rdw_rootfs > /tmp/swu/data/tmp.txt
+[DEBUG] [GetUbootEnv] [955] Env: rdw_rootfs, Val: ubi_rootfs
+[DEBUG] [RunCmd] [1295] RunCmd: fw_printenv rdw_active_bank > /tmp/swu/data/tmp.txt
+[DEBUG] [GetUbootEnv] [955] Env: rdw_active_bank, Val: 1
+[DEBUG] [RunCmd] [1295] RunCmd: fw_printenv rdw_current_bank > /tmp/swu/data/tmp.txt
+[DEBUG] [GetUbootEnv] [955] Env: rdw_current_bank, Val: 1
+[DEBUG] [RunCmd] [1295] RunCmd: fw_printenv rdw_do_swu > /tmp/swu/data/tmp.txt
+[DEBUG] [GetUbootEnv] [955] Env: rdw_do_swu, Val: 0
+[DEBUG] [RunCmd] [1295] RunCmd: fw_printenv rdw_boot_attempts > /tmp/swu/data/tmp.txt
+[DEBUG] [GetUbootEnv] [955] Env: rdw_boot_attempts, Val: 2
+[DEBUG] [RunCmd] [1295] RunCmd: fw_printenv rdw_boot_status > /tmp/swu/data/tmp.txt
+[DEBUG] [GetUbootEnv] [955] Env: rdw_boot_status, Val: 0
+[DEBUG] [RunCmd] [1295] RunCmd: fw_printenv rdw_flags > /tmp/swu/data/tmp.txt
+[DEBUG] [GetUbootEnv] [955] Env: rdw_flags, Val: 0
+[DEBUG] [GetUbiVolIdByNameApi] [1444] ubiVolId = 7
+[DEBUG] [GetUbiVolIdByNameApi] [1444] ubiVolId = 0
+[DEBUG] [GetUbiVolIdByNameApi] [1444] ubiVolId = 1
+[DEBUG] [GetUbiVolIdByNameApi] [1444] ubiVolId = 2
+[INFO] [Init] [52] SWU - Init
+[INFO] [SwuBitCompletedMessage] [257] Not in Software Upgrade 
+[INFO] [extractUDEVInformation] [322] [ubi] [kernel1] [2]
+[INFO] [extractUDEVInformation] [322] [ubi] [ubi_rootfs1] [3]
+[INFO] [extractUDEVInformation] [322] [ubi] [app1] [4]
+[INFO] [extractUDEVInformation] [322] [ubi] [kernel2] [2]
+[INFO] [extractUDEVInformation] [322] [ubi] [ubi_rootfs2] [3]
+[INFO] [extractUDEVInformation] [322] [ubi] [app2] [4]
+[INFO] [extractUDEVInformation] [322] [ubi] [rootfs_data] [7]
+[INFO] [extractUDEVInformation] [322] [ubi] [rootfs1_data] [7]
+[INFO] [extractUDEVInformation] [322] [ubi] [rootfs2_data] [7]
+[DEBUG] [filter] [509] Filtering subsystem: ubi with attribute name :kernel1
+[DEBUG] [filter] [522] Adding device node :/dev/ubi0_0
+[DEBUG] [filter] [509] Filtering subsystem: ubi with attribute name :ubi_rootfs1
+[DEBUG] [filter] [522] Adding device node :/dev/ubi0_1
+[DEBUG] [filter] [509] Filtering subsystem: ubi with attribute name :app1
+[DEBUG] [filter] [522] Adding device node :/dev/ubi0_2
+[DEBUG] [filter] [509] Filtering subsystem: ubi with attribute name :kernel2
+[DEBUG] [filter] [522] Adding device node :/dev/ubi0_3
+[DEBUG] [filter] [509] Filtering subsystem: ubi with attribute name :ubi_rootfs2
+[DEBUG] [filter] [522] Adding device node :/dev/ubi0_4
+[DEBUG] [filter] [509] Filtering subsystem: ubi with attribute name :app2
+[DEBUG] [filter] [522] Adding device node :/dev/ubi0_5
+[DEBUG] [filter] [509] Filtering subsystem: ubi with attribute name :rootfs_data
+[DEBUG] [filter] [522] Adding device node :/dev/ubi0_7
+[WARN] [filter] [505] Failed to get device list
+[DEBUG] [filter] [509] Filtering subsystem: ubi with attribute name :rootfs2_data
+[DEBUG] [filter] [522] Adding device node :/dev/ubi0_8
+[INFO] [extractUDEVInformation] [340] [kernel1] [/dev/ubi0_0] [2]
+[INFO] [extractUDEVInformation] [340] [ubi_rootfs1] [/dev/ubi0_1] [3]
+[INFO] [extractUDEVInformation] [340] [app1] [/dev/ubi0_2] [4]
+[INFO] [extractUDEVInformation] [340] [kernel2] [/dev/ubi0_3] [2]
+[INFO] [extractUDEVInformation] [340] [ubi_rootfs2] [/dev/ubi0_4] [3]
+[INFO] [extractUDEVInformation] [340] [app2] [/dev/ubi0_5] [4]
+[INFO] [extractUDEVInformation] [340] [rootfs_data] [/dev/ubi0_7] [7]
+[INFO] [extractUDEVInformation] [340] [] [] [7]
+[INFO] [extractUDEVInformation] [340] [rootfs2_data] [/dev/ubi0_8] [7]
+[DEBUG] [runGetCommand] [102] get command : [/usr/sbin/fw_printenv rdw_active_bank | /usr/bin/cut -f2 -d '=' > /tmp/swu_index]
+[DEBUG] [extractUbootInformation] [363] Param [swu_index] value [1]
+[DEBUG] [runGetCommand] [102] get command : [/usr/sbin/fw_printenv rdw_boot_attempts | /usr/bin/cut -f2 -d '=' > /tmp/swu_bootcount]
+[DEBUG] [extractUbootInformation] [363] Param [swu_bootcount] value [2]
+[DEBUG] [runGetCommand] [102] get command : [/usr/sbin/fw_printenv rdw_boot_status | /usr/bin/cut -f2 -d '=' > /tmp/swu_booted_0]
+[DEBUG] [extractUbootInformation] [363] Param [swu_booted_0] value [0]
+[DEBUG] [runGetCommand] [102] get command : [/usr/sbin/fw_printenv rdw_boot_status | /usr/bin/cut -f2 -d '=' > /tmp/swu_booted_1]
+[DEBUG] [extractUbootInformation] [363] Param [swu_booted_1] value [0]
+[DEBUG] [runGetCommand] [102] get command : [/usr/sbin/fw_printenv rdw_boot_status | /usr/bin/cut -f2 -d '=' > /tmp/swu_state_0]
+[DEBUG] [extractUbootInformation] [363] Param [swu_state_0] value [0]
+[DEBUG] [runGetCommand] [102] get command : [/usr/sbin/fw_printenv rdw_boot_status | /usr/bin/cut -f2 -d '=' > /tmp/swu_state_1]
+[DEBUG] [extractUbootInformation] [363] Param [swu_state_1] value [0]
+[DEBUG] [runGetCommand] [102] get command : [/usr/sbin/fw_printenv rdw_do_swu | /usr/bin/cut -f2 -d '=' > /tmp/override_ip_config]
+[DEBUG] [extractUbootInformation] [363] Param [override_ip_config] value [0]
+[DEBUG] [assignBank] [418] Device [/dev/ubi0_0] bank [0]
+[DEBUG] [assignBank] [418] Device [/dev/ubi0_1] bank [0]
+[DEBUG] [assignBank] [418] Device [/dev/ubi0_2] bank [0]
+[DEBUG] [assignBank] [418] Device [/dev/ubi0_3] bank [1]
+[DEBUG] [assignBank] [418] Device [/dev/ubi0_4] bank [1]
+[DEBUG] [assignBank] [418] Device [/dev/ubi0_5] bank [1]
+[DEBUG] [assignBank] [418] Device [/dev/ubi0_7] bank [0]
+[DEBUG] [assignBank] [418] Device [] bank [1]
+[DEBUG] [assignBank] [418] Device [/dev/ubi0_8] bank [1]
+[DEBUG] [RunCmd] [1295] RunCmd: mkdir -p /common/swu/log/ -m 777
+[INFO] [Init] [110] SWU - Init
+[DEBUG] [InitBackUpInfoMetadata] [629] Read EC m_pProductId 5KDE/F58/PTP/500/FCC/INT/22/GPS
+[DEBUG] [InitBackUpInfoMetadata] [641] Read EC m_vendorId RADWIN
+[DEBUG] [InitBackUpInfoMetadata] [653] Read EC m_capacity 500000 500000
+[DEBUG] [InitBackUpInfoMetadata] [663] Read MAC ADDRESS 00:15:67:91:c7:0b
+[DEBUG] [InitBackUpInfoMetadata] [671] Read  GetActiveSubBands 5KDE/F58/PTP/500/FCC/INT/22/GPS,BAND5KDE/F51/FCC/INT/22/D3,BAND5KDR/F52/FCC/INT/22/D3,BAND5KDR/F54/FCC/INT/22/D3,BAND5KDE/F51/F58/FCC/INT/22
+[DEBUG] [RunCmd] [1295] RunCmd: mkdir -p /tmp/swu/ -m 777
+[DEBUG] [RunCmd] [1295] RunCmd: mkdir -p /tmp/swu/data/ -m 777
+[DEBUG] [RunCmd] [1295] RunCmd: mkdir -p /tmp/swu/img/ -m 777
+[DEBUG] [RunCmd] [1295] RunCmd: mkdir -p /tmp/swu/backUp/ -m 777
+[DEBUG] [RunCmd] [1295] RunCmd: mkdir -p /tmp/swu/img/ULC/ -m 777
+[DEBUG] [RunCmd] [1295] RunCmd: mkdir -p /tmp/swu/img/cfg/ -m 777
+[DEBUG] [RunCmd] [1295] RunCmd: mkdir -p /tmp/swu/data/cfg/ -m 777
+[DEBUG] [RunCmd] [1295] RunCmd: mkdir -p /tmp/swu/log/ -m 777
+[DEBUG] [RunCmd] [1295] RunCmd: mkdir -p /tmp/swu/img/hooks/ -m 777
+[DEBUG] [RunCmd] [1295] RunCmd: fw_printenv rdw_kernel > /tmp/swu/data/tmp.txt
+[DEBUG] [GetUbootEnv] [955] Env: rdw_kernel, Val: kernel
+[DEBUG] [RunCmd] [1295] RunCmd: fw_printenv rdw_rootfs > /tmp/swu/data/tmp.txt
+[DEBUG] [GetUbootEnv] [955] Env: rdw_rootfs, Val: ubi_rootfs
+[DEBUG] [RunCmd] [1295] RunCmd: fw_printenv rdw_active_bank > /tmp/swu/data/tmp.txt
+[DEBUG] [GetUbootEnv] [955] Env: rdw_active_bank, Val: 1
+[DEBUG] [RunCmd] [1295] RunCmd: fw_printenv rdw_current_bank > /tmp/swu/data/tmp.txt
+[DEBUG] [GetUbootEnv] [955] Env: rdw_current_bank, Val: 1
+[DEBUG] [RunCmd] [1295] RunCmd: fw_printenv rdw_do_swu > /tmp/swu/data/tmp.txt
+[DEBUG] [GetUbootEnv] [955] Env: rdw_do_swu, Val: 0
+[DEBUG] [RunCmd] [1295] RunCmd: fw_printenv rdw_boot_attempts > /tmp/swu/data/tmp.txt
+[DEBUG] [GetUbootEnv] [955] Env: rdw_boot_attempts, Val: 2
+[DEBUG] [RunCmd] [1295] RunCmd: fw_printenv rdw_boot_status > /tmp/swu/data/tmp.txt
+[DEBUG] [GetUbootEnv] [955] Env: rdw_boot_status, Val: 0
+[DEBUG] [RunCmd] [1295] RunCmd: fw_printenv rdw_flags > /tmp/swu/data/tmp.txt
+[DEBUG] [GetUbootEnv] [955] Env: rdw_flags, Val: 0
+[DEBUG] [GetUbiVolIdByNameApi] [1444] ubiVolId = 7
+[DEBUG] [GetUbiVolIdByNameApi] [1444] ubiVolId = 0
+[DEBUG] [GetUbiVolIdByNameApi] [1444] ubiVolId = 1
+[DEBUG] [GetUbiVolIdByNameApi] [1444] ubiVolId = 2
+[INFO] [Init] [52] SWU - Init
+[INFO] [SwuBitCompletedMessage] [257] Not in Software Upgrade 
+[INFO] [extractUDEVInformation] [322] [ubi] [kernel1] [2]
+[INFO] [extractUDEVInformation] [322] [ubi] [ubi_rootfs1] [3]
+[INFO] [extractUDEVInformation] [322] [ubi] [app1] [4]
+[INFO] [extractUDEVInformation] [322] [ubi] [kernel2] [2]
+[INFO] [extractUDEVInformation] [322] [ubi] [ubi_rootfs2] [3]
+[INFO] [extractUDEVInformation] [322] [ubi] [app2] [4]
+[INFO] [extractUDEVInformation] [322] [ubi] [rootfs_data] [7]
+[INFO] [extractUDEVInformation] [322] [ubi] [rootfs1_data] [7]
+[INFO] [extractUDEVInformation] [322] [ubi] [rootfs2_data] [7]
+[DEBUG] [filter] [509] Filtering subsystem: ubi with attribute name :kernel1
+[DEBUG] [filter] [522] Adding device node :/dev/ubi0_0
+[DEBUG] [filter] [509] Filtering subsystem: ubi with attribute name :ubi_rootfs1
+[DEBUG] [filter] [522] Adding device node :/dev/ubi0_1
+[DEBUG] [filter] [509] Filtering subsystem: ubi with attribute name :app1
+[DEBUG] [filter] [522] Adding device node :/dev/ubi0_2
+[DEBUG] [filter] [509] Filtering subsystem: ubi with attribute name :kernel2
+[DEBUG] [filter] [522] Adding device node :/dev/ubi0_3
+[DEBUG] [filter] [509] Filtering subsystem: ubi with attribute name :ubi_rootfs2
+[DEBUG] [filter] [522] Adding device node :/dev/ubi0_4
+[DEBUG] [filter] [509] Filtering subsystem: ubi with attribute name :app2
+[DEBUG] [filter] [522] Adding device node :/dev/ubi0_5
+[DEBUG] [filter] [509] Filtering subsystem: ubi with attribute name :rootfs_data
+[DEBUG] [filter] [522] Adding device node :/dev/ubi0_7
+[WARN] [filter] [505] Failed to get device list
+[DEBUG] [filter] [509] Filtering subsystem: ubi with attribute name :rootfs2_data
+[DEBUG] [filter] [522] Adding device node :/dev/ubi0_8
+[INFO] [extractUDEVInformation] [340] [kernel1] [/dev/ubi0_0] [2]
+[INFO] [extractUDEVInformation] [340] [ubi_rootfs1] [/dev/ubi0_1] [3]
+[INFO] [extractUDEVInformation] [340] [app1] [/dev/ubi0_2] [4]
+[INFO] [extractUDEVInformation] [340] [kernel2] [/dev/ubi0_3] [2]
+[INFO] [extractUDEVInformation] [340] [ubi_rootfs2] [/dev/ubi0_4] [3]
+[INFO] [extractUDEVInformation] [340] [app2] [/dev/ubi0_5] [4]
+[INFO] [extractUDEVInformation] [340] [rootfs_data] [/dev/ubi0_7] [7]
+[INFO] [extractUDEVInformation] [340] [] [] [7]
+[INFO] [extractUDEVInformation] [340] [rootfs2_data] [/dev/ubi0_8] [7]
+[DEBUG] [runGetCommand] [102] get command : [/usr/sbin/fw_printenv rdw_active_bank | /usr/bin/cut -f2 -d '=' > /tmp/swu_index]
+[DEBUG] [extractUbootInformation] [363] Param [swu_index] value [1]
+[DEBUG] [runGetCommand] [102] get command : [/usr/sbin/fw_printenv rdw_boot_attempts | /usr/bin/cut -f2 -d '=' > /tmp/swu_bootcount]
+[DEBUG] [extractUbootInformation] [363] Param [swu_bootcount] value [2]
+[DEBUG] [runGetCommand] [102] get command : [/usr/sbin/fw_printenv rdw_boot_status | /usr/bin/cut -f2 -d '=' > /tmp/swu_booted_0]
+[DEBUG] [extractUbootInformation] [363] Param [swu_booted_0] value [0]
+[DEBUG] [runGetCommand] [102] get command : [/usr/sbin/fw_printenv rdw_boot_status | /usr/bin/cut -f2 -d '=' > /tmp/swu_booted_1]
+[DEBUG] [extractUbootInformation] [363] Param [swu_booted_1] value [0]
+[DEBUG] [runGetCommand] [102] get command : [/usr/sbin/fw_printenv rdw_boot_status | /usr/bin/cut -f2 -d '=' > /tmp/swu_state_0]
+[DEBUG] [extractUbootInformation] [363] Param [swu_state_0] value [0]
+[DEBUG] [runGetCommand] [102] get command : [/usr/sbin/fw_printenv rdw_boot_status | /usr/bin/cut -f2 -d '=' > /tmp/swu_state_1]
+[DEBUG] [extractUbootInformation] [363] Param [swu_state_1] value [0]
+[DEBUG] [runGetCommand] [102] get command : [/usr/sbin/fw_printenv rdw_do_swu | /usr/bin/cut -f2 -d '=' > /tmp/override_ip_config]
+[DEBUG] [extractUbootInformation] [363] Param [override_ip_config] value [0]
+[DEBUG] [assignBank] [418] Device [/dev/ubi0_0] bank [0]
+[DEBUG] [assignBank] [418] Device [/dev/ubi0_1] bank [0]
+[DEBUG] [assignBank] [418] Device [/dev/ubi0_2] bank [0]
+[DEBUG] [assignBank] [418] Device [/dev/ubi0_3] bank [1]
+[DEBUG] [assignBank] [418] Device [/dev/ubi0_4] bank [1]
+[DEBUG] [assignBank] [418] Device [/dev/ubi0_5] bank [1]
+[DEBUG] [assignBank] [418] Device [/dev/ubi0_7] bank [0]
+[DEBUG] [assignBank] [418] Device [] bank [1]
+[DEBUG] [assignBank] [418] Device [/dev/ubi0_8] bank [1]
+[DEBUG] [RunCmd] [1295] RunCmd: mkdir -p /common/swu/log/ -m 777
+[INFO] [Init] [110] SWU - Init
+[DEBUG] [InitBackUpInfoMetadata] [629] Read EC m_pProductId 5KDE/F58/PTP/500/FCC/INT/22/GPS
+[DEBUG] [InitBackUpInfoMetadata] [641] Read EC m_vendorId RADWIN
+[DEBUG] [InitBackUpInfoMetadata] [653] Read EC m_capacity 500000 500000
+[DEBUG] [InitBackUpInfoMetadata] [663] Read MAC ADDRESS 00:15:67:91:c7:0b
+[DEBUG] [InitBackUpInfoMetadata] [671] Read  GetActiveSubBands 5KDE/F58/PTP/500/FCC/INT/22/GPS,BAND5KDE/F51/FCC/INT/22/D3,BAND5KDR/F52/FCC/INT/22/D3,BAND5KDR/F54/FCC/INT/22/D3,BAND5KDE/F51/F58/FCC/INT/22
+[DEBUG] [RunCmd] [1295] RunCmd: mkdir -p /tmp/swu/ -m 777
+[DEBUG] [RunCmd] [1295] RunCmd: mkdir -p /tmp/swu/data/ -m 777
+[DEBUG] [RunCmd] [1295] RunCmd: mkdir -p /tmp/swu/img/ -m 777
+[DEBUG] [RunCmd] [1295] RunCmd: mkdir -p /tmp/swu/backUp/ -m 777
+[DEBUG] [RunCmd] [1295] RunCmd: mkdir -p /tmp/swu/img/ULC/ -m 777
+[DEBUG] [RunCmd] [1295] RunCmd: mkdir -p /tmp/swu/img/cfg/ -m 777
+[DEBUG] [RunCmd] [1295] RunCmd: mkdir -p /tmp/swu/data/cfg/ -m 777
+[DEBUG] [RunCmd] [1295] RunCmd: mkdir -p /tmp/swu/log/ -m 777
+[DEBUG] [RunCmd] [1295] RunCmd: mkdir -p /tmp/swu/img/hooks/ -m 777
+[DEBUG] [RunCmd] [1295] RunCmd: fw_printenv rdw_kernel > /tmp/swu/data/tmp.txt
+[DEBUG] [GetUbootEnv] [955] Env: rdw_kernel, Val: kernel
+[DEBUG] [RunCmd] [1295] RunCmd: fw_printenv rdw_rootfs > /tmp/swu/data/tmp.txt
+[DEBUG] [GetUbootEnv] [955] Env: rdw_rootfs, Val: ubi_rootfs
+[DEBUG] [RunCmd] [1295] RunCmd: fw_printenv rdw_active_bank > /tmp/swu/data/tmp.txt
+[DEBUG] [GetUbootEnv] [955] Env: rdw_active_bank, Val: 1
+[DEBUG] [RunCmd] [1295] RunCmd: fw_printenv rdw_current_bank > /tmp/swu/data/tmp.txt
+[DEBUG] [GetUbootEnv] [955] Env: rdw_current_bank, Val: 1
+[DEBUG] [RunCmd] [1295] RunCmd: fw_printenv rdw_do_swu > /tmp/swu/data/tmp.txt
+[DEBUG] [GetUbootEnv] [955] Env: rdw_do_swu, Val: 0
+[DEBUG] [RunCmd] [1295] RunCmd: fw_printenv rdw_boot_attempts > /tmp/swu/data/tmp.txt
+[DEBUG] [GetUbootEnv] [955] Env: rdw_boot_attempts, Val: 2
+[DEBUG] [RunCmd] [1295] RunCmd: fw_printenv rdw_boot_status > /tmp/swu/data/tmp.txt
+[DEBUG] [GetUbootEnv] [955] Env: rdw_boot_status, Val: 0
+[DEBUG] [RunCmd] [1295] RunCmd: fw_printenv rdw_flags > /tmp/swu/data/tmp.txt
+[DEBUG] [GetUbootEnv] [955] Env: rdw_flags, Val: 0
+[DEBUG] [GetUbiVolIdByNameApi] [1444] ubiVolId = 7
+[DEBUG] [GetUbiVolIdByNameApi] [1444] ubiVolId = 0
+[DEBUG] [GetUbiVolIdByNameApi] [1444] ubiVolId = 1
+[DEBUG] [GetUbiVolIdByNameApi] [1444] ubiVolId = 2
+[INFO] [Init] [52] SWU - Init
+[INFO] [SwuBitCompletedMessage] [257] Not in Software Upgrade 
+[INFO] [extractUDEVInformation] [322] [ubi] [kernel1] [2]
+[INFO] [extractUDEVInformation] [322] [ubi] [ubi_rootfs1] [3]
+[INFO] [extractUDEVInformation] [322] [ubi] [app1] [4]
+[INFO] [extractUDEVInformation] [322] [ubi] [kernel2] [2]
+[INFO] [extractUDEVInformation] [322] [ubi] [ubi_rootfs2] [3]
+[INFO] [extractUDEVInformation] [322] [ubi] [app2] [4]
+[INFO] [extractUDEVInformation] [322] [ubi] [rootfs_data] [7]
+[INFO] [extractUDEVInformation] [322] [ubi] [rootfs1_data] [7]
+[INFO] [extractUDEVInformation] [322] [ubi] [rootfs2_data] [7]
+[DEBUG] [filter] [509] Filtering subsystem: ubi with attribute name :kernel1
+[DEBUG] [filter] [522] Adding device node :/dev/ubi0_0
+[DEBUG] [filter] [509] Filtering subsystem: ubi with attribute name :ubi_rootfs1
+[DEBUG] [filter] [522] Adding device node :/dev/ubi0_1
+[DEBUG] [filter] [509] Filtering subsystem: ubi with attribute name :app1
+[DEBUG] [filter] [522] Adding device node :/dev/ubi0_2
+[DEBUG] [filter] [509] Filtering subsystem: ubi with attribute name :kernel2
+[DEBUG] [filter] [522] Adding device node :/dev/ubi0_3
+[DEBUG] [filter] [509] Filtering subsystem: ubi with attribute name :ubi_rootfs2
+[DEBUG] [filter] [522] Adding device node :/dev/ubi0_4
+[DEBUG] [filter] [509] Filtering subsystem: ubi with attribute name :app2
+[DEBUG] [filter] [522] Adding device node :/dev/ubi0_5
+[DEBUG] [filter] [509] Filtering subsystem: ubi with attribute name :rootfs_data
+[DEBUG] [filter] [522] Adding device node :/dev/ubi0_7
+[WARN] [filter] [505] Failed to get device list
+[DEBUG] [filter] [509] Filtering subsystem: ubi with attribute name :rootfs2_data
+[DEBUG] [filter] [522] Adding device node :/dev/ubi0_8
+[INFO] [extractUDEVInformation] [340] [kernel1] [/dev/ubi0_0] [2]
+[INFO] [extractUDEVInformation] [340] [ubi_rootfs1] [/dev/ubi0_1] [3]
+[INFO] [extractUDEVInformation] [340] [app1] [/dev/ubi0_2] [4]
+[INFO] [extractUDEVInformation] [340] [kernel2] [/dev/ubi0_3] [2]
+[INFO] [extractUDEVInformation] [340] [ubi_rootfs2] [/dev/ubi0_4] [3]
+[INFO] [extractUDEVInformation] [340] [app2] [/dev/ubi0_5] [4]
+[INFO] [extractUDEVInformation] [340] [rootfs_data] [/dev/ubi0_7] [7]
+[INFO] [extractUDEVInformation] [340] [] [] [7]
+[INFO] [extractUDEVInformation] [340] [rootfs2_data] [/dev/ubi0_8] [7]
+[DEBUG] [runGetCommand] [102] get command : [/usr/sbin/fw_printenv rdw_active_bank | /usr/bin/cut -f2 -d '=' > /tmp/swu_index]
+[DEBUG] [extractUbootInformation] [363] Param [swu_index] value [1]
+[DEBUG] [runGetCommand] [102] get command : [/usr/sbin/fw_printenv rdw_boot_attempts | /usr/bin/cut -f2 -d '=' > /tmp/swu_bootcount]
+[DEBUG] [extractUbootInformation] [363] Param [swu_bootcount] value [2]
+[DEBUG] [runGetCommand] [102] get command : [/usr/sbin/fw_printenv rdw_boot_status | /usr/bin/cut -f2 -d '=' > /tmp/swu_booted_0]
+[DEBUG] [extractUbootInformation] [363] Param [swu_booted_0] value [0]
+[DEBUG] [runGetCommand] [102] get command : [/usr/sbin/fw_printenv rdw_boot_status | /usr/bin/cut -f2 -d '=' > /tmp/swu_booted_1]
+[DEBUG] [extractUbootInformation] [363] Param [swu_booted_1] value [0]
+[DEBUG] [runGetCommand] [102] get command : [/usr/sbin/fw_printenv rdw_boot_status | /usr/bin/cut -f2 -d '=' > /tmp/swu_state_0]
+[DEBUG] [extractUbootInformation] [363] Param [swu_state_0] value [0]
+[DEBUG] [runGetCommand] [102] get command : [/usr/sbin/fw_printenv rdw_boot_status | /usr/bin/cut -f2 -d '=' > /tmp/swu_state_1]
+[DEBUG] [extractUbootInformation] [363] Param [swu_state_1] value [0]
+[DEBUG] [runGetCommand] [102] get command : [/usr/sbin/fw_printenv rdw_do_swu | /usr/bin/cut -f2 -d '=' > /tmp/override_ip_config]
+[DEBUG] [extractUbootInformation] [363] Param [override_ip_config] value [0]
+[DEBUG] [assignBank] [418] Device [/dev/ubi0_0] bank [0]
+[DEBUG] [assignBank] [418] Device [/dev/ubi0_1] bank [0]
+[DEBUG] [assignBank] [418] Device [/dev/ubi0_2] bank [0]
+[DEBUG] [assignBank] [418] Device [/dev/ubi0_3] bank [1]
+[DEBUG] [assignBank] [418] Device [/dev/ubi0_4] bank [1]
+[DEBUG] [assignBank] [418] Device [/dev/ubi0_5] bank [1]
+[DEBUG] [assignBank] [418] Device [/dev/ubi0_7] bank [0]
+[DEBUG] [assignBank] [418] Device [] bank [1]
+[DEBUG] [assignBank] [418] Device [/dev/ubi0_8] bank [1]
